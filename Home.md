@@ -135,7 +135,6 @@ Welcome to the Python Study Wiki. This Wiki serves as a central repository for t
 ## English Version (영어 버전)
 
 
-
 ---------------------------
 
 # Reference
