@@ -98,15 +98,14 @@ a = "python"
 a * 2          # 'pythonpython'
 
 # 응용
-print("=" * 50)
+print("=" * 50) # 50개의 등호를 출력
 print("My Program")
-print("=" * 50)
 ```
 
 ### 3. 문자열 길이 구하기
 ```python
 a = "Life is too short"
-len(a)         # 17
+len(a)         # 17 - 문자열의 길이를 반환
 ```
 
 ---
@@ -127,11 +126,11 @@ a[-1]    # 'n' (오른쪽에서 첫 번째 문자)
 ### 2. 문자열 슬라이싱
 ```python
 a = "Life is too short, You need Python"
-a[0:4]   # 'Life'
-a[19:]   # 'You need Python'
-a[:17]   # 'Life is too short'
+a[0:4]   # 'Life' - 0번째부터 4번째 글자 직전까지
+a[19:]   # 'You need Python' - 19번째부터 끝까지
+a[:17]   # 'Life is too short' - 처음부터 17번째 글자 직전까지
 a[:]     # 전체 문자열
-a[19:-7] # 'You need'
+a[19:-7] # 'You need' - 19번째부터 끝에서 7번째 글자 직전까지
 ```
 
 ✅ **Tip:**
@@ -147,24 +146,24 @@ a[19:-7] # 'You need'
 ### 1. % 연산자 사용
 ```python
 # 숫자 대입
-"I eat %d apples." % 3
+"I eat %d apples." % 3 # 'I eat 3 apples.'
 
 # 문자열 대입
-"I eat %s apples." % "five"
+"I eat %s apples." % "five" # 'I eat five apples.'
 
 # 여러 값 대입
 number = 10
 day = "three"
-"I ate %d apples. so I was sick for %s days." % (number, day)
+"I ate %d apples. so I was sick for %s days." % (number, day) # 'I ate 10 apples. so I was sick for three days.'
 ```
 
 ### 2. format() 메서드 사용
 ```python
 # 기본 사용
-"I eat {0} apples".format(3)
+"I eat {0} apples".format(3) # 'I eat 3 apples'
 
 # 이름으로 넣기
-"I ate {number} apples. so I was sick for {day} days.".format(number=10, day=3)
+"I ate {number} apples. so I was sick for {day} days.".format(number=10, day=3) # 'I ate 10 apples. so I was sick for three days.'
 
 # 정렬
 "{0:<10}".format("hi")  # 왼쪽 정렬
@@ -176,11 +175,11 @@ day = "three"
 ```python
 name = '홍길동'
 age = 30
-f'나의 이름은 {name}입니다. 나이는 {age}입니다.'
+f'나의 이름은 {name}입니다. 나이는 {age}입니다.' # '나의 이름은 홍길동입니다. 나이는 30입니다.'
 
 # 표현식 사용
 age = 30
-f'나는 내년이면 {age+1}살이 된다.'
+f'나는 내년이면 {age+1}살이 된다.' # '나는 내년이면 31살이 된다.'
 
 # 정렬
 f'{"hi":<10}'  # 왼쪽 정렬
