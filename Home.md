@@ -33,6 +33,11 @@ Welcome to the Python Study Wiki. This Wiki serves as a central repository for t
 - [KR\_BuiltIn](https://github.com/somaz94/python-study/wiki/KR_BuiltIn)
 - [KR\_StandardLibrary](https://github.com/somaz94/python-study/wiki/KR_StandardLibrary)
 - [KR\_ExternalLibrary](https://github.com/somaz94/python-study/wiki/KR_ExternalLibrary)
+- [KR\_Operator](https://github.com/somaz94/python-study/wiki/KR_Operator)
+- [KR\_DataType](https://github.com/somaz94/python-study/wiki/KR_DataType)
+- [KR\_ControlFlow](https://github.com/somaz94/python-study/wiki/KR_ControlFlow)
+- [KR\_Comprehension](https://github.com/somaz94/python-study/wiki/KR_Comprehension)
+
 
 <br/>
 
