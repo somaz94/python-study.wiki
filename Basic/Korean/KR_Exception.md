@@ -1,6 +1,6 @@
 ## **1️⃣ 예외 처리(Exception Handling)**
 
-예외 처리는 프로그램 실행 중 발생할 수 있는 오류를 처리하는 방법입니다.
+예외 처리는 프로그램 실행 중 발생할 수 있는 오류를 처리하는 방법이다.
 
 ### **기본 구조**
 ```python
@@ -66,7 +66,7 @@ def validate_age(age):
 try:
     # 코드
     pass
-except (TypeError, ValueError) as e:
+except (TypeError, ValueError) as e이
     # 여러 예외를 한번에 처리
     print(f"타입 또는 값 에러: {e}")
 except Exception as e:
