@@ -17,6 +17,12 @@ Welcome to the Python Study Wiki. This Wiki serves as a central repository for t
 - [KR\_Tuple](https://github.com/somaz94/python-study/wiki/KR_Tuple)
 - [KR\_Dictionary](https://github.com/somaz94/python-study/wiki/KR_Dictionary)
 - [KR\_Set](https://github.com/somaz94/python-study/wiki/KR_Set)
+- [KR\_Bool](https://github.com/somaz94/python-study/wiki/KR_Bool)
+- [KR\_Variable](https://github.com/somaz94/python-study/wiki/KR_Variable)
+- [KR\_If](https://github.com/somaz94/python-study/wiki/KR_If)
+- [KR\_For](https://github.com/somaz94/python-study/wiki/KR_For)
+- [KR\_While](https://github.com/somaz94/python-study/wiki/KR_While)
+
 
 
 
