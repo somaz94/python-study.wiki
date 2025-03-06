@@ -1,7 +1,7 @@
 # 파이썬 비동기 프로그래밍 (AsyncIO)
 
 ## 1. AsyncIO 기초
-AsyncIO는 파이썬의 비동기 프로그래밍을 위한 라이브러리입니다.
+AsyncIO는 파이썬의 비동기 프로그래밍을 위한 라이브러리이다.
 
 ```python
 import asyncio

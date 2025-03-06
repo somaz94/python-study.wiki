@@ -1,7 +1,7 @@
 # 파이썬 Bottle
 
 ## 1. Bottle 기초
-Bottle은 단일 파일로 구성된 간단하고 가벼운 WSGI 웹 프레임워크입니다.
+Bottle은 단일 파일로 구성된 간단하고 가벼운 WSGI 웹 프레임워크이다.
 
 ```python
 from bottle import Bottle, run, response

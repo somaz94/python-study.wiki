@@ -1,7 +1,7 @@
 # 파이썬 Tornado
 
 ## 1. Tornado 기초
-Tornado는 비동기 네트워킹 라이브러리와 웹 프레임워크를 포함하는 파이썬 웹 프레임워크입니다.
+Tornado는 비동기 네트워킹 라이브러리와 웹 프레임워크를 포함하는 파이썬 웹 프레임워크이다.
 
 ```python
 import tornado.ioloop

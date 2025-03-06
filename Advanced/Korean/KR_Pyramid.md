@@ -1,7 +1,7 @@
 # 파이썬 Pyramid
 
 ## 1. Pyramid 기초
-Pyramid는 유연하고 확장 가능한 파이썬 웹 프레임워크입니다.
+Pyramid는 유연하고 확장 가능한 파이썬 웹 프레임워크이다.
 
 ```python
 from wsgiref.simple_server import make_server

@@ -1,7 +1,7 @@
 # 파이썬 HTTP 통신
 
 ## 1. HTTP 기초
-HTTP는 클라이언트와 서버 간의 통신을 위한 프로토콜입니다.
+HTTP는 클라이언트와 서버 간의 통신을 위한 프로토콜이다.
 
 ```python
 import requests

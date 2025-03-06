@@ -1,7 +1,7 @@
 # 파이썬 로깅
 
 ## 1. 로깅 기초
-파이썬의 logging 모듈을 사용한 기본적인 로깅입니다.
+파이썬의 logging 모듈을 사용한 기본적인 로깅이다.
 
 ```python
 import logging

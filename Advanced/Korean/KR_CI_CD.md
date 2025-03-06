@@ -1,7 +1,7 @@
 # 파이썬 CI/CD
 
 ## 1. GitHub Actions 기본 설정
-GitHub Actions를 사용한 CI/CD 파이프라인 구성입니다.
+GitHub Actions를 사용한 CI/CD 파이프라인 구성이다.
 
 ```yaml
 # .github/workflows/python-app.yml

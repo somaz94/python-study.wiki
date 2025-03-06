@@ -1,7 +1,7 @@
 # 파이썬 Sanic
 
 ## 1. Sanic 기초
-Sanic은 빠른 HTTP API를 구축하기 위한 비동기 웹 프레임워크입니다.
+Sanic은 빠른 HTTP API를 구축하기 위한 비동기 웹 프레임워크이다.
 
 ```python
 from sanic import Sanic

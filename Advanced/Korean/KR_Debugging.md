@@ -1,7 +1,7 @@
 # 파이썬 디버깅
 
 ## 1. print 디버깅
-가장 기본적인 디버깅 방법입니다.
+가장 기본적인 디버깅 방법이다.
 
 ```python
 def calculate_total(items):

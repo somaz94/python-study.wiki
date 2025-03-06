@@ -1,7 +1,7 @@
 # 파이썬 MongoDB 데이터베이스
 
 ## 1. MongoDB 기초
-MongoDB는 문서 지향 NoSQL 데이터베이스입니다.
+MongoDB는 문서 지향 NoSQL 데이터베이스이다.
 
 ```python
 from pymongo import MongoClient

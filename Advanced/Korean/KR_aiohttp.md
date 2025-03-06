@@ -1,7 +1,7 @@
 # 파이썬 aiohttp
 
 ## 1. aiohttp 기초
-aiohttp는 비동기 HTTP 클라이언트/서버 프레임워크입니다.
+aiohttp는 비동기 HTTP 클라이언트/서버 프레임워크이다.
 
 ```python
 from aiohttp import web

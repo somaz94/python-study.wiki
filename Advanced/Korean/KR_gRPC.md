@@ -1,7 +1,7 @@
 # 파이썬 gRPC
 
 ## 1. gRPC 기초
-gRPC는 구글이 개발한 고성능 RPC(Remote Procedure Call) 프레임워크입니다.
+gRPC는 구글이 개발한 고성능 RPC(Remote Procedure Call) 프레임워크이다.
 
 ```python
 # 프로토버프 정의 (user.proto)

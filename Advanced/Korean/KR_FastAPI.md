@@ -1,7 +1,7 @@
 # 파이썬 FastAPI
 
 ## 1. FastAPI 기초
-FastAPI는 현대적이고 빠른 웹 프레임워크입니다.
+FastAPI는 현대적이고 빠른 웹 프레임워크이다.
 
 ```python
 from fastapi import FastAPI, HTTPException

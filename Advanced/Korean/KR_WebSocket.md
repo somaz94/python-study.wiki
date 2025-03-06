@@ -1,7 +1,7 @@
 # 파이썬 WebSocket
 
 ## 1. WebSocket 기초
-WebSocket은 클라이언트와 서버 간의 양방향 실시간 통신을 제공하는 프로토콜입니다.
+WebSocket은 클라이언트와 서버 간의 양방향 실시간 통신을 제공하는 프로토콜이다.
 
 ```python
 import websockets

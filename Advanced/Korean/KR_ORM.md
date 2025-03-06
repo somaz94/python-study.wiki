@@ -1,7 +1,7 @@
 # 파이썬 ORM (Object-Relational Mapping)
 
 ## 1. ORM 기초
-ORM은 객체와 관계형 데이터베이스를 매핑하는 기술입니다.
+ORM은 객체와 관계형 데이터베이스를 매핑하는 기술이다.
 
 ```python
 from sqlalchemy import create_engine, Column, Integer, String

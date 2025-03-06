@@ -1,7 +1,7 @@
 # 파이썬 XML 처리
 
 ## 1. XML 기초
-XML(eXtensible Markup Language)은 데이터를 구조화하여 저장하고 전송하는 데 사용되는 마크업 언어입니다.
+XML(eXtensible Markup Language)은 데이터를 구조화하여 저장하고 전송하는 데 사용되는 마크업 언어이다.
 
 ```python
 import xml.etree.ElementTree as ET

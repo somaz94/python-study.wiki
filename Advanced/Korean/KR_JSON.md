@@ -1,7 +1,7 @@
 # 파이썬 JSON 처리
 
 ## 1. JSON 기초
-JSON(JavaScript Object Notation)은 데이터를 교환하는 데 사용되는 경량 데이터 형식입니다.
+JSON(JavaScript Object Notation)은 데이터를 교환하는 데 사용되는 경량 데이터 형식이다.
 
 ```python
 import json

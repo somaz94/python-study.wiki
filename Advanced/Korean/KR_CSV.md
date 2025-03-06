@@ -1,7 +1,7 @@
 # 파이썬 CSV 처리
 
 ## 1. CSV 기초
-CSV(Comma-Separated Values)는 쉼표로 구분된 데이터를 저장하는 텍스트 파일 형식입니다.
+CSV(Comma-Separated Values)는 쉼표로 구분된 데이터를 저장하는 텍스트 파일 형식이다.
 
 ```python
 import csv

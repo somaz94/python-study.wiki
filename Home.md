@@ -98,6 +98,7 @@ Welcome to the Python Study Wiki. This Wiki serves as a central repository for t
 - [KR_Pyramid](https://github.com/somaz94/python-study/wiki/KR_Pyramid) - Pyramid
 - [KR_aiohttp](https://github.com/somaz94/python-study/wiki/KR_aiohttp) - aioHTTP
 - [KR_Bottle](https://github.com/somaz94/python-study/wiki/KR_Bottle) - Bottle
+- [KR_Celery](https://github.com/somaz94/python-study/wiki/KR_Celery) - Celery
 
 8. 테스트와 디버깅
 - [KR_UnitTest](https://github.com/somaz94/python-study/wiki/KR_UnitTest) - 단위 테스트
@@ -116,6 +117,18 @@ Welcome to the Python Study Wiki. This Wiki serves as a central repository for t
 - [KR_Optimization](https://github.com/somaz94/python-study/wiki/KR_Optimization) - 성능 최적화
 - [KR_Memory](https://github.com/somaz94/python-study/wiki/KR_Memory) - 메모리 관리
 - [KR_BestPractices](https://github.com/somaz94/python-study/wiki/KR_BestPractices) - 모범 사례
+
+11. 데이터 과학
+- [KR_Numpy](https://github.com/somaz94/python-study/wiki/KR_Numpy) - NumPy
+- [KR_Pandas](https://github.com/somaz94/python-study/wiki/KR_Pandas) - Pandas
+- [KR_Matplotlib](https://github.com/somaz94/python-study/wiki/KR_Matplotlib) - Matplotlib
+- [KR_Scikit](https://github.com/somaz94/python-study/wiki/KR_Scikit) - Scikit-learn
+
+12. 메시지 & 캐시
+- [KR_Redis](https://github.com/somaz94/python-study/wiki/KR_Redis) - Redis
+- [KR_RabbitMQ](https://github.com/somaz94/python-study/wiki/KR_RabbitMQ) - RabbitMQ
+- [KR_Kafka](https://github.com/somaz94/python-study/wiki/KR_Kafka) - Kafka
+- [KR_Memcached](https://github.com/somaz94/python-study/wiki/KR_Memcached) - Memcached
 
 <br/>
 

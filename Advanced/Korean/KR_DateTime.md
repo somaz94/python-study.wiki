@@ -1,7 +1,7 @@
 # 파이썬 날짜와 시간
 
 ## 1. datetime 모듈
-가장 일반적으로 사용되는 날짜/시간 처리 모듈입니다.
+가장 일반적으로 사용되는 날짜/시간 처리 모듈이다.
 
 ```python
 from datetime import datetime, date, time, timedelta

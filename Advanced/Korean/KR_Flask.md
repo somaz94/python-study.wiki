@@ -1,7 +1,7 @@
 # 파이썬 Flask
 
 ## 1. Flask 기초
-Flask는 가볍고 유연한 파이썬 웹 프레임워크입니다.
+Flask는 가볍고 유연한 파이썬 웹 프레임워크이다.
 
 ```python
 from flask import Flask, request, jsonify

@@ -1,7 +1,7 @@
 # 파이썬 PostgreSQL 데이터베이스
 
 ## 1. PostgreSQL 기초
-PostgreSQL은 강력한 오픈소스 객체-관계형 데이터베이스 시스템입니다.
+PostgreSQL은 강력한 오픈소스 객체-관계형 데이터베이스 시스템이다.
 
 ```python
 import psycopg2

@@ -1,7 +1,7 @@
 # 파이썬 단위 테스트
 
 ## 1. unittest 기초
-unittest는 파이썬의 기본 테스트 프레임워크입니다.
+unittest는 파이썬의 기본 테스트 프레임워크이다.
 
 ```python
 import unittest

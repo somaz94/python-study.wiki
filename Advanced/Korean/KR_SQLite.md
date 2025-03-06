@@ -1,7 +1,7 @@
 # 파이썬 SQLite 데이터베이스
 
 ## 1. SQLite 기초
-SQLite는 파일 기반의 경량 관계형 데이터베이스입니다.
+SQLite는 파일 기반의 경량 관계형 데이터베이스이다.
 
 ```python
 import sqlite3

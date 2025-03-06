@@ -1,7 +1,7 @@
 # 파이썬 MySQL 데이터베이스
 
 ## 1. MySQL 기초
-MySQL은 가장 널리 사용되는 오픈소스 관계형 데이터베이스입니다.
+MySQL은 가장 널리 사용되는 오픈소스 관계형 데이터베이스이다.
 
 ```python
 import mysql.connector

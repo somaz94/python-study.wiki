@@ -1,7 +1,7 @@
 # 파이썬 GraphQL
 
 ## 1. GraphQL 기초
-GraphQL은 API를 위한 쿼리 언어이며, 기존 데이터로 쿼리를 실행하기 위한 런타임입니다.
+GraphQL은 API를 위한 쿼리 언어이며, 기존 데이터로 쿼리를 실행하기 위한 런타임이다.
 
 ```python
 import graphene

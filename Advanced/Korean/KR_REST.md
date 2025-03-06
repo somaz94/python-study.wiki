@@ -1,7 +1,7 @@
 # 파이썬 REST API
 
 ## 1. REST API 기초
-REST(Representational State Transfer)는 웹 서비스를 위한 아키텍처 스타일입니다.
+REST(Representational State Transfer)는 웹 서비스를 위한 아키텍처 스타일이다.
 
 ```python
 from flask import Flask, request, jsonify

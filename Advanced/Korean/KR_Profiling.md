@@ -1,7 +1,7 @@
 # 파이썬 성능 프로파일링
 
 ## 1. cProfile 사용하기
-내장된 cProfile을 사용한 기본적인 프로파일링입니다.
+내장된 cProfile을 사용한 기본적인 프로파일링이다.
 
 ```python
 import cProfile
