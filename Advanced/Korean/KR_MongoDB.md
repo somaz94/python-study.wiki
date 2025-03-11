@@ -1,7 +1,10 @@
-# 파이썬 MongoDB 데이터베이스
+### 📌 Python MongoDB 개념 정리
 
-## 1. MongoDB 기초
-MongoDB는 문서 지향 NoSQL 데이터베이스이다.
+---
+
+## **1️⃣ MongoDB 기초**
+
+MongoDB는 문서 지향 NoSQL 데이터베이스입니다.
 
 ```python
 from pymongo import MongoClient
@@ -15,7 +18,14 @@ users = db.users
 posts = db.posts
 ```
 
-## 2. 기본 CRUD 작업
+✅ **특징:**
+- 문서 지향 데이터베이스
+- NoSQL 구조
+- 유연한 스키마
+
+---
+
+## **2️⃣ 기본 CRUD 작업**
 
 ```python
 # 문서 생성 (Create)
@@ -48,7 +58,14 @@ def delete_user(user_id):
     return result.deleted_count > 0
 ```
 
-## 3. 고급 쿼리 작업
+✅ **특징:**
+- CRUD 연산
+- 예외 처리
+- ID 관리
+
+---
+
+## **3️⃣ 고급 쿼리 작업**
 
 ```python
 # 복잡한 쿼리
@@ -82,7 +99,14 @@ def create_indexes():
     posts.create_index([('title', 'text'), ('content', 'text')])
 ```
 
-## 4. 데이터 모델링
+✅ **특징:**
+- 집계 파이프라인
+- 조인 연산
+- 인덱스 관리
+
+---
+
+## **4️⃣ 데이터 모델링**
 
 ```python
 from datetime import datetime
@@ -105,21 +129,16 @@ class User:
         user = cls(data['name'], data['email'])
         user.created_at = data.get('created_at', datetime.utcnow())
         return user
-
-class MongoDBHandler:
-    def __init__(self, collection):
-        self.collection = collection
-    
-    def save(self, document):
-        if isinstance(document, dict):
-            return self.collection.insert_one(document)
-        return self.collection.insert_one(document.to_dict())
-    
-    def find_by_field(self, field, value):
-        return self.collection.find_one({field: value})
 ```
 
-## 5. 벌크 작업
+✅ **특징:**
+- 객체 매핑
+- 시간 관리
+- 직렬화
+
+---
+
+## **5️⃣ 벌크 작업**
 
 ```python
 def bulk_insert(documents):
@@ -142,82 +161,15 @@ def bulk_update(filter_criteria, update_data):
         return 0
 ```
 
-## 6. 실용적인 예제
+✅ **특징:**
+- 대량 데이터 처리
+- 성능 최적화
+- 에러 처리
 
-### 로깅 시스템
-```python
-class MongoLogger:
-    def __init__(self, db):
-        self.logs = db.logs
-        self.setup_indexes()
-    
-    def setup_indexes(self):
-        self.logs.create_index([('timestamp', -1)])
-        self.logs.create_index([('level', 1)])
-        self.logs.create_index([('source', 1)])
-    
-    def log(self, level, message, source=None, **kwargs):
-        log_entry = {
-            'timestamp': datetime.utcnow(),
-            'level': level,
-            'message': message,
-            'source': source,
-            'metadata': kwargs
-        }
-        return self.logs.insert_one(log_entry)
-    
-    def get_logs(self, level=None, start_date=None, end_date=None):
-        query = {}
-        if level:
-            query['level'] = level
-        if start_date or end_date:
-            query['timestamp'] = {}
-            if start_date:
-                query['timestamp']['$gte'] = start_date
-            if end_date:
-                query['timestamp']['$lte'] = end_date
-        
-        return self.logs.find(query).sort('timestamp', -1)
-```
+---
 
-### 캐시 시스템
-```python
-class MongoCache:
-    def __init__(self, db):
-        self.cache = db.cache
-        self.setup()
-    
-    def setup(self):
-        self.cache.create_index([('key', 1)], unique=True)
-        self.cache.create_index([('expires_at', 1)],
-                              expireAfterSeconds=0)
-    
-    def set(self, key, value, ttl_seconds=None):
-        document = {
-            'key': key,
-            'value': value,
-            'updated_at': datetime.utcnow()
-        }
-        
-        if ttl_seconds:
-            document['expires_at'] = datetime.utcnow() + \
-                                   timedelta(seconds=ttl_seconds)
-        
-        self.cache.update_one(
-            {'key': key},
-            {'$set': document},
-            upsert=True
-        )
-    
-    def get(self, key):
-        result = self.cache.find_one({'key': key})
-        return result['value'] if result else None
-    
-    def delete(self, key):
-        self.cache.delete_one({'key': key})
-```
-
-## 7. 주요 팁
+## **주요 팁**
+✅ **모범 사례:**
 - 적절한 인덱스 사용
 - 샤딩 고려
 - 복제 설정

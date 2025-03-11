@@ -1,6 +1,10 @@
-# 파이썬 메모리 관리
+### 📌 Python 메모리 관리 개념 정리
 
-## 1. 메모리 기본 개념
+---
+
+## **1️⃣ 메모리 기본 개념**
+
+파이썬의 메모리 관리 방식과 기본 개념을 설명합니다.
 
 ```python
 import sys
@@ -28,7 +32,14 @@ def compare_memory_usage():
     print(f"Bytes size: {get_size(bytes_obj)} bytes")
 ```
 
-## 2. 가비지 컬렉션
+✅ **특징:**
+- 객체 크기 측정
+- 메모리 사용량 비교
+- 기본 자료구조 이해
+
+---
+
+## **2️⃣ 가비지 컬렉션**
 
 ```python
 import gc
@@ -69,7 +80,14 @@ def create_cycle():
     node2.set_ref(node1)
 ```
 
-## 3. 메모리 누수 방지
+✅ **특징:**
+- 자동 메모리 관리
+- 순환 참조 처리
+- 약한 참조 활용
+
+---
+
+## **3️⃣ 메모리 누수 방지**
 
 ```python
 from contextlib import contextmanager
@@ -110,7 +128,14 @@ class ResourceManager:
         self.release_all()
 ```
 
-## 4. 메모리 프로파일링
+✅ **특징:**
+- 메모리 추적
+- 누수 감지
+- 컨텍스트 관리
+
+---
+
+## **4️⃣ 메모리 프로파일링**
 
 ```python
 from memory_profiler import profile
@@ -141,7 +166,14 @@ class MemoryProfiler:
         return result
 ```
 
-## 5. 대용량 데이터 처리
+✅ **특징:**
+- 사용량 모니터링
+- 성능 분석
+- 최적화 지원
+
+---
+
+## **5️⃣ 대용량 데이터 처리**
 
 ```python
 from typing import Iterator, Generator
@@ -178,69 +210,15 @@ class MemoryEfficientList:
                 yield line.strip()
 ```
 
-## 6. 실용적인 예제
+✅ **특징:**
+- 스트리밍 처리
+- 제너레이터 활용
+- 파일 기반 처리
 
-### 이미지 처리 최적화
-```python
-from PIL import Image
-import numpy as np
-from typing import Tuple
+---
 
-class ImageProcessor:
-    def __init__(self, max_size: Tuple[int, int]):
-        self.max_size = max_size
-    
-    def process_image(self, image_path: str) -> Image.Image:
-        """메모리 효율적인 이미지 처리"""
-        with Image.open(image_path) as img:
-            # 이미지 크기 조정
-            if img.size > self.max_size:
-                img.thumbnail(self.max_size)
-            
-            # 메모리 효율적인 처리를 위해 복사본 생성
-            processed = img.copy()
-        return processed
-    
-    def batch_process(self, image_paths: List[str]):
-        """여러 이미지 일괄 처리"""
-        for path in image_paths:
-            yield self.process_image(path)
-```
-
-### 데이터베이스 쿼리 최적화
-```python
-from sqlalchemy import create_engine
-from typing import Generator
-
-class DatabaseHandler:
-    def __init__(self, connection_string: str):
-        self.engine = create_engine(connection_string)
-    
-    def stream_results(self, query: str) -> Generator[dict, None, None]:
-        """대용량 쿼리 결과를 스트리밍"""
-        with self.engine.connect() as conn:
-            result = conn.execution_options(
-                stream_results=True
-            ).execute(query)
-            
-            for row in result:
-                yield dict(row)
-    
-    def batch_insert(self, table: str, data: Iterator[dict], batch_size: int = 1000):
-        """대용량 데이터 배치 삽입"""
-        buffer = []
-        
-        for item in data:
-            buffer.append(item)
-            if len(buffer) >= batch_size:
-                self._insert_batch(table, buffer)
-                buffer = []
-        
-        if buffer:
-            self._insert_batch(table, buffer)
-```
-
-## 7. 주요 팁
+## **주요 팁**
+✅ **모범 사례:**
 - 제너레이터 활용
 - 약한 참조 사용
 - 순환 참조 방지

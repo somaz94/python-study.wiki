@@ -1,7 +1,10 @@
-# 파이썬 HTTP 통신
+### 📌 Python HTTP 통신 개념 정리
 
-## 1. HTTP 기초
-HTTP는 클라이언트와 서버 간의 통신을 위한 프로토콜이다.
+---
+
+## **1️⃣ HTTP 기초**
+
+HTTP는 클라이언트와 서버 간의 통신을 위한 프로토콜입니다.
 
 ```python
 import requests
@@ -17,7 +20,14 @@ data = {'key': 'value'}
 response = requests.post('https://api.example.com/data', json=data)
 ```
 
-## 2. 요청 헤더와 매개변수
+✅ **특징:**
+- 간단한 요청/응답
+- JSON 처리
+- 상태 코드 확인
+
+---
+
+## **2️⃣ 요청 헤더와 매개변수**
 
 ```python
 # 헤더 추가
@@ -41,7 +51,14 @@ response = requests.get(
 )
 ```
 
-## 3. 세션 관리
+✅ **특징:**
+- 헤더 커스터마이징
+- 매개변수 전달
+- 인증 처리
+
+---
+
+## **3️⃣ 세션 관리**
 
 ```python
 # 세션 사용
@@ -58,7 +75,14 @@ with requests.Session() as session:
     response = session.get('https://api.example.com/data')
 ```
 
-## 4. 에러 처리와 재시도
+✅ **특징:**
+- 세션 재사용
+- 헤더 유지
+- 리소스 관리
+
+---
+
+## **4️⃣ 에러 처리와 재시도**
 
 ```python
 import time
@@ -74,27 +98,17 @@ def make_request_with_retry(url, max_retries=3, delay=1):
             if attempt == max_retries - 1:
                 raise e
             time.sleep(delay * (attempt + 1))
-    
-    return None
-
-# 상세한 에러 처리
-def safe_request(url):
-    try:
-        response = requests.get(url)
-        response.raise_for_status()
-        return response.json()
-    except requests.exceptions.HTTPError as e:
-        print(f"HTTP 에러: {e}")
-    except requests.exceptions.ConnectionError as e:
-        print(f"연결 에러: {e}")
-    except requests.exceptions.Timeout as e:
-        print(f"타임아웃 에러: {e}")
-    except requests.exceptions.RequestException as e:
-        print(f"기타 에러: {e}")
     return None
 ```
 
-## 5. 비동기 HTTP 요청
+✅ **특징:**
+- 예외 처리
+- 재시도 로직
+- 지연 시간 설정
+
+---
+
+## **5️⃣ 비동기 HTTP 요청**
 
 ```python
 import aiohttp
@@ -115,14 +129,17 @@ async def main():
         tasks = [fetch_url(session, url) for url in urls]
         results = await asyncio.gather(*tasks)
         return results
-
-# 실행
-asyncio.run(main())
 ```
 
-## 6. 실용적인 예제
+✅ **특징:**
+- 비동기 처리
+- 동시 요청
+- 성능 최적화
 
-### REST API 클라이언트
+---
+
+## **6️⃣ 실용적인 예제**
+
 ```python
 class APIClient:
     def __init__(self, base_url, api_key=None):
@@ -142,87 +159,17 @@ class APIClient:
     
     def get(self, endpoint, params=None):
         return self._make_request('GET', endpoint, params=params)
-    
-    def post(self, endpoint, data=None, json=None):
-        return self._make_request('POST', endpoint, data=data, json=json)
-    
-    def put(self, endpoint, data=None):
-        return self._make_request('PUT', endpoint, json=data)
-    
-    def delete(self, endpoint):
-        return self._make_request('DELETE', endpoint)
-
-# 사용 예시
-api = APIClient('https://api.example.com', api_key='your-key')
-users = api.get('/users', params={'page': 1})
 ```
 
-### 웹 스크래퍼
-```python
-from bs4 import BeautifulSoup
+✅ **특징:**
+- 클래스 기반 구현
+- 메서드 추상화
+- 재사용성
 
-class WebScraper:
-    def __init__(self):
-        self.session = requests.Session()
-        self.session.headers.update({
-            'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
-        })
-    
-    def scrape_page(self, url):
-        try:
-            response = self.session.get(url)
-            response.raise_for_status()
-            soup = BeautifulSoup(response.text, 'html.parser')
-            return soup
-        except Exception as e:
-            print(f"스크래핑 에러: {e}")
-            return None
-    
-    def extract_data(self, soup, selector):
-        try:
-            elements = soup.select(selector)
-            return [elem.text.strip() for elem in elements]
-        except Exception as e:
-            print(f"데이터 추출 에러: {e}")
-            return []
+---
 
-# 사용 예시
-scraper = WebScraper()
-soup = scraper.scrape_page('https://example.com')
-titles = scraper.extract_data(soup, 'h2.title')
-```
-
-### 파일 다운로더
-```python
-class FileDownloader:
-    def __init__(self, chunk_size=8192):
-        self.chunk_size = chunk_size
-    
-    def download_file(self, url, filepath):
-        try:
-            response = requests.get(url, stream=True)
-            response.raise_for_status()
-            
-            total_size = int(response.headers.get('content-length', 0))
-            block_count = 0
-            
-            with open(filepath, 'wb') as file:
-                for chunk in response.iter_content(self.chunk_size):
-                    if chunk:
-                        file.write(chunk)
-                        block_count += 1
-                        
-                        if total_size:
-                            progress = (block_count * self.chunk_size / total_size) * 100
-                            print(f"다운로드 진행률: {progress:.2f}%")
-            
-            return True
-        except Exception as e:
-            print(f"다운로드 에러: {e}")
-            return False
-```
-
-## 7. 주요 팁
+## **주요 팁**
+✅ **모범 사례:**
 - 타임아웃 설정
 - 적절한 에러 처리
 - 세션 재사용

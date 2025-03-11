@@ -1,6 +1,8 @@
-# 파이썬 성능 최적화
+### 📌 Python 성능 최적화 개념 정리
 
-## 1. 코드 최적화 기본
+---
+
+## **1️⃣ 코드 최적화 기본**
 
 ```python
 from typing import List, Dict
@@ -30,7 +32,14 @@ def fibonacci(n: int) -> int:
     return fibonacci(n-1) + fibonacci(n-2)
 ```
 
-## 2. 데이터 구조 최적화
+✅ **특징:**
+- 리스트 컴프리헨션
+- 제너레이터 활용
+- 캐싱 구현
+
+---
+
+## **2️⃣ 데이터 구조 최적화**
 
 ```python
 from collections import defaultdict, Counter, deque
@@ -59,7 +68,14 @@ for word in words:
 numbers = array.array('i', [1, 2, 3, 4, 5])
 ```
 
-## 3. 알고리즘 최적화
+✅ **특징:**
+- 효율적인 자료구조
+- 메모리 최적화
+- 검색 성능 향상
+
+---
+
+## **3️⃣ 알고리즘 최적화**
 
 ```python
 from typing import List, Set
@@ -88,22 +104,26 @@ def knapsack(values: List[int], weights: List[int], capacity: int) -> int:
     for i in range(1, n + 1):
         for w in range(capacity + 1):
             if weights[i-1] <= w:
-                dp[i][w] = max(
-                    dp[i-1][w],
-                    dp[i-1][w-weights[i-1]] + values[i-1]
-                )
+                dp[i][w] = max(dp[i-1][w],
+                             dp[i-1][w-weights[i-1]] + values[i-1])
             else:
                 dp[i][w] = dp[i-1][w]
     
     return dp[n][capacity]
 ```
 
-## 4. 병렬 처리와 비동기 처리
+✅ **특징:**
+- 효율적인 알고리즘
+- 시간 복잡도 개선
+- 공간 복잡도 고려
+
+---
+
+## **4️⃣ 병렬 처리와 비동기 처리**
 
 ```python
 import asyncio
-from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
-from typing import List, Callable
+from concurrent.futures import ProcessPoolExecutor
 import multiprocessing
 
 # 1. 멀티프로세싱
@@ -132,7 +152,14 @@ async def process_data_async(data: List[int]) -> List[int]:
     return await asyncio.gather(*tasks)
 ```
 
-## 5. 메모리 최적화
+✅ **특징:**
+- 병렬 처리
+- 비동기 처리
+- 리소스 활용
+
+---
+
+## **5️⃣ 메모리 최적화**
 
 ```python
 from typing import Iterator, Generator
@@ -144,106 +171,27 @@ def read_large_file(file_path: str) -> Generator[str, None, None]:
         for line in f:
             yield line.strip()
 
-# 2. 슬라이싱 대신 이터레이터 사용
-def process_data_iterator(data: Iterator) -> Iterator:
-    return (x * 2 for x in data)
-
-# 3. 메모리 누수 방지
+# 2. 메모리 누수 방지
 class ResourceManager:
     def __init__(self):
         self.resources = []
-    
-    def add_resource(self, resource):
-        self.resources.append(resource)
     
     def cleanup(self):
         for resource in self.resources:
             resource.close()
         self.resources.clear()
-        gc.collect()  # 가비지 컬렉션 강제 실행
+        gc.collect()
 ```
 
-## 6. 실용적인 예제
+✅ **특징:**
+- 메모리 관리
+- 리소스 해제
+- 가비지 컬렉션
 
-### 데이터베이스 최적화
-```python
-from sqlalchemy import create_engine, text
-from typing import List, Dict
+---
 
-class DatabaseOptimizer:
-    def __init__(self, connection_string: str):
-        self.engine = create_engine(connection_string)
-    
-    def bulk_insert(self, table: str, data: List[Dict]):
-        # 배치 처리로 최적화
-        batch_size = 1000
-        for i in range(0, len(data), batch_size):
-            batch = data[i:i + batch_size]
-            with self.engine.begin() as conn:
-                conn.execute(
-                    text(f"INSERT INTO {table} (col1, col2) VALUES (:col1, :col2)"),
-                    batch
-                )
-    
-    def optimize_query(self, query: str) -> str:
-        # 쿼리 최적화 로직
-        # 예: EXPLAIN ANALYZE 사용
-        with self.engine.connect() as conn:
-            result = conn.execute(text(f"EXPLAIN ANALYZE {query}"))
-            return result.fetchall()
-```
-
-### 캐시 최적화
-```python
-from functools import lru_cache
-import time
-from typing import Any, Callable
-
-class CacheManager:
-    def __init__(self):
-        self.cache = {}
-        self.ttl = {}
-    
-    def get(self, key: str) -> Any:
-        if key in self.cache:
-            if time.time() < self.ttl.get(key, 0):
-                return self.cache[key]
-            else:
-                del self.cache[key]
-                del self.ttl[key]
-        return None
-    
-    def set(self, key: str, value: Any, ttl_seconds: int = 300):
-        self.cache[key] = value
-        self.ttl[key] = time.time() + ttl_seconds
-    
-    def clear_expired(self):
-        current_time = time.time()
-        expired_keys = [
-            k for k, v in self.ttl.items() 
-            if current_time > v
-        ]
-        for k in expired_keys:
-            del self.cache[k]
-            del self.ttl[k]
-
-def cached_function(ttl_seconds: int = 300) -> Callable:
-    def decorator(func: Callable) -> Callable:
-        cache = CacheManager()
-        
-        def wrapper(*args, **kwargs):
-            key = str(args) + str(kwargs)
-            result = cache.get(key)
-            if result is None:
-                result = func(*args, **kwargs)
-                cache.set(key, result, ttl_seconds)
-            return result
-        
-        return wrapper
-    return decorator
-```
-
-## 7. 주요 팁
+## **주요 팁**
+✅ **모범 사례:**
 - 프로파일링 도구 활용
 - 병목 지점 식별
 - 적절한 자료구조 선택

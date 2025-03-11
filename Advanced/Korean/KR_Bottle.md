@@ -1,7 +1,10 @@
-# 파이썬 Bottle
+### 📌 Python Bottle 개념 정리
 
-## 1. Bottle 기초
-Bottle은 단일 파일로 구성된 간단하고 가벼운 WSGI 웹 프레임워크이다.
+---
+
+## **1️⃣ Bottle 기초**
+
+Bottle은 단일 파일로 구성된 간단하고 가벼운 WSGI 웹 프레임워크입니다.
 
 ```python
 from bottle import Bottle, run, response
@@ -31,7 +34,14 @@ if __name__ == '__main__':
     run(app, host='localhost', port=8080, debug=True)
 ```
 
-## 2. 라우팅과 HTTP 메서드
+✅ **특징:**
+- 단일 파일 구성
+- 간단한 라우팅 시스템
+- JSON 응답 지원
+
+---
+
+## **2️⃣ 라우팅과 HTTP 메서드**
 
 ```python
 from bottle import route, get, post, put, delete
@@ -62,7 +72,14 @@ def delete_item(id):
     return {'status': 'deleted'}
 ```
 
-## 3. 템플릿과 정적 파일
+✅ **특징:**
+- 다양한 HTTP 메서드 지원
+- URL 패턴 매칭
+- 데코레이터 기반 라우팅
+
+---
+
+## **3️⃣ 템플릿과 정적 파일**
 
 ```python
 from bottle import template, static_file
@@ -89,7 +106,14 @@ def hello_template(name):
 """
 ```
 
-## 4. 데이터베이스 통합
+✅ **특징:**
+- 템플릿 엔진 내장
+- 정적 파일 서빙
+- 간단한 템플릿 문법
+
+---
+
+## **4️⃣ 데이터베이스 통합**
 
 ```python
 import sqlite3
@@ -130,7 +154,14 @@ def create_user():
         conn.close()
 ```
 
-## 5. 미들웨어와 플러그인
+✅ **특징:**
+- 다양한 DB 지원
+- 커넥션 관리
+- 트랜잭션 처리
+
+---
+
+## **5️⃣ 미들웨어와 플러그인**
 
 ```python
 from bottle import hook, response
@@ -159,7 +190,14 @@ class AuthPlugin:
 app.install(AuthPlugin())
 ```
 
-## 6. 실용적인 예제
+✅ **특징:**
+- 미들웨어 시스템
+- 플러그인 아키텍처
+- 인증 처리 지원
+
+---
+
+## **6️⃣ 실용적인 예제**
 
 ### RESTful API 구현
 ```python
@@ -281,7 +319,7 @@ def handle_errors(fn):
     return wrapper
 ```
 
-## 7. 주요 팁
+✅ **주요 팁:**
 - 라우팅 최적화
 - 에러 처리 구현
 - 세션 관리

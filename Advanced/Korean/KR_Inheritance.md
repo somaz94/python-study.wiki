@@ -1,7 +1,10 @@
-# 파이썬 상속과 다형성
+### 📌 Python 상속과 다형성 개념 정리
 
-## 1. 상속 기초
-클래스 간의 코드 재사용을 위한 메커니즘이다.
+---
+
+## **1️⃣ 상속 기초**
+
+클래스 간의 코드 재사용을 위한 메커니즘입니다.
 
 ```python
 # 기본 상속
@@ -24,7 +27,14 @@ dog = Dog("멍멍이")
 print(dog.speak())  # 멍멍이가 멍멍!
 ```
 
-## 2. 다중 상속
+✅ **특징:**
+- 코드 재사용
+- 메서드 오버라이딩
+- 계층 구조
+
+---
+
+## **2️⃣ 다중 상속**
 
 ```python
 class Flying:
@@ -38,13 +48,16 @@ class Swimming:
 class Duck(Flying, Swimming):
     def __init__(self, name):
         self.name = name
-
-duck = Duck("도널드")
-print(duck.fly())   # 날 수 있음
-print(duck.swim())  # 수영할 수 있음
 ```
 
-## 3. super() 사용
+✅ **특징:**
+- 여러 클래스 상속
+- 기능 조합
+- MRO 고려
+
+---
+
+## **3️⃣ super() 사용**
 
 ```python
 class Parent:
@@ -61,12 +74,16 @@ class Child(Parent):
     
     def greet(self):
         return super().greet() + f", {self.age}살이야"
-
-child = Child("영희", 10)
-print(child.greet())  # 안녕, 나는 영희, 10살이야
 ```
 
-## 4. 추상 클래스
+✅ **특징:**
+- 부모 클래스 메서드 호출
+- 초기화 체인
+- 메서드 확장
+
+---
+
+## **4️⃣ 추상 클래스**
 
 ```python
 from abc import ABC, abstractmethod
@@ -92,35 +109,14 @@ class Rectangle(Shape):
         return 2 * (self.width + self.height)
 ```
 
-## 5. 메서드 오버라이딩
+✅ **특징:**
+- 인터페이스 정의
+- 구현 강제
+- 설계 명확화
 
-```python
-class Vehicle:
-    def start_engine(self):
-        return "엔진 시동"
+---
 
-class ElectricCar(Vehicle):
-    def start_engine(self):  # 메서드 오버라이딩
-        return "전기 모터 작동"
-
-car = ElectricCar()
-print(car.start_engine())  # 전기 모터 작동
-```
-
-## 6. isinstance와 issubclass
-
-```python
-# 인스턴스 타입 확인
-dog = Dog("멍멍이")
-print(isinstance(dog, Dog))      # True
-print(isinstance(dog, Animal))   # True
-
-# 클래스 관계 확인
-print(issubclass(Dog, Animal))   # True
-print(issubclass(Dog, Cat))      # False
-```
-
-## 7. 믹스인(Mixin) 패턴
+## **5️⃣ 믹스인(Mixin) 패턴**
 
 ```python
 class JSONMixin:
@@ -137,9 +133,20 @@ user = User("홍길동", 30)
 print(user.to_json())  # {"name": "홍길동", "age": 30}
 ```
 
-## 주요 팁
+✅ **특징:**
+- 기능 재사용
+- 코드 모듈화
+- 유연한 확장
+
+---
+
+## **주요 팁**
+✅ **모범 사례:**
 - 단일 상속 우선 사용
-- 다중 상속 시 MRO(Method Resolution Order) 고려
+- 다중 상속 시 MRO 고려
 - 추상 클래스로 인터페이스 정의
 - super() 활용하여 부모 클래스 메서드 호출
 - 적절한 메서드 오버라이딩으로 다형성 구현
+- 믹스인으로 기능 확장
+- 타입 검사 활용 (isinstance, issubclass)
+- 명확한 계층 구조 설계

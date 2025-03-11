@@ -1,7 +1,10 @@
-# 파이썬 REST API
+### 📌 Python REST API 개념 정리
 
-## 1. REST API 기초
-REST(Representational State Transfer)는 웹 서비스를 위한 아키텍처 스타일이다.
+---
+
+## **1️⃣ REST API 기초**
+
+REST(Representational State Transfer)는 웹 서비스를 위한 아키텍처 스타일입니다.
 
 ```python
 from flask import Flask, request, jsonify
@@ -33,7 +36,14 @@ class UserResource(Resource):
 api.add_resource(UserResource, '/users/<int:user_id>')
 ```
 
-## 2. REST API 클라이언트
+✅ **특징:**
+- HTTP 메서드 구현
+- 리소스 기반 설계
+- 상태 코드 활용
+
+---
+
+## **2️⃣ REST API 클라이언트**
 
 ```python
 import requests
@@ -62,7 +72,14 @@ class RESTClient:
         return response.json()
 ```
 
-## 3. API 인증과 보안
+✅ **특징:**
+- 세션 관리
+- 헤더 설정
+- 에러 처리
+
+---
+
+## **3️⃣ API 인증과 보안**
 
 ```python
 from functools import wraps
@@ -96,7 +113,14 @@ class SecureResource(Resource):
         return {'message': '보호된 리소스'}
 ```
 
-## 4. API 버전 관리
+✅ **특징:**
+- JWT 인증
+- 데코레이터 패턴
+- 에러 처리
+
+---
+
+## **4️⃣ API 버전 관리**
 
 ```python
 class APIv1(Resource):
@@ -121,147 +145,15 @@ class VersionedResource(Resource):
             return {'version': '2.0', 'data': 'enhanced data'}
 ```
 
-## 5. 응답 형식과 에러 처리
+✅ **특징:**
+- 버전 관리
+- URL 라우팅
+- 헤더 기반 버전
 
-```python
-class APIResponse:
-    @staticmethod
-    def success(data=None, message=None, status_code=200):
-        response = {
-            'success': True,
-            'data': data,
-            'message': message
-        }
-        return response, status_code
-    
-    @staticmethod
-    def error(message, status_code=400):
-        response = {
-            'success': False,
-            'error': message
-        }
-        return response, status_code
+---
 
-class UserAPI(Resource):
-    def get(self, user_id):
-        try:
-            user = find_user(user_id)
-            if not user:
-                return APIResponse.error(
-                    '사용자를 찾을 수 없습니다', 
-                    404
-                )
-            return APIResponse.success(user)
-        except Exception as e:
-            return APIResponse.error(str(e), 500)
-```
-
-## 6. 실용적인 예제
-
-### CRUD API 구현
-```python
-from flask_sqlalchemy import SQLAlchemy
-
-db = SQLAlchemy(app)
-
-class User(db.Model):
-    id = db.Column(db.Integer, primary_key=True)
-    name = db.Column(db.String(80), nullable=False)
-    email = db.Column(db.String(120), unique=True, nullable=False)
-
-class UserAPI(Resource):
-    def get(self, user_id=None):
-        if user_id:
-            user = User.query.get_or_404(user_id)
-            return {
-                'id': user.id,
-                'name': user.name,
-                'email': user.email
-            }
-        
-        users = User.query.all()
-        return [{
-            'id': user.id,
-            'name': user.name,
-            'email': user.email
-        } for user in users]
-    
-    def post(self):
-        data = request.get_json()
-        user = User(
-            name=data['name'],
-            email=data['email']
-        )
-        
-        try:
-            db.session.add(user)
-            db.session.commit()
-            return {'id': user.id}, 201
-        except Exception as e:
-            db.session.rollback()
-            return {'error': str(e)}, 400
-```
-
-### 페이지네이션 구현
-```python
-class PaginatedResource(Resource):
-    def get(self):
-        page = request.args.get('page', 1, type=int)
-        per_page = request.args.get('per_page', 10, type=int)
-        
-        pagination = User.query.paginate(
-            page=page,
-            per_page=per_page,
-            error_out=False
-        )
-        
-        return {
-            'items': [{
-                'id': user.id,
-                'name': user.name
-            } for user in pagination.items],
-            'meta': {
-                'page': page,
-                'per_page': per_page,
-                'total': pagination.total,
-                'pages': pagination.pages
-            }
-        }
-```
-
-### 캐시 구현
-```python
-from functools import wraps
-from datetime import datetime, timedelta
-
-def cache_response(timeout=5):
-    def decorator(f):
-        cache = {}
-        
-        @wraps(f)
-        def decorated(*args, **kwargs):
-            key = str(args) + str(kwargs)
-            
-            if key in cache:
-                result, timestamp = cache[key]
-                if datetime.now() - timestamp < timedelta(minutes=timeout):
-                    return result
-            
-            result = f(*args, **kwargs)
-            cache[key] = (result, datetime.now())
-            return result
-        
-        return decorated
-    return decorator
-
-class CachedResource(Resource):
-    @cache_response(timeout=5)
-    def get(self):
-        # 비용이 많이 드는 연산
-        return {'data': 'expensive computation result'}
-```
-
-## 7. 주요 팁
+## **주요 팁**
+✅ **모범 사례:**
 - API 문서화
 - 적절한 HTTP 상태 코드 사용
 - 요청 검증

@@ -1,7 +1,10 @@
-# 파이썬 Tornado
+### 📌 Python Tornado 개념 정리
 
-## 1. Tornado 기초
-Tornado는 비동기 네트워킹 라이브러리와 웹 프레임워크를 포함하는 파이썬 웹 프레임워크이다.
+---
+
+## **1️⃣ Tornado 기초**
+
+Tornado는 비동기 네트워킹 라이브러리와 웹 프레임워크를 포함하는 파이썬 웹 프레임워크입니다.
 
 ```python
 import tornado.ioloop
@@ -34,7 +37,14 @@ if __name__ == "__main__":
     tornado.ioloop.IOLoop.current().start()
 ```
 
-## 2. 비동기 처리
+✅ **특징:**
+- 비동기 처리
+- 라우팅 설정
+- HTTP 메서드 구현
+
+---
+
+## **2️⃣ 비동기 처리**
 
 ```python
 from tornado.gen import coroutine
@@ -62,7 +72,14 @@ class WebSocketHandler(tornado.websocket.WebSocketHandler):
         print("WebSocket closed")
 ```
 
-## 3. 데이터베이스 연동
+✅ **특징:**
+- 코루틴 사용
+- WebSocket 지원
+- 비동기 통신
+
+---
+
+## **3️⃣ 데이터베이스 연동**
 
 ```python
 import torndb
@@ -82,7 +99,6 @@ class UserHandler(tornado.web.RequestHandler, DatabaseMixin):
             raise tornado.web.HTTPError(404)
         self.write({"user": user})
 
-# 애플리케이션 설정
 class Application(tornado.web.Application):
     def __init__(self):
         handlers = [
@@ -106,7 +122,14 @@ class Application(tornado.web.Application):
         )
 ```
 
-## 4. 인증과 보안
+✅ **특징:**
+- 데이터베이스 연결
+- 쿼리 실행
+- 에러 처리
+
+---
+
+## **4️⃣ 인증과 보안**
 
 ```python
 from tornado.web import authenticated
@@ -143,130 +166,22 @@ class LoginHandler(BaseHandler):
             self.write({"token": token})
         else:
             raise tornado.web.HTTPError(401)
-
-class SecureHandler(BaseHandler):
-    @authenticated
-    async def get(self):
-        user = self.current_user
-        self.write({"message": f"안녕하세요, {user['id']}님!"})
 ```
 
-## 5. 템플릿 시스템
+✅ **특징:**
+- JWT 인증
+- 쿠키 관리
+- 보안 설정
 
-```python
-class TemplateHandler(tornado.web.RequestHandler):
-    def get(self):
-        items = ["항목1", "항목2", "항목3"]
-        self.render(
-            "template.html",
-            title="내 페이지",
-            items=items
-        )
+---
 
-# template.html
-"""
-<!DOCTYPE html>
-<html>
-<head>
-    <title>{{ title }}</title>
-</head>
-<body>
-    <h1>{{ title }}</h1>
-    <ul>
-        {% for item in items %}
-            <li>{{ item }}</li>
-        {% end %}
-    </ul>
-</body>
-</html>
-"""
-```
-
-## 6. 실용적인 예제
-
-### 실시간 채팅 애플리케이션
-```python
-class ChatWebSocket(tornado.websocket.WebSocketHandler):
-    clients = set()
-    
-    def check_origin(self, origin):
-        return True
-    
-    async def open(self):
-        ChatWebSocket.clients.add(self)
-        await self.broadcast({"type": "status", "message": "새 사용자가 참여했습니다"})
-    
-    async def on_message(self, message):
-        parsed = tornado.escape.json_decode(message)
-        await self.broadcast({
-            "type": "message",
-            "user": parsed["user"],
-            "message": parsed["message"]
-        })
-    
-    def on_close(self):
-        ChatWebSocket.clients.remove(self)
-    
-    async def broadcast(self, message):
-        for client in ChatWebSocket.clients:
-            await client.write_message(message)
-```
-
-### REST API 서비스
-```python
-class RESTHandler(tornado.web.RequestHandler):
-    def set_default_headers(self):
-        self.set_header("Content-Type", "application/json")
-        self.set_header("Access-Control-Allow-Origin", "*")
-    
-    def write_error(self, status_code, **kwargs):
-        self.write({"error": self._reason})
-
-class UserRESTHandler(RESTHandler):
-    async def get(self, user_id=None):
-        if user_id:
-            user = await self.get_user(user_id)
-            if not user:
-                raise tornado.web.HTTPError(404, "사용자를 찾을 수 없습니다")
-            self.write(user)
-        else:
-            users = await self.get_all_users()
-            self.write({"users": users})
-    
-    async def post(self):
-        data = tornado.escape.json_decode(self.request.body)
-        try:
-            user_id = await self.create_user(data)
-            self.set_status(201)
-            self.write({"id": user_id})
-        except ValueError as e:
-            raise tornado.web.HTTPError(400, str(e))
-```
-
-### 파일 업로드 처리
-```python
-class FileUploadHandler(tornado.web.RequestHandler):
-    async def post(self):
-        file_info = self.request.files['file'][0]
-        original_fname = file_info['filename']
-        extension = os.path.splitext(original_fname)[1]
-        fname = f'file_{str(uuid.uuid4())}{extension}'
-        
-        with open(os.path.join('uploads', fname), 'wb') as output_file:
-            output_file.write(file_info['body'])
-        
-        self.write({
-            'status': 'success',
-            'filename': fname
-        })
-```
-
-## 7. 주요 팁
-- 비동기 처리 활용
-- 웹소켓 최적화
-- 보안 설정 확인
+## **주요 팁**
+✅ **모범 사례:**
+- 비동기 코드 최적화
 - 에러 처리 구현
+- 보안 설정 확인
 - 로깅 설정
 - 캐싱 전략
 - 데이터베이스 최적화
 - 테스트 작성
+- 성능 모니터링

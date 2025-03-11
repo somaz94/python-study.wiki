@@ -1,7 +1,10 @@
-# 파이썬 날짜와 시간
+### 📌 Python 날짜와 시간 개념 정리
 
-## 1. datetime 모듈
-가장 일반적으로 사용되는 날짜/시간 처리 모듈이다.
+---
+
+## **1️⃣ datetime 모듈**
+
+가장 일반적으로 사용되는 날짜/시간 처리 모듈입니다.
 
 ```python
 from datetime import datetime, date, time, timedelta
@@ -22,7 +25,14 @@ print(dt.hour)    # 15
 print(dt.minute)  # 30
 ```
 
-## 2. 날짜/시간 연산
+✅ **특징:**
+- 날짜/시간 생성
+- 속성 접근
+- 현재 시간 조회
+
+---
+
+## **2️⃣ 날짜/시간 연산**
 
 ```python
 # timedelta 사용
@@ -38,7 +48,14 @@ diff = date2 - date1
 print(diff.days)  # 365
 ```
 
-## 3. 형식화와 파싱
+✅ **특징:**
+- 날짜 간 연산
+- 시간 간격 계산
+- timedelta 활용
+
+---
+
+## **3️⃣ 형식화와 파싱**
 
 ```python
 # 날짜/시간 형식화
@@ -61,7 +78,14 @@ parsed = datetime.strptime(date_string, "%Y-%m-%d %H:%M:%S")
 # %B: 월 이름
 ```
 
-## 4. 시간대 처리
+✅ **특징:**
+- 다양한 형식 지원
+- 문자열 변환
+- 유연한 파싱
+
+---
+
+## **4️⃣ 시간대 처리**
 
 ```python
 from datetime import datetime
@@ -80,9 +104,15 @@ utc_time = datetime.now(pytz.UTC)
 local_time = utc_time.astimezone(seoul_tz)
 ```
 
-## 5. 실용적인 예제
+✅ **특징:**
+- 시간대 변환
+- UTC 지원
+- pytz 활용
 
-### 나이 계산
+---
+
+## **5️⃣ 실용적인 예제**
+
 ```python
 def calculate_age(birthdate):
     today = date.today()
@@ -97,26 +127,17 @@ age = calculate_age(birthdate)
 print(f"나이: {age}세")
 ```
 
-### 작업 실행 시간 측정
-```python
-def measure_time(func):
-    def wrapper(*args, **kwargs):
-        start = datetime.now()
-        result = func(*args, **kwargs)
-        end = datetime.now()
-        print(f"실행 시간: {end - start}")
-        return result
-    return wrapper
+✅ **특징:**
+- 나이 계산
+- 날짜 비교
+- 실제 활용 사례
 
-@measure_time
-def long_running_task():
-    import time
-    time.sleep(1)
-```
+---
 
-## 6. 주요 팁
-- UTC 사용 권장 (시간대 관련 문제 방지)
-- ISO 형식 활용 (국제 표준)
+## **주요 팁**
+✅ **모범 사례:**
+- UTC 사용 권장
+- ISO 형식 활용
 - 시간대 변환 시 pytz 사용
 - 날짜 비교는 date 객체 사용
 - 시간 측정은 time.perf_counter() 고려

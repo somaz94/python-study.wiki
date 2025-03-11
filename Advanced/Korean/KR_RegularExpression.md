@@ -1,7 +1,10 @@
-# 파이썬 정규표현식
+### 📌 Python 정규표현식 개념 정리
 
-## 1. 기본 패턴
-정규표현식의 기본 패턴들이다.
+---
+
+## **1️⃣ 기본 패턴**
+
+정규표현식의 기본 패턴들입니다.
 
 ```python
 import re
@@ -18,9 +21,15 @@ match = re.search(pattern, text)
 print(match.group())  # 123
 ```
 
-## 2. 자주 사용되는 패턴
+✅ **특징:**
+- 기본 매칭
+- 메타문자 사용
+- 패턴 검색
 
-### 기본 패턴
+---
+
+## **2️⃣ 자주 사용되는 패턴**
+
 ```python
 # \d: 숫자
 # \w: 문자 또는 숫자
@@ -34,7 +43,15 @@ numbers = re.findall(r"\d+", text)
 print(numbers)  # ['123', '456']
 ```
 
-### 반복 패턴
+✅ **특징:**
+- 기본 패턴
+- 문자 클래스
+- 앵커
+
+---
+
+## **3️⃣ 반복 패턴**
+
 ```python
 # *: 0회 이상
 # +: 1회 이상
@@ -49,7 +66,14 @@ print(re.match(pattern, "caat"))    # Match
 print(re.match(pattern, "caaat"))   # Match
 ```
 
-## 3. 그룹과 참조
+✅ **특징:**
+- 반복 수량자
+- 범위 지정
+- 매칭 제어
+
+---
+
+## **4️⃣ 그룹과 참조**
 
 ```python
 # 그룹 만들기
@@ -66,7 +90,14 @@ print(match.group('last'))   # Smith
 print(match.group('first'))  # John
 ```
 
-## 4. 주요 함수들
+✅ **특징:**
+- 그룹 캡처
+- 이름 있는 그룹
+- 그룹 참조
+
+---
+
+## **5️⃣ 주요 함수들**
 
 ```python
 # re.match(): 문자열 시작부터 매칭
@@ -90,30 +121,20 @@ new_text = re.sub(r"\$", "USD ", text)
 print(new_text)  # The price is USD 23.45
 ```
 
-## 5. 실용적인 예제
+✅ **특징:**
+- 다양한 매칭 함수
+- 패턴 대체
+- 결과 처리
 
-### 이메일 검증
-```python
-def is_valid_email(email):
-    pattern = r'^[\w\.-]+@[\w\.-]+\.\w+$'
-    return bool(re.match(pattern, email))
+---
 
-print(is_valid_email("user@example.com"))  # True
-print(is_valid_email("invalid.email"))     # False
-```
-
-### 전화번호 형식화
-```python
-def format_phone(number):
-    pattern = r'(\d{3})(\d{4})(\d{4})'
-    return re.sub(pattern, r'\1-\2-\3', number)
-
-print(format_phone("01012345678"))  # 010-1234-5678
-```
-
-## 주요 팁
+## **주요 팁**
+✅ **모범 사례:**
 - 패턴은 r"" (raw string) 사용
 - 복잡한 패턴은 주석 달기
 - re.compile()로 패턴 재사용
 - 과도하게 복잡한 패턴은 피하기
 - 테스트 케이스 작성 권장
+- 성능 고려
+- 가독성 유지
+- 예외 처리 구현

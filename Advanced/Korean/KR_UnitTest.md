@@ -1,7 +1,10 @@
-# 파이썬 단위 테스트
+### 📌 Python 단위 테스트 개념 정리
 
-## 1. unittest 기초
-unittest는 파이썬의 기본 테스트 프레임워크이다.
+---
+
+## **1️⃣ unittest 기초**
+
+unittest는 파이썬의 기본 테스트 프레임워크입니다.
 
 ```python
 import unittest
@@ -27,12 +30,16 @@ class TestCalculator(unittest.TestCase):
     
     def tearDown(self):
         pass
-
-if __name__ == '__main__':
-    unittest.main()
 ```
 
-## 2. pytest 사용하기
+✅ **특징:**
+- 테스트 케이스 작성
+- setUp과 tearDown
+- assertion 메서드
+
+---
+
+## **2️⃣ pytest 사용하기**
 
 ```python
 import pytest
@@ -61,7 +68,14 @@ def test_multiply_by_two(input, expected):
     assert input * 2 == expected
 ```
 
-## 3. 모의 객체(Mock) 사용
+✅ **특징:**
+- 간단한 assert 문
+- fixture 사용
+- 매개변수화된 테스트
+
+---
+
+## **3️⃣ 모의 객체(Mock) 사용**
 
 ```python
 from unittest.mock import Mock, patch
@@ -98,40 +112,14 @@ def test_api_call(mock_get):
     assert response.json()['data'] == 'test'
 ```
 
-## 4. 테스트 커버리지
+✅ **특징:**
+- Mock 객체 생성
+- 메서드 패치
+- 호출 검증
 
-```python
-# coverage 설치: pip install coverage
-# pytest-cov 설치: pip install pytest-cov
+---
 
-# coverage 실행
-"""
-coverage run -m pytest
-coverage report
-coverage html  # HTML 리포트 생성
-"""
-
-# pytest-cov 사용
-"""
-pytest --cov=myproject tests/
-pytest --cov=myproject --cov-report=html tests/
-"""
-
-# .coveragerc 설정 파일
-"""
-[run]
-source = myproject
-omit = tests/*
-
-[report]
-exclude_lines =
-    pragma: no cover
-    def __repr__
-    raise NotImplementedError
-"""
-```
-
-## 5. 테스트 실행과 디버깅
+## **4️⃣ 테스트 실행과 디버깅**
 
 ```python
 class TestWithSetup(unittest.TestCase):
@@ -148,10 +136,6 @@ class TestWithSetup(unittest.TestCase):
         self.assertEqual(len(self.test_data), 4)
         self.assertIn(4, self.test_data)
     
-    def test_exceptions(self):
-        with self.assertRaises(IndexError):
-            value = self.test_data[10]
-    
     def tearDown(self):
         print("각 테스트 메서드 종료 후 실행")
     
@@ -160,91 +144,15 @@ class TestWithSetup(unittest.TestCase):
         print("전체 테스트 종료 후 1회 실행")
 ```
 
-## 6. 실용적인 예제
+✅ **특징:**
+- 테스트 설정
+- 테스트 정리
+- 디버깅 지원
 
-### 웹 API 테스트
-```python
-import requests
-import pytest
+---
 
-class TestAPI:
-    @pytest.fixture
-    def api_client(self):
-        return requests.Session()
-    
-    def test_get_users(self, api_client):
-        response = api_client.get('http://api.example.com/users')
-        assert response.status_code == 200
-        data = response.json()
-        assert isinstance(data, list)
-        
-    def test_create_user(self, api_client):
-        user_data = {
-            'name': 'Test User',
-            'email': 'test@example.com'
-        }
-        response = api_client.post(
-            'http://api.example.com/users',
-            json=user_data
-        )
-        assert response.status_code == 201
-        data = response.json()
-        assert data['name'] == user_data['name']
-```
-
-### 데이터베이스 테스트
-```python
-import pytest
-from sqlalchemy import create_engine
-from sqlalchemy.orm import sessionmaker
-
-class TestDatabase:
-    @pytest.fixture(scope='session')
-    def engine(self):
-        return create_engine('sqlite:///:memory:')
-    
-    @pytest.fixture
-    def session(self, engine):
-        Session = sessionmaker(bind=engine)
-        session = Session()
-        yield session
-        session.rollback()
-        session.close()
-    
-    def test_create_user(self, session):
-        user = User(name='Test', email='test@example.com')
-        session.add(user)
-        session.commit()
-        
-        saved_user = session.query(User).first()
-        assert saved_user.name == 'Test'
-```
-
-### 비동기 코드 테스트
-```python
-import pytest
-import asyncio
-
-@pytest.mark.asyncio
-async def test_async_function():
-    async def fetch_data():
-        await asyncio.sleep(0.1)
-        return {'data': 'test'}
-    
-    result = await fetch_data()
-    assert result['data'] == 'test'
-
-class TestAsyncAPI:
-    @pytest.mark.asyncio
-    async def test_async_request(self):
-        async with aiohttp.ClientSession() as session:
-            async with session.get('http://api.example.com') as response:
-                assert response.status == 200
-                data = await response.json()
-                assert 'result' in data
-```
-
-## 7. 주요 팁
+## **주요 팁**
+✅ **모범 사례:**
 - 테스트 격리 유지
 - 명확한 테스트 이름 사용
 - 하나의 테스트는 하나의 동작만 검증

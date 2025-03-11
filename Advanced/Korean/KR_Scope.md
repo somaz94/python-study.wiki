@@ -1,7 +1,10 @@
-# 파이썬 스코프와 네임스페이스
+### 📌 Python 스코프와 네임스페이스 개념 정리
 
-## 1. 스코프의 종류
-파이썬의 네 가지 스코프 레벨이다.
+---
+
+## **1️⃣ 스코프의 종류**
+
+파이썬의 네 가지 스코프 레벨입니다.
 
 ```python
 # 1. Local (지역)
@@ -25,7 +28,15 @@ outer()
 print(x)           # 'global' 출력
 ```
 
-## 2. global과 nonlocal
+✅ **특징:**
+- 지역 스코프
+- 둘러싼 함수 스코프
+- 전역 스코프
+- 내장 스코프
+
+---
+
+## **2️⃣ global과 nonlocal**
 
 ```python
 # global 키워드
@@ -52,7 +63,14 @@ def outer():
 outer()
 ```
 
-## 3. 네임스페이스
+✅ **특징:**
+- 전역 변수 수정
+- 외부 변수 수정
+- 스코프 제어
+
+---
+
+## **3️⃣ 네임스페이스**
 
 ```python
 # 모듈 네임스페이스
@@ -72,7 +90,14 @@ print(obj.instance_var)
 print(MyClass.class_var)
 ```
 
-## 4. 변수 검색 순서
+✅ **특징:**
+- 모듈 네임스페이스
+- 클래스 네임스페이스
+- 인스턴스 네임스페이스
+
+---
+
+## **4️⃣ 변수 검색 순서**
 
 ```python
 # LEGB 규칙
@@ -97,69 +122,20 @@ def outer():
 outer()
 ```
 
-## 5. 클로저
+✅ **특징:**
+- LEGB 규칙
+- 변수 검색 순서
+- 스코프 체인
 
-```python
-def make_multiplier(n):
-    # n은 클로저에 의해 기억됨
-    def multiplier(x):
-        return x * n
-    return multiplier
+---
 
-# 클로저 생성
-times_two = make_multiplier(2)
-times_three = make_multiplier(3)
-
-print(times_two(5))    # 10
-print(times_three(5))  # 15
-```
-
-## 6. 실용적인 예제
-
-### 카운터 함수
-```python
-def make_counter():
-    count = 0
-    
-    def counter():
-        nonlocal count
-        count += 1
-        return count
-    
-    return counter
-
-# 사용
-counter = make_counter()
-print(counter())  # 1
-print(counter())  # 2
-print(counter())  # 3
-```
-
-### 설정 관리
-```python
-class Config:
-    _instance = None
-    _config = {}
-    
-    @classmethod
-    def get_instance(cls):
-        if cls._instance is None:
-            cls._instance = Config()
-        return cls._instance
-    
-    def set(self, key, value):
-        self._config[key] = value
-    
-    def get(self, key):
-        return self._config.get(key)
-
-# 전역 설정 관리
-config = Config.get_instance()
-```
-
-## 주요 팁
+## **주요 팁**
+✅ **모범 사례:**
 - global 사용은 최소화
 - 함수는 가능한 순수 함수로 작성
 - 클로저는 상태 관리에 유용
 - 네임스페이스 충돌 주의
 - 변수 이름 중복 피하기
+- 스코프 명확히 이해
+- 적절한 변수 접근
+- 코드 가독성 유지

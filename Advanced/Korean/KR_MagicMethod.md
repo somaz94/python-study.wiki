@@ -1,7 +1,10 @@
-# 파이썬 매직 메서드
+### 📌 Python 매직 메서드 개념 정리
 
-## 1. 기본 매직 메서드
-객체의 기본 동작을 정의하는 특별한 메서드들이다.
+---
+
+## **1️⃣ 기본 매직 메서드**
+
+객체의 기본 동작을 정의하는 특별한 메서드들입니다.
 
 ```python
 class Number:
@@ -19,7 +22,14 @@ print(str(num))    # Number(42)
 print(repr(num))   # Number(42)
 ```
 
-## 2. 연산자 오버로딩
+✅ **특징:**
+- 객체 초기화
+- 문자열 변환
+- 디버깅 표현
+
+---
+
+## **2️⃣ 연산자 오버로딩**
 
 ```python
 class Vector:
@@ -44,7 +54,14 @@ v2 = Vector(3, 4)
 v3 = v1 + v2      # Vector(4, 6)
 ```
 
-## 3. 컨테이너 동작 정의
+✅ **특징:**
+- 산술 연산자
+- 비교 연산자
+- 연산 정의
+
+---
+
+## **3️⃣ 컨테이너 동작 정의**
 
 ```python
 class MyList:
@@ -69,7 +86,14 @@ print(lst[0])      # 1
 print(2 in lst)    # True
 ```
 
-## 4. 객체 생명주기 관련
+✅ **특징:**
+- 시퀀스 동작
+- 인덱싱/슬라이싱
+- 멤버십 테스트
+
+---
+
+## **4️⃣ 객체 생명주기 관련**
 
 ```python
 class Resource:
@@ -90,7 +114,14 @@ with Resource() as r:
     print("리소스 사용 중")
 ```
 
-## 5. 속성 접근 제어
+✅ **특징:**
+- 리소스 관리
+- 컨텍스트 관리
+- 메모리 관리
+
+---
+
+## **5️⃣ 속성 접근 제어**
 
 ```python
 class Person:
@@ -112,47 +143,20 @@ p = Person("홍길동")
 print(p.age)       # age은 존재하지 않는 속성입니다.
 ```
 
-## 6. 호출 가능 객체
+✅ **특징:**
+- 속성 접근 제어
+- 동적 속성 처리
+- 속성 관리
 
-```python
-class Multiplier:
-    def __init__(self, factor):
-        self.factor = factor
-    
-    def __call__(self, x):      # 객체를 함수처럼 호출
-        return x * self.factor
+---
 
-double = Multiplier(2)
-print(double(5))   # 10
-```
-
-## 7. 비교 연산자
-
-```python
-class Grade:
-    def __init__(self, score):
-        self.score = score
-    
-    def __lt__(self, other):    # <
-        return self.score < other.score
-    
-    def __le__(self, other):    # <=
-        return self.score <= other.score
-    
-    def __gt__(self, other):    # >
-        return self.score > other.score
-    
-    def __ge__(self, other):    # >=
-        return self.score >= other.score
-
-g1 = Grade(90)
-g2 = Grade(85)
-print(g1 > g2)    # True
-```
-
-## 주요 팁
-- `__init__`과 `__str__`은 가장 기본적으로 구현
-- 연산자 오버로딩은 직관적으로 사용
+## **주요 팁**
+✅ **모범 사례:**
+- `__init__`과 `__str__` 기본 구현
+- 연산자 오버로딩은 직관적으로
 - 컨테이너 타입은 `__len__`과 `__getitem__` 구현
 - 리소스 관리는 `__enter__`와 `__exit__` 사용
-- 속성 접근 제어는 신중하게 사용
+- 속성 접근 제어는 신중하게
+- 메모리 관리 고려
+- 일관성 있는 동작 유지
+- 문서화 철저히

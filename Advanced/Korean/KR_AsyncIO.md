@@ -1,7 +1,10 @@
-# 파이썬 비동기 프로그래밍 (AsyncIO)
+### 📌 Python 비동기 프로그래밍(AsyncIO) 개념 정리
 
-## 1. AsyncIO 기초
-AsyncIO는 파이썬의 비동기 프로그래밍을 위한 라이브러리이다.
+---
+
+## **1️⃣ AsyncIO 기초**
+
+AsyncIO는 파이썬의 비동기 프로그래밍을 위한 라이브러리입니다.
 
 ```python
 import asyncio
@@ -15,7 +18,14 @@ async def hello():
 asyncio.run(hello())
 ```
 
-## 2. 코루틴과 태스크
+✅ **특징:**
+- 비동기 프로그래밍 지원
+- 코루틴 기반 동작
+- 단일 스레드에서 동시성 구현
+
+---
+
+## **2️⃣ 코루틴과 태스크**
 
 ```python
 async def task1():
@@ -41,7 +51,14 @@ async def main():
 asyncio.run(main())
 ```
 
-## 3. 이벤트 루프
+✅ **특징:**
+- 여러 태스크 동시 실행
+- 결과 수집 가능
+- 비동기 작업 조율
+
+---
+
+## **3️⃣ 이벤트 루프**
 
 ```python
 async def long_operation():
@@ -65,7 +82,14 @@ async def main():
     print(f'결과: {result}')
 ```
 
-## 4. 비동기 컨텍스트 매니저
+✅ **특징:**
+- 이벤트 루프 직접 제어
+- 태스크 생성 및 관리
+- 비동기 작업 스케줄링
+
+---
+
+## **4️⃣ 비동기 컨텍스트 매니저**
 
 ```python
 class AsyncResource:
@@ -84,7 +108,14 @@ async def use_resource():
         await asyncio.sleep(1)
 ```
 
-## 5. 비동기 반복자
+✅ **특징:**
+- 비동기 리소스 관리
+- 자동 정리 보장
+- 컨텍스트 기반 작업
+
+---
+
+## **5️⃣ 비동기 반복자**
 
 ```python
 class AsyncCounter:
@@ -107,7 +138,14 @@ async def use_counter():
         print(f'카운트: {i}')
 ```
 
-## 6. 실용적인 예제
+✅ **특징:**
+- 비동기 반복 지원
+- 지연 실행 가능
+- 메모리 효율적 처리
+
+---
+
+## **6️⃣ 실용적인 예제**
 
 ### 비동기 웹 요청
 ```python
@@ -181,7 +219,7 @@ async def main():
     await pool.close()
 ```
 
-## 7. 주요 팁
+✅ **주요 팁:**
 - I/O 바운드 작업에 적합
 - 동기 코드와 혼합 시 주의
 - 이벤트 루프 블로킹 피하기

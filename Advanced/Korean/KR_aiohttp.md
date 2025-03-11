@@ -1,7 +1,10 @@
-# 파이썬 aiohttp
+### 📌 Python aiohttp 개념 정리
 
-## 1. aiohttp 기초
-aiohttp는 비동기 HTTP 클라이언트/서버 프레임워크이다.
+---
+
+## **1️⃣ aiohttp 기초**
+
+aiohttp는 비동기 HTTP 클라이언트/서버 프레임워크입니다.
 
 ```python
 from aiohttp import web
@@ -25,7 +28,14 @@ if __name__ == '__main__':
     web.run_app(app)
 ```
 
-## 2. 클라이언트 사용
+✅ **특징:**
+- 비동기 HTTP 서버/클라이언트 지원
+- 라우팅 시스템 제공
+- JSON 응답 처리 간편
+
+---
+
+## **2️⃣ 클라이언트 사용**
 
 ```python
 import aiohttp
@@ -56,7 +66,14 @@ async def main():
 asyncio.run(main())
 ```
 
-## 3. 미들웨어와 핸들러
+✅ **특징:**
+- 세션 관리 자동화
+- 비동기 요청 처리
+- JSON 데이터 처리 지원
+
+---
+
+## **3️⃣ 미들웨어와 핸들러**
 
 ```python
 @web.middleware
@@ -89,7 +106,14 @@ app.router.add_routes([
 app.router.set_error_handler(404, handle_404)
 ```
 
-## 4. 데이터베이스 통합
+✅ **특징:**
+- 전역 에러 처리
+- 커스텀 미들웨어 지원
+- 라우팅 에러 처리
+
+---
+
+## **4️⃣ 데이터베이스 통합**
 
 ```python
 import aiopg
@@ -135,7 +159,14 @@ app.on_startup.append(init_pg)
 app.on_cleanup.append(close_pg)
 ```
 
-## 5. WebSocket 구현
+✅ **특징:**
+- 비동기 데이터베이스 연결
+- 커넥션 풀링
+- 애플리케이션 생명주기 관리
+
+---
+
+## **5️⃣ WebSocket 구현**
 
 ```python
 async def websocket_handler(request):
@@ -156,7 +187,14 @@ async def websocket_handler(request):
 app.router.add_get('/ws', websocket_handler)
 ```
 
-## 6. 실용적인 예제
+✅ **특징:**
+- 실시간 양방향 통신
+- 자동 연결 관리
+- 다양한 메시지 타입 지원
+
+---
+
+## **6️⃣ 실용적인 예제**
 
 ### REST API 서비스
 ```python
@@ -269,7 +307,7 @@ async def logout(request):
     return web.json_response({'status': 'logged out'})
 ```
 
-## 7. 주요 팁
+✅ **주요 팁:**
 - 비동기 코드 최적화
 - 연결 풀링 활용
 - 에러 처리 구현

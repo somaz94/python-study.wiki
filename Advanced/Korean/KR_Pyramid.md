@@ -1,7 +1,10 @@
-# 파이썬 Pyramid
+### 📌 Python Pyramid 개념 정리
 
-## 1. Pyramid 기초
-Pyramid는 유연하고 확장 가능한 파이썬 웹 프레임워크이다.
+---
+
+## **1️⃣ Pyramid 기초**
+
+Pyramid는 유연하고 확장 가능한 파이썬 웹 프레임워크입니다.
 
 ```python
 from wsgiref.simple_server import make_server
@@ -31,7 +34,14 @@ if __name__ == '__main__':
     server.serve_forever()
 ```
 
-## 2. 라우팅과 뷰
+✅ **특징:**
+- 라우팅 설정
+- 뷰 함수 정의
+- WSGI 서버 실행
+
+---
+
+## **2️⃣ 라우팅과 뷰**
 
 ```python
 from pyramid.view import view_config
@@ -52,7 +62,6 @@ def get_users(request):
 @view_config(route_name='user', request_method='GET', renderer='json')
 def get_user(request):
     user_id = request.matchdict['id']
-    # 사용자 조회 로직
     return {'user': {'id': user_id, 'name': f'User {user_id}'}}
 
 def includeme(config):
@@ -61,7 +70,14 @@ def includeme(config):
     config.add_route('user', '/users/{id}')
 ```
 
-## 3. 데이터베이스 통합
+✅ **특징:**
+- 데코레이터 사용
+- URL 패턴 매칭
+- JSON 렌더링
+
+---
+
+## **3️⃣ 데이터베이스 통합**
 
 ```python
 from sqlalchemy import engine_from_config
@@ -104,7 +120,14 @@ def create_user(request):
     }
 ```
 
-## 4. 인증과 권한
+✅ **특징:**
+- SQLAlchemy 통합
+- 세션 관리
+- 트랜잭션 처리
+
+---
+
+## **4️⃣ 인증과 권한**
 
 ```python
 from pyramid.authentication import AuthTktAuthenticationPolicy
@@ -134,152 +157,17 @@ def groupfinder(userid, request):
 @view_config(route_name='secure', permission='view')
 def secure_view(request):
     return Response('This is a secure view')
-
-def main(global_config, **settings):
-    config = Configurator(settings=settings)
-    
-    # 보안 정책 설정
-    authn_policy = AuthTktAuthenticationPolicy(
-        'seekrit',
-        callback=groupfinder,
-        hashalg='sha512'
-    )
-    authz_policy = ACLAuthorizationPolicy()
-    
-    config.set_authentication_policy(authn_policy)
-    config.set_authorization_policy(authz_policy)
 ```
 
-## 5. 템플릿과 정적 파일
+✅ **특징:**
+- 인증 정책
+- 권한 관리
+- ACL 설정
 
-```python
-from pyramid.renderers import render_to_response
+---
 
-@view_config(route_name='home', renderer='templates/home.jinja2')
-def home(request):
-    return {
-        'project': 'Pyramid',
-        'title': 'Welcome'
-    }
-
-# templates/home.jinja2
-"""
-<!DOCTYPE html>
-<html>
-<head>
-    <title>{{title}}</title>
-</head>
-<body>
-    <h1>Welcome to {{project}}</h1>
-    <p>This is a Pyramid application.</p>
-</body>
-</html>
-"""
-
-def includeme(config):
-    config.add_static_view('static', 'static', cache_max_age=3600)
-```
-
-## 6. 실용적인 예제
-
-### RESTful API 구현
-```python
-@view_config(route_name='api_users', renderer='json')
-class UserAPI:
-    def __init__(self, request):
-        self.request = request
-    
-    def get(self):
-        users = self.request.db.query(User).all()
-        return {
-            'users': [
-                {
-                    'id': user.id,
-                    'name': user.name,
-                    'email': user.email
-                }
-                for user in users
-            ]
-        }
-    
-    def post(self):
-        user_data = self.request.json_body
-        user = User(**user_data)
-        self.request.db.add(user)
-        return {
-            'id': user.id,
-            'name': user.name,
-            'email': user.email
-        }
-
-def includeme(config):
-    config.add_route('api_users', '/api/users')
-    config.scan()
-```
-
-### 파일 업로드 처리
-```python
-import os
-import shutil
-from pyramid.response import FileResponse
-
-@view_config(route_name='upload', request_method='POST')
-def upload_file(request):
-    filename = request.POST['file'].filename
-    input_file = request.POST['file'].file
-    
-    file_path = os.path.join('uploads', filename)
-    
-    temp_file_path = file_path + '~'
-    input_file.seek(0)
-    with open(temp_file_path, 'wb') as output_file:
-        shutil.copyfileobj(input_file, output_file)
-    
-    os.rename(temp_file_path, file_path)
-    
-    return Response('파일이 업로드되었습니다')
-
-@view_config(route_name='download')
-def download_file(request):
-    filename = request.matchdict['filename']
-    file_path = os.path.join('uploads', filename)
-    
-    return FileResponse(
-        file_path,
-        request=request,
-        content_type='application/octet-stream'
-    )
-```
-
-### 이벤트 시스템
-```python
-from pyramid.events import subscriber, NewRequest
-
-@subscriber(NewRequest)
-def add_cors_headers(event):
-    def cors_headers(request, response):
-        response.headers.update({
-            'Access-Control-Allow-Origin': '*',
-            'Access-Control-Allow-Methods': 'GET,POST,PUT,DELETE',
-            'Access-Control-Allow-Headers': 'Content-Type,Authorization'
-        })
-    
-    event.request.add_response_callback(cors_headers)
-
-class UserEvent:
-    def __init__(self, request, user):
-        self.request = request
-        self.user = user
-
-@subscriber(UserEvent)
-def handle_user_event(event):
-    # 사용자 이벤트 처리
-    user = event.user
-    request = event.request
-    # 로깅, 알림 등의 처리
-```
-
-## 7. 주요 팁
+## **주요 팁**
+✅ **모범 사례:**
 - 설정 관리
 - 라우팅 최적화
 - 보안 설정

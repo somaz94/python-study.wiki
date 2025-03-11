@@ -1,6 +1,10 @@
-# Kafka with Python
+### 📌 Python Kafka 개념 정리
 
-## 1. 기본 설정
+---
+
+## **1️⃣ Kafka 기초**
+
+Kafka는 고성능 분산 메시징 시스템입니다.
 
 ```python
 from kafka import KafkaProducer, KafkaConsumer
@@ -35,7 +39,14 @@ class KafkaConfig:
         admin_client.create_topics([topic])
 ```
 
-## 2. 프로듀서 구현
+✅ **특징:**
+- 분산 시스템
+- 고성능 처리
+- 확장성
+
+---
+
+## **2️⃣ 프로듀서 구현**
 
 ```python
 class KafkaMessageProducer:
@@ -60,26 +71,17 @@ class KafkaMessageProducer:
             key=key,
             partition=partition
         )
-        
-        try:
-            record_metadata = future.get(timeout=10)
-            print(f"Message sent to {record_metadata.topic}:"
-                  f"{record_metadata.partition}")
-            return True
-        except Exception as e:
-            print(f"Error sending message: {e}")
-            return False
-    
-    def flush(self):
-        """버퍼 비우기"""
-        self.producer.flush()
-    
-    def close(self):
-        """프로듀서 종료"""
-        self.producer.close()
+        return future.get(timeout=10)
 ```
 
-## 3. 컨슈머 구현
+✅ **특징:**
+- 비동기 전송
+- 직렬화
+- 파티셔닝
+
+---
+
+## **3️⃣ 컨슈머 구현**
 
 ```python
 class KafkaMessageConsumer:
@@ -102,22 +104,19 @@ class KafkaMessageConsumer:
         """메시지 소비"""
         try:
             for message in self.consumer:
-                try:
-                    handler(message)
-                    self.consumer.commit()
-                except Exception as e:
-                    print(f"Error processing message: {e}")
-        except Exception as e:
-            print(f"Consumer error: {e}")
+                handler(message)
         finally:
             self.close()
-    
-    def close(self):
-        """컨슈머 종료"""
-        self.consumer.close()
 ```
 
-## 4. 배치 처리
+✅ **특징:**
+- 그룹 관리
+- 오프셋 관리
+- 자동 커밋
+
+---
+
+## **4️⃣ 배치 처리**
 
 ```python
 from typing import List, Callable
@@ -142,27 +141,18 @@ class KafkaBatchProcessor:
         
         if len(self.messages) >= self.batch_size:
             self.flush_batch()
-        elif time.time() - self.last_flush >= self.flush_interval:
-            self.flush_batch()
-    
-    def flush_batch(self):
-        """배치 처리"""
-        if not self.messages:
-            return
-        
-        for topic, message in self.messages:
-            self.producer.send_message(topic, message)
-        
-        self.producer.flush()
-        self.messages.clear()
-        self.last_flush = time.time()
 ```
 
-## 5. 스트림 처리
+✅ **특징:**
+- 배치 처리
+- 성능 최적화
+- 메모리 관리
+
+---
+
+## **5️⃣ 스트림 처리**
 
 ```python
-from typing import Dict, Any, Callable
-
 class KafkaStreamProcessor:
     def __init__(
         self,
@@ -171,8 +161,6 @@ class KafkaStreamProcessor:
         config: KafkaConfig,
         group_id: str
     ):
-        self.input_topic = input_topic
-        self.output_topic = output_topic
         self.producer = KafkaMessageProducer(config)
         self.consumer = KafkaMessageConsumer(
             config,
@@ -180,127 +168,28 @@ class KafkaStreamProcessor:
             group_id
         )
     
-    def process_stream(self, transform_func: Callable[[Dict], Dict]):
+    def process_stream(self, transform_func):
         """스트림 처리"""
         def message_handler(message):
-            try:
-                # 메시지 변환
-                transformed_value = transform_func(message.value)
-                
-                # 결과 전송
-                self.producer.send_message(
-                    self.output_topic,
-                    transformed_value
-                )
-            except Exception as e:
-                print(f"Error processing message: {e}")
+            transformed_value = transform_func(message.value)
+            self.producer.send_message(
+                self.output_topic,
+                transformed_value
+            )
         
         self.consumer.consume_messages(message_handler)
 ```
 
-## 6. 실용적인 예제
+✅ **특징:**
+- 실시간 처리
+- 변환 파이프라인
+- 스트림 연결
 
-### 이벤트 로깅 시스템
-```python
-import logging
-from datetime import datetime
+---
 
-class EventLogger:
-    def __init__(self, config: KafkaConfig):
-        self.producer = KafkaMessageProducer(config)
-        self.topic = 'event_logs'
-        
-        # 로깅 설정
-        logging.basicConfig(level=logging.INFO)
-        self.logger = logging.getLogger(__name__)
-    
-    def log_event(
-        self,
-        event_type: str,
-        data: Dict[str, Any]
-    ):
-        """이벤트 로깅"""
-        event = {
-            'timestamp': datetime.now().isoformat(),
-            'type': event_type,
-            'data': data
-        }
-        
-        success = self.producer.send_message(
-            self.topic,
-            event
-        )
-        
-        if success:
-            self.logger.info(f"Event logged: {event_type}")
-        else:
-            self.logger.error(f"Failed to log event: {event_type}")
-```
-
-### 실시간 모니터링 시스템
-```python
-class MetricsCollector:
-    def __init__(
-        self,
-        config: KafkaConfig,
-        app_name: str
-    ):
-        self.producer = KafkaMessageProducer(config)
-        self.topic = 'metrics'
-        self.app_name = app_name
-    
-    def record_metric(
-        self,
-        metric_name: str,
-        value: float,
-        tags: Dict[str, str] = None
-    ):
-        """메트릭 기록"""
-        metric = {
-            'timestamp': datetime.now().isoformat(),
-            'app': self.app_name,
-            'metric': metric_name,
-            'value': value,
-            'tags': tags or {}
-        }
-        
-        self.producer.send_message(self.topic, metric)
-
-class MetricsProcessor:
-    def __init__(
-        self,
-        config: KafkaConfig,
-        group_id: str
-    ):
-        self.consumer = KafkaMessageConsumer(
-            config,
-            ['metrics'],
-            group_id
-        )
-        self.metrics_store = {}
-    
-    def process_metrics(self):
-        """메트릭 처리"""
-        def handler(message):
-            metric = message.value
-            key = (
-                metric['app'],
-                metric['metric'],
-                tuple(metric['tags'].items())
-            )
-            
-            if key not in self.metrics_store:
-                self.metrics_store[key] = []
-            
-            self.metrics_store[key].append(
-                (metric['timestamp'], metric['value'])
-            )
-        
-        self.consumer.consume_messages(handler)
-```
-
-## 7. 주요 팁
-- 파티션 전략
+## **주요 팁**
+✅ **모범 사례:**
+- 파티션 전략 수립
 - 메시지 순서 보장
 - 오프셋 관리
 - 재시도 처리

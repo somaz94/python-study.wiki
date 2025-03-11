@@ -1,7 +1,10 @@
-# 파이썬 도커
+### 📌 Python Docker 개념 정리
 
-## 1. 도커 기초
-파이썬 애플리케이션을 위한 도커 설정이다.
+---
+
+## **1️⃣ 도커 기초**
+
+파이썬 애플리케이션을 위한 도커 설정입니다.
 
 ```dockerfile
 # 기본 Dockerfile
@@ -17,7 +20,14 @@ COPY . .
 CMD ["python", "app.py"]
 ```
 
-## 2. 개발 환경 설정
+✅ **특징:**
+- 경량 베이스 이미지
+- 의존성 관리
+- 작업 디렉토리 설정
+
+---
+
+## **2️⃣ 개발 환경 설정**
 
 ```dockerfile
 # 개발용 Dockerfile
@@ -42,7 +52,14 @@ COPY . .
 CMD ["python", "manage.py", "runserver", "0.0.0.0:8000"]
 ```
 
-## 3. Docker Compose 설정
+✅ **특징:**
+- 개발 도구 포함
+- 핫 리로딩
+- 디버깅 지원
+
+---
+
+## **3️⃣ Docker Compose 설정**
 
 ```yaml
 # docker-compose.yml
@@ -74,7 +91,14 @@ volumes:
   postgres_data:
 ```
 
-## 4. 멀티스테이지 빌드
+✅ **특징:**
+- 서비스 정의
+- 환경 변수 관리
+- 볼륨 마운트
+
+---
+
+## **4️⃣ 멀티스테이지 빌드**
 
 ```dockerfile
 # 멀티스테이지 Dockerfile
@@ -98,7 +122,14 @@ COPY . .
 CMD ["python", "app.py"]
 ```
 
-## 5. 도커 최적화
+✅ **특징:**
+- 이미지 크기 최적화
+- 빌드 캐시 활용
+- 보안성 향상
+
+---
+
+## **5️⃣ 도커 최적화**
 
 ```dockerfile
 # 최적화된 Dockerfile
@@ -135,126 +166,15 @@ EXPOSE 8000
 CMD ["gunicorn", "app:app", "-w", "4", "-b", "0.0.0.0:8000"]
 ```
 
-## 6. 실용적인 예제
+✅ **특징:**
+- 성능 최적화
+- 캐시 레이어 관리
+- 보안 설정
 
-### Flask 애플리케이션
-```dockerfile
-# Flask 애플리케이션을 위한 Dockerfile
-FROM python:3.9-slim
+---
 
-WORKDIR /app
-
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
-
-COPY . .
-
-ENV FLASK_APP=app.py
-ENV FLASK_ENV=production
-
-EXPOSE 5000
-
-CMD ["flask", "run", "--host=0.0.0.0"]
-
-# docker-compose.yml
-version: '3.8'
-
-services:
-  web:
-    build: .
-    ports:
-      - "5000:5000"
-    environment:
-      - FLASK_ENV=development
-    volumes:
-      - .:/app
-```
-
-### Django 애플리케이션
-```dockerfile
-# Django 애플리케이션을 위한 Dockerfile
-FROM python:3.9-slim
-
-WORKDIR /app
-
-ENV PYTHONUNBUFFERED=1
-
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
-
-COPY . .
-
-EXPOSE 8000
-
-CMD ["python", "manage.py", "runserver", "0.0.0.0:8000"]
-
-# docker-compose.yml
-version: '3.8'
-
-services:
-  web:
-    build: .
-    ports:
-      - "8000:8000"
-    volumes:
-      - .:/app
-    depends_on:
-      - db
-  
-  db:
-    image: postgres:13
-    environment:
-      - POSTGRES_DB=mydatabase
-      - POSTGRES_USER=myuser
-      - POSTGRES_PASSWORD=mypassword
-    volumes:
-      - postgres_data:/var/lib/postgresql/data
-
-volumes:
-  postgres_data:
-```
-
-### FastAPI 애플리케이션
-```dockerfile
-# FastAPI 애플리케이션을 위한 Dockerfile
-FROM python:3.9-slim
-
-WORKDIR /app
-
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
-
-COPY . .
-
-EXPOSE 8000
-
-CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
-
-# docker-compose.yml
-version: '3.8'
-
-services:
-  api:
-    build: .
-    ports:
-      - "8000:8000"
-    volumes:
-      - .:/app
-    environment:
-      - DATABASE_URL=mongodb://mongo:27017/
-    depends_on:
-      - mongo
-  
-  mongo:
-    image: mongo:latest
-    volumes:
-      - mongo_data:/data/db
-
-volumes:
-  mongo_data:
-```
-
-## 7. 주요 팁
+## **주요 팁**
+✅ **모범 사례:**
 - 레이어 최소화
 - 캐시 활용
 - 보안 고려사항 준수

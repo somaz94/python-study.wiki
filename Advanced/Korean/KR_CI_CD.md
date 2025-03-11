@@ -1,7 +1,10 @@
-# 파이썬 CI/CD
+### 📌 Python CI/CD 개념 정리
 
-## 1. GitHub Actions 기본 설정
-GitHub Actions를 사용한 CI/CD 파이프라인 구성이다.
+---
+
+## **1️⃣ GitHub Actions**
+
+GitHub Actions를 사용한 CI/CD 파이프라인 구성입니다.
 
 ```yaml
 # .github/workflows/python-app.yml
@@ -40,7 +43,14 @@ jobs:
         pytest
 ```
 
-## 2. Jenkins 파이프라인
+✅ **특징:**
+- 자동화된 테스트
+- 코드 품질 검사
+- 의존성 관리
+
+---
+
+## **2️⃣ Jenkins 파이프라인**
 
 ```groovy
 // Jenkinsfile
@@ -100,7 +110,14 @@ pipeline {
 }
 ```
 
-## 3. GitLab CI/CD
+✅ **특징:**
+- 단계별 파이프라인
+- 환경 설정 관리
+- 테스트 결과 보고
+
+---
+
+## **3️⃣ GitLab CI/CD**
 
 ```yaml
 # .gitlab-ci.yml
@@ -132,25 +149,16 @@ test:
       coverage_report:
         coverage_format: cobertura
         path: coverage.xml
-
-build:
-  stage: build
-  script:
-    - python setup.py bdist_wheel
-  artifacts:
-    paths:
-      - dist/*.whl
-
-deploy:
-  stage: deploy
-  script:
-    - pip install twine
-    - twine upload dist/*
-  only:
-    - tags
 ```
 
-## 4. Docker 기반 배포
+✅ **특징:**
+- 멀티 스테이지 파이프라인
+- 캐시 관리
+- 커버리지 리포트
+
+---
+
+## **4️⃣ Docker 기반 배포**
 
 ```yaml
 # docker-compose.ci.yml
@@ -170,38 +178,16 @@ services:
       context: .
       dockerfile: Dockerfile
     image: ${CI_REGISTRY_IMAGE}:${CI_COMMIT_SHA}
-
-# Dockerfile.test
-FROM python:3.9-slim
-
-WORKDIR /app
-COPY requirements.txt .
-RUN pip install -r requirements.txt
-COPY . .
-
-# .github/workflows/docker-publish.yml
-name: Docker Publish
-
-on:
-  push:
-    tags: [ 'v*.*.*' ]
-
-jobs:
-  build-and-push:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v2
-      
-      - name: Build and push Docker image
-        uses: docker/build-push-action@v2
-        with:
-          push: true
-          tags: |
-            myregistry.azurecr.io/myapp:latest
-            myregistry.azurecr.io/myapp:${{ github.ref_name }}
 ```
 
-## 5. 자동화된 테스트와 배포
+✅ **특징:**
+- 컨테이너화된 테스트
+- 일관된 환경
+- 버전 관리
+
+---
+
+## **5️⃣ 자동화된 테스트와 배포**
 
 ```yaml
 # .github/workflows/automated-testing.yml
@@ -228,120 +214,31 @@ jobs:
       with:
         python-version: ${{ matrix.python-version }}
     
-    - name: Install dependencies
-      run: |
-        python -m pip install --upgrade pip
-        pip install -r requirements.txt
-        pip install -r requirements-test.txt
-    
     - name: Run tests
       run: |
         pytest --cov=./ --cov-report=xml
     
-    - name: Upload coverage to Codecov
+    - name: Upload coverage
       uses: codecov/codecov-action@v2
       with:
         file: ./coverage.xml
         fail_ci_if_error: true
-
-# .github/workflows/deploy.yml
-name: Deploy
-
-on:
-  push:
-    tags:
-      - 'v*'
-
-jobs:
-  deploy:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v2
-      
-      - name: Deploy to production
-        uses: appleboy/ssh-action@master
-        with:
-          host: ${{ secrets.SERVER_HOST }}
-          username: ${{ secrets.SERVER_USER }}
-          key: ${{ secrets.SSH_PRIVATE_KEY }}
-          script: |
-            cd /app
-            git pull
-            docker-compose up -d --build
 ```
 
-## 6. 실용적인 예제
+✅ **특징:**
+- 매트릭스 테스트
+- 커버리지 분석
+- 자동 배포
 
-### 웹 애플리케이션 배포
-```yaml
-# .github/workflows/webapp-deploy.yml
-name: Web App Deploy
+---
 
-on:
-  push:
-    branches: [ main ]
-
-jobs:
-  deploy:
-    runs-on: ubuntu-latest
-    
-    steps:
-    - uses: actions/checkout@v2
-    
-    - name: Deploy to Heroku
-      uses: akhileshns/heroku-deploy@v3.12.12
-      with:
-        heroku_api_key: ${{ secrets.HEROKU_API_KEY }}
-        heroku_app_name: ${{ secrets.HEROKU_APP_NAME }}
-        heroku_email: ${{ secrets.HEROKU_EMAIL }}
-        
-    - name: Post-deploy checks
-      run: |
-        curl --retry 5 --retry-delay 5 https://${{ secrets.HEROKU_APP_NAME }}.herokuapp.com/health
-```
-
-### 패키지 배포
-```yaml
-# .github/workflows/publish-package.yml
-name: Publish Package
-
-on:
-  release:
-    types: [created]
-
-jobs:
-  deploy:
-    runs-on: ubuntu-latest
-    steps:
-    - uses: actions/checkout@v2
-    
-    - name: Set up Python
-      uses: actions/setup-python@v2
-      with:
-        python-version: '3.9'
-    
-    - name: Install dependencies
-      run: |
-        python -m pip install --upgrade pip
-        pip install setuptools wheel twine
-    
-    - name: Build and publish
-      env:
-        TWINE_USERNAME: ${{ secrets.PYPI_USERNAME }}
-        TWINE_PASSWORD: ${{ secrets.PYPI_PASSWORD }}
-      run: |
-        python setup.py sdist bdist_wheel
-        twine upload dist/*
-```
-
-## 7. 주요 팁
+## **주요 팁**
+✅ **모범 사례:**
 - 환경 변수 관리
-- 시크릿 키 보안
+- 보안 설정 주의
 - 테스트 자동화
 - 배포 전략 수립
-- 롤백 계획
-- 모니터링 설정
-- 알림 구성
-- 문서화
+- 모니터링 구축
+- 롤백 계획 수립
+- 문서화 유지
 - 성능 최적화
-- 보안 검사

@@ -1,6 +1,10 @@
-# 파이썬 모범 사례
+### 📌 Python Best Pratices 사례
 
-## 1. 코드 스타일과 구조
+---
+
+## **1️⃣ 코드 스타일과 구조**
+
+명확하고 일관된 코드 작성 방법을 설명합니다.
 
 ```python
 # 1. 명확한 변수명과 함수명 사용
@@ -23,12 +27,16 @@ class User:
     @property
     def display_name(self) -> str:
         return f"{self.name} <{self.email}>"
-    
-    def __str__(self) -> str:
-        return self.display_name
 ```
 
-## 2. 에러 처리
+✅ **특징:**
+- 명확한 이름 사용
+- 타입 힌트 활용
+- 문서화 주석 추가
+
+---
+
+## **2️⃣ 에러 처리**
 
 ```python
 from typing import Any, Dict, Optional
@@ -64,7 +72,14 @@ def safe_operation(func):
     return wrapper
 ```
 
-## 3. 설정 관리
+✅ **특징:**
+- 커스텀 예외 정의
+- 로깅 활용
+- 데코레이터 패턴 사용
+
+---
+
+## **3️⃣ 설정 관리**
 
 ```python
 from dataclasses import dataclass
@@ -111,7 +126,14 @@ class ConfigManager:
         )
 ```
 
-## 4. 테스트 작성
+✅ **특징:**
+- 데이터클래스 활용
+- 싱글톤 패턴 구현
+- 환경별 설정 분리
+
+---
+
+## **4️⃣ 테스트 작성**
 
 ```python
 import pytest
@@ -142,7 +164,14 @@ class TestCalculator:
             calculator.divide(1, 0)
 ```
 
-## 5. 문서화
+✅ **특징:**
+- pytest 활용
+- 픽스처 사용
+- 예외 테스트 포함
+
+---
+
+## **5️⃣ 문서화**
 
 ```python
 from typing import List, Optional
@@ -184,7 +213,14 @@ class DocumentationExample:
             return None
 ```
 
-## 6. 실용적인 예제
+✅ **특징:**
+- 도큐멘트 스트링 활용
+- 타입 힌트 포함
+- 예외 명세 기록
+
+---
+
+## **6️⃣ 실용적인 예제**
 
 ### API 설계
 ```python
@@ -218,6 +254,11 @@ class UserAPI:
         pass
 ```
 
+✅ **특징:**
+- FastAPI 활용
+- Pydantic 모델 사용
+- 컨텍스트 매니저 활용
+
 ### 데이터베이스 접근
 ```python
 from contextlib import contextmanager
@@ -246,7 +287,11 @@ class DatabaseManager:
             return operations(session)
 ```
 
-## 7. 주요 팁
+✅ **특징:**
+- 데이터베이스 접근 패턴 보여줌
+
+## **주요 팁**
+✅ **모범 사례:**
 - 일관된 코드 스타일
 - 명확한 명명 규칙
 - 적절한 주석 사용

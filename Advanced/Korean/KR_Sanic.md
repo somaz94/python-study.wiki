@@ -1,7 +1,10 @@
-# 파이썬 Sanic
+### 📌 Python Sanic 개념 정리
 
-## 1. Sanic 기초
-Sanic은 빠른 HTTP API를 구축하기 위한 비동기 웹 프레임워크이다.
+---
+
+## **1️⃣ Sanic 기초**
+
+Sanic은 빠른 HTTP API를 구축하기 위한 비동기 웹 프레임워크입니다.
 
 ```python
 from sanic import Sanic
@@ -31,7 +34,14 @@ if __name__ == "__main__":
     app.run(host="0.0.0.0", port=8000)
 ```
 
-## 2. 미들웨어와 리스너
+✅ **특징:**
+- 비동기 처리
+- 라우팅 설정
+- JSON 응답
+
+---
+
+## **2️⃣ 미들웨어와 리스너**
 
 ```python
 @app.middleware('request')
@@ -56,7 +66,14 @@ async def close_db(app, loop):
     await app.db.close()
 ```
 
-## 3. 블루프린트와 라우팅
+✅ **특징:**
+- 요청/응답 처리
+- 서버 생명주기
+- 데이터베이스 연결
+
+---
+
+## **3️⃣ 블루프린트와 라우팅**
 
 ```python
 from sanic import Blueprint
@@ -79,7 +96,14 @@ async def handle_item(request, item_id):
 app.blueprint(bp)
 ```
 
-## 4. 인증과 보안
+✅ **특징:**
+- 모듈화
+- URL 접두사
+- HTTP 메서드
+
+---
+
+## **4️⃣ 인증과 보안**
 
 ```python
 from functools import wraps
@@ -123,140 +147,15 @@ async def protected_route(request):
     return json({'user': request.user})
 ```
 
-## 5. 데이터베이스 통합
+✅ **특징:**
+- JWT 인증
+- 데코레이터 패턴
+- 에러 처리
 
-```python
-from databases import Database
+---
 
-database = Database('postgresql://user:password@localhost/test')
-
-@app.listener('before_server_start')
-async def connect_to_db(*args, **kwargs):
-    await database.connect()
-
-@app.listener('after_server_stop')
-async def disconnect_from_db(*args, **kwargs):
-    await database.disconnect()
-
-class UserAPI:
-    @app.route('/users/<user_id:int>')
-    async def get_user(request, user_id):
-        query = "SELECT * FROM users WHERE id = :id"
-        user = await database.fetch_one(
-            query=query,
-            values={"id": user_id}
-        )
-        if user:
-            return json(dict(user))
-        return json({'error': '사용자를 찾을 수 없습니다'}, status=404)
-```
-
-## 6. 실용적인 예제
-
-### RESTful API 구현
-```python
-from sanic_openapi import swagger_blueprint
-
-app.blueprint(swagger_blueprint)
-
-class ItemAPI:
-    @app.get("/items")
-    async def get_items(request):
-        items = await database.fetch_all(
-            "SELECT * FROM items"
-        )
-        return json([dict(item) for item in items])
-    
-    @app.post("/items")
-    async def create_item(request):
-        data = request.json
-        query = """
-            INSERT INTO items (name, description)
-            VALUES (:name, :description)
-            RETURNING id
-        """
-        item_id = await database.execute(
-            query=query,
-            values=data
-        )
-        return json({"id": item_id}, status=201)
-    
-    @app.put("/items/<item_id:int>")
-    async def update_item(request, item_id):
-        data = request.json
-        query = """
-            UPDATE items
-            SET name = :name, description = :description
-            WHERE id = :id
-        """
-        await database.execute(
-            query=query,
-            values={**data, "id": item_id}
-        )
-        return json({"status": "updated"})
-```
-
-### 웹소켓 구현
-```python
-from sanic.websocket import WebSocketProtocol
-
-@app.websocket('/ws')
-async def chat(request, ws):
-    while True:
-        data = await ws.recv()
-        await ws.send(f"서버 응답: {data}")
-
-# 웹소켓 서버 실행
-if __name__ == "__main__":
-    app.run(protocol=WebSocketProtocol)
-```
-
-### 파일 업로드 처리
-```python
-from sanic.response import file
-
-@app.post("/upload")
-async def upload_file(request):
-    if not request.files:
-        return json({"error": "파일이 없습니다"}, status=400)
-    
-    file = request.files.get('file')
-    if not file:
-        return json({"error": "파일이 없습니다"}, status=400)
-    
-    file_name = file.name
-    file_path = f"uploads/{file_name}"
-    
-    await file.save(file_path)
-    return json({
-        "message": "파일이 업로드되었습니다",
-        "file_name": file_name
-    })
-
-@app.get("/files/<file_name>")
-async def get_file(request, file_name):
-    return await file(f"uploads/{file_name}")
-```
-
-### 캐시 구현
-```python
-from aiocache import Cache
-from aiocache.serializers import JsonSerializer
-
-cache = Cache(Cache.MEMORY, serializer=JsonSerializer())
-
-@app.get("/cached-data")
-@cache.cached(ttl=300)  # 5분 캐시
-async def get_cached_data(request):
-    # 비용이 많이 드는 작업 시뮬레이션
-    await asyncio.sleep(1)
-    return json({
-        "data": "캐시된 데이터",
-        "timestamp": str(datetime.now())
-    })
-```
-
-## 7. 주요 팁
+## **주요 팁**
+✅ **모범 사례:**
 - 비동기 코드 최적화
 - 에러 처리 구현
 - 미들웨어 활용

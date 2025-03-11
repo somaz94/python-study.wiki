@@ -1,6 +1,8 @@
-# Redis with Python
+### 📌 Python Redis 개념 정리
 
-## 1. Redis 기본 연결
+---
+
+## **1️⃣ Redis 기초**
 
 ```python
 import redis
@@ -32,7 +34,14 @@ class RedisClient:
             return False
 ```
 
-## 2. 기본 작업
+✅ **특징:**
+- 연결 설정
+- 자동 디코딩
+- 연결 테스트
+
+---
+
+## **2️⃣ 기본 작업**
 
 ```python
 class RedisOperations:
@@ -67,7 +76,14 @@ class RedisOperations:
         return self.redis.lrange(name, 0, -1)
 ```
 
-## 3. 캐싱 구현
+✅ **특징:**
+- 문자열 처리
+- 해시 처리
+- 리스트 처리
+
+---
+
+## **3️⃣ 캐싱**
 
 ```python
 from functools import wraps
@@ -103,7 +119,14 @@ class RedisCache:
         return decorator
 ```
 
-## 4. 세션 관리
+✅ **특징:**
+- 데코레이터 패턴
+- 직렬화
+- 만료 시간 설정
+
+---
+
+## **4️⃣ 세션 관리**
 
 ```python
 import uuid
@@ -135,120 +158,18 @@ class RedisSession:
         session_key = f"{self.session_prefix}{session_id}"
         session_data = self.redis.hgetall(session_key)
         return session_data if session_data else None
-    
-    def delete_session(self, session_id: str):
-        """세션 삭제"""
-        session_key = f"{self.session_prefix}{session_id}"
-        self.redis.delete(session_key)
 ```
 
-## 5. 레이트 리미팅
+✅ **특징:**
+- 세션 생성
+- 세션 조회
+- 만료 시간 설정
 
-```python
-import time
+---
 
-class RateLimiter:
-    def __init__(self, client: RedisClient):
-        self.redis = client.redis
-    
-    def is_rate_limited(
-        self,
-        key: str,
-        limit: int,
-        period: int
-    ) -> bool:
-        """레이트 리미팅 체크"""
-        current = int(time.time())
-        pipeline = self.redis.pipeline()
-        
-        # 현재 시간을 기준으로 윈도우 생성
-        pipeline.zadd(key, {str(current): current})
-        pipeline.zremrangebyscore(key, 0, current - period)
-        pipeline.zcard(key)
-        pipeline.expire(key, period)
-        
-        _, _, count, _ = pipeline.execute()
-        
-        return count > limit
-```
-
-## 6. 실용적인 예제
-
-### 분산 락 구현
-```python
-import time
-from typing import Callable
-
-class RedisLock:
-    def __init__(self, client: RedisClient):
-        self.redis = client.redis
-    
-    def acquire_lock(
-        self,
-        lock_name: str,
-        timeout: int = 10
-    ) -> bool:
-        """분산 락 획득"""
-        end_time = time.time() + timeout
-        
-        while time.time() < end_time:
-            if self.redis.setnx(lock_name, "1"):
-                self.redis.expire(lock_name, timeout)
-                return True
-            time.sleep(0.1)
-        
-        return False
-    
-    def release_lock(self, lock_name: str):
-        """락 해제"""
-        self.redis.delete(lock_name)
-    
-    def with_lock(self, lock_name: str, timeout: int = 10):
-        """컨텍스트 매니저로 사용"""
-        def decorator(func: Callable):
-            @wraps(func)
-            def wrapper(*args, **kwargs):
-                if not self.acquire_lock(lock_name, timeout):
-                    raise TimeoutError("락 획득 실패")
-                try:
-                    return func(*args, **kwargs)
-                finally:
-                    self.release_lock(lock_name)
-            return wrapper
-        return decorator
-```
-
-### 작업 큐 구현
-```python
-import json
-from typing import Optional, Callable
-
-class RedisQueue:
-    def __init__(self, client: RedisClient, queue_name: str):
-        self.redis = client.redis
-        self.queue_name = queue_name
-    
-    def enqueue(self, data: dict):
-        """작업 추가"""
-        self.redis.lpush(self.queue_name, json.dumps(data))
-    
-    def dequeue(self) -> Optional[dict]:
-        """작업 가져오기"""
-        data = self.redis.rpop(self.queue_name)
-        return json.loads(data) if data else None
-    
-    def process_queue(self, handler: Callable[[dict], None]):
-        """큐 처리"""
-        while True:
-            data = self.dequeue()
-            if data:
-                handler(data)
-            else:
-                time.sleep(1)
-```
-
-## 7. 주요 팁
-- 연결 풀링 사용
+## **주요 팁**
+✅ **모범 사례:**
+- 커넥션 풀링 사용
 - 파이프라인 활용
 - 적절한 데이터 구조 선택
 - 만료 시간 설정
@@ -256,5 +177,3 @@ class RedisQueue:
 - 백업 구성
 - 보안 설정
 - 모니터링 구축
-- 에러 처리
-- 확장성 고려

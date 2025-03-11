@@ -1,6 +1,10 @@
-# Celery를 사용한 분산 태스크 처리
+### 📌 Python Celery 개념 정리
 
-## 1. Celery 기본 설정
+---
+
+## **1️⃣ Celery 기본 설정**
+
+Celery는 분산 작업 큐를 제공하는 비동기 작업 큐입니다.
 
 ```python
 # tasks.py
@@ -26,7 +30,14 @@ app.conf.update(
 )
 ```
 
-## 2. 태스크 정의와 실행
+✅ **특징:**
+- Redis/RabbitMQ 브로커 지원
+- 비동기 작업 처리
+- 유연한 설정 관리
+
+---
+
+## **2️⃣ 태스크 정의와 실행**
 
 ```python
 from celery import Task
@@ -65,7 +76,14 @@ task_chain = chain(
 result = task_chain()
 ```
 
-## 3. 주기적 태스크 설정
+✅ **특징:**
+- 커스텀 태스크 클래스
+- 태스크 체이닝
+- 에러 처리와 재시도
+
+---
+
+## **3️⃣ 주기적 태스크 설정**
 
 ```python
 from celery.schedules import crontab
@@ -95,7 +113,14 @@ def health_check(system: str):
     pass
 ```
 
-## 4. 에러 처리와 재시도
+✅ **특징:**
+- Crontab 스케줄링
+- 주기적 작업 실행
+- 인자 전달 지원
+
+---
+
+## **4️⃣ 에러 처리와 재시도**
 
 ```python
 from celery.exceptions import MaxRetriesExceededError
@@ -134,7 +159,14 @@ class TaskManager:
             del self.tasks[task_id]
 ```
 
-## 5. 워커 설정과 모니터링
+✅ **특징:**
+- 자동 재시도 설정
+- 상세한 에러 처리
+- 태스크 상태 관리
+
+---
+
+## **5️⃣ 워커 설정과 모니터링**
 
 ```python
 from celery.signals import worker_ready, worker_shutting_down
@@ -164,7 +196,14 @@ def monitored_task():
     pass
 ```
 
-## 6. 실용적인 예제
+✅ **특징:**
+- 워커 생명주기 관리
+- 메트릭 수집
+- 모니터링 통합
+
+---
+
+## **6️⃣ 실용적인 예제**
 
 ### 이메일 발송 시스템
 ```python
@@ -238,7 +277,7 @@ class ImageProcessor:
         return [task.get() for task in self.processing_queue if task.ready()]
 ```
 
-## 7. 주요 팁
+✅ **주요 팁:**
 - 적절한 태스크 분할
 - 재시도 전략 수립
 - 모니터링 구축

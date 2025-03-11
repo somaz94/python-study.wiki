@@ -1,7 +1,8 @@
-# 파이썬 성능 프로파일링
+### 📌 Python 성능 프로파일링
 
-## 1. cProfile 사용하기
-내장된 cProfile을 사용한 기본적인 프로파일링이다.
+---
+
+## **1️⃣ cProfile 사용하기**
 
 ```python
 import cProfile
@@ -27,7 +28,14 @@ stats.print_stats()
 stats.dump_stats('profile.stats')
 ```
 
-## 2. line_profiler 사용하기
+✅ **특징:**
+- 함수 호출 추적
+- 실행 시간 측정
+- 결과 저장
+
+---
+
+## **2️⃣ line_profiler 사용하기**
 
 ```python
 from line_profiler import LineProfiler
@@ -56,7 +64,14 @@ profiler.run('process_data(data)')
 profiler.print_stats()
 ```
 
-## 3. memory_profiler 사용하기
+✅ **특징:**
+- 라인별 분석
+- 시간 측정
+- 상세 정보
+
+---
+
+## **3️⃣ memory_profiler 사용하기**
 
 ```python
 from memory_profiler import profile
@@ -77,14 +92,16 @@ def memory_heavy_function():
 # 실행
 if __name__ == '__main__':
     memory_heavy_function()
-
-"""
-실행 방법:
-python -m memory_profiler script.py
-"""
 ```
 
-## 4. timeit을 사용한 코드 실행 시간 측정
+✅ **특징:**
+- 메모리 사용량 추적
+- 라인별 분석
+- 메모리 누수 탐지
+
+---
+
+## **4️⃣ timeit을 사용한 코드 실행 시간 측정**
 
 ```python
 import timeit
@@ -108,7 +125,14 @@ result = timer.repeat(repeat=3, number=1000)
 print(f"평균 실행 시간: {sum(result)/len(result)} 초")
 ```
 
-## 5. 프로파일링 데코레이터
+✅ **특징:**
+- 코드 실행 시간 측정
+- 반복 실행
+- 통계 정보
+
+---
+
+## **5️⃣ 프로파일링 데코레이터**
 
 ```python
 import time
@@ -135,165 +159,22 @@ def profile_decorator(func: Callable) -> Callable:
         return result
     
     return wrapper
-
-def time_decorator(func: Callable) -> Callable:
-    @functools.wraps(func)
-    def wrapper(*args, **kwargs):
-        start_time = time.time()
-        result = func(*args, **kwargs)
-        end_time = time.time()
-        
-        print(f"{func.__name__} 실행 시간: {end_time - start_time:.4f} 초")
-        return result
-    
-    return wrapper
 ```
 
-## 6. 실용적인 예제
+✅ **특징:**
+- 데코레이터 패턴
+- 자동화된 프로파일링
+- 유연한 적용
 
-### 웹 애플리케이션 프로파일링
-```python
-from flask import Flask, request
-import cProfile
-import pstats
-import io
+---
 
-app = Flask(__name__)
-
-def profile_request(func):
-    def wrapper(*args, **kwargs):
-        profile = cProfile.Profile()
-        profile.enable()
-        
-        result = func(*args, **kwargs)
-        
-        profile.disable()
-        s = io.StringIO()
-        stats = pstats.Stats(profile, stream=s).sort_stats('cumulative')
-        stats.print_stats()
-        
-        # 프로파일링 결과 로깅
-        app.logger.debug(f"Profile for {func.__name__}:\n{s.getvalue()}")
-        return result
-    
-    return wrapper
-
-@app.route('/api/process')
-@profile_request
-def process_request():
-    # 복잡한 처리 로직
-    result = complex_processing()
-    return {'result': result}
-```
-
-### 데이터베이스 쿼리 프로파일링
-```python
-import time
-from functools import wraps
-from sqlalchemy import event
-from sqlalchemy.engine import Engine
-
-class QueryProfiler:
-    def __init__(self):
-        self.queries = []
-    
-    def start_query(self, conn, cursor, statement, parameters, context, executemany):
-        conn.info.setdefault('query_start_time', []).append(time.time())
-    
-    def stop_query(self, conn, cursor, statement, parameters, context, executemany):
-        total = time.time() - conn.info['query_start_time'].pop()
-        self.queries.append({
-            'statement': statement,
-            'parameters': parameters,
-            'total_time': total
-        })
-    
-    def print_stats(self):
-        for idx, query in enumerate(self.queries, 1):
-            print(f"\nQuery #{idx}")
-            print(f"Time: {query['total_time']:.4f} seconds")
-            print(f"Statement: {query['statement']}")
-            print(f"Parameters: {query['parameters']}")
-
-# 사용 예제
-profiler = QueryProfiler()
-event.listen(Engine, 'before_cursor_execute', profiler.start_query)
-event.listen(Engine, 'after_cursor_execute', profiler.stop_query)
-```
-
-### 알고리즘 성능 분석
-```python
-import cProfile
-import pstats
-from typing import List
-import random
-
-class AlgorithmProfiler:
-    def __init__(self, func):
-        self.func = func
-        self.profiler = cProfile.Profile()
-    
-    def profile_with_input(self, input_data):
-        self.profiler.enable()
-        result = self.func(input_data)
-        self.profiler.disable()
-        
-        stats = pstats.Stats(self.profiler)
-        stats.sort_stats('cumulative')
-        stats.print_stats()
-        
-        return result
-    
-    def compare_implementations(self, implementations: List[callable], input_data):
-        results = []
-        for impl in implementations:
-            profiler = cProfile.Profile()
-            profiler.enable()
-            result = impl(input_data)
-            profiler.disable()
-            
-            stats = pstats.Stats(profiler)
-            total_time = stats.total_tt
-            results.append((impl.__name__, total_time, result))
-        
-        return results
-
-# 사용 예제
-def bubble_sort(arr):
-    n = len(arr)
-    for i in range(n):
-        for j in range(0, n-i-1):
-            if arr[j] > arr[j+1]:
-                arr[j], arr[j+1] = arr[j+1], arr[j]
-    return arr
-
-def quick_sort(arr):
-    if len(arr) <= 1:
-        return arr
-    pivot = arr[len(arr) // 2]
-    left = [x for x in arr if x < pivot]
-    middle = [x for x in arr if x == pivot]
-    right = [x for x in arr if x > pivot]
-    return quick_sort(left) + middle + quick_sort(right)
-
-# 성능 비교
-profiler = AlgorithmProfiler(None)
-data = [random.randint(0, 1000) for _ in range(1000)]
-results = profiler.compare_implementations(
-    [bubble_sort, quick_sort],
-    data.copy()
-)
-
-for name, time, _ in results:
-    print(f"{name}: {time:.4f} seconds")
-```
-
-## 7. 주요 팁
+## **주요 팁**
+✅ **모범 사례:**
+- 적절한 도구 선택
 - 병목 지점 식별
-- 메모리 사용량 모니터링
-- 적절한 프로파일링 도구 선택
-- 프로파일링 오버헤드 고려
-- 실제 환경과 유사한 조건에서 테스트
-- 정기적인 프로파일링 수행
-- 결과 분석 및 최적화
-- 성능 지표 설정
+- 메모리 누수 감지
+- 성능 최적화
+- 프로파일링 자동화
+- 결과 분석 방법
+- 정기적인 모니터링
+- 최적화 전략 수립

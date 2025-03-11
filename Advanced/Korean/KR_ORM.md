@@ -1,7 +1,10 @@
-# 파이썬 ORM (Object-Relational Mapping)
+### 📌 Python ORM 개념 정리
 
-## 1. ORM 기초
-ORM은 객체와 관계형 데이터베이스를 매핑하는 기술이다.
+---
+
+## **1️⃣ ORM 기초**
+
+ORM은 객체와 관계형 데이터베이스를 매핑하는 기술입니다.
 
 ```python
 from sqlalchemy import create_engine, Column, Integer, String
@@ -25,7 +28,14 @@ class User(Base):
         return f"<User(name='{self.name}', email='{self.email}')>"
 ```
 
-## 2. 기본 CRUD 작업
+✅ **특징:**
+- 객체-관계 매핑
+- 모델 정의
+- 세션 관리
+
+---
+
+## **2️⃣ 기본 CRUD 작업**
 
 ```python
 # 테이블 생성
@@ -89,7 +99,14 @@ def delete_user(user_id):
         session.close()
 ```
 
-## 3. 관계 설정
+✅ **특징:**
+- CRUD 연산
+- 트랜잭션 관리
+- 예외 처리
+
+---
+
+## **3️⃣ 관계 설정**
 
 ```python
 from sqlalchemy import ForeignKey
@@ -107,25 +124,16 @@ class Post(Base):
     user = relationship("User", back_populates="posts")
 
 User.posts = relationship("Post", back_populates="user")
-
-# 관계 사용 예시
-def create_post(user_id, title, content):
-    session = Session()
-    try:
-        user = session.query(User).filter(User.id == user_id).first()
-        if user:
-            post = Post(title=title, content=content, user=user)
-            session.add(post)
-            session.commit()
-            return post.id
-    except:
-        session.rollback()
-        raise
-    finally:
-        session.close()
 ```
 
-## 4. 고급 쿼리
+✅ **특징:**
+- 관계 정의
+- 외래 키 설정
+- 양방향 관계
+
+---
+
+## **4️⃣ 고급 쿼리**
 
 ```python
 from sqlalchemy import and_, or_, not_
@@ -156,93 +164,15 @@ def advanced_query_examples():
         session.close()
 ```
 
-## 5. 세션 관리
+✅ **특징:**
+- 복잡한 쿼리
+- 조인 연산
+- 집계 함수
 
-```python
-from contextlib import contextmanager
+---
 
-@contextmanager
-def session_scope():
-    session = Session()
-    try:
-        yield session
-        session.commit()
-    except:
-        session.rollback()
-        raise
-    finally:
-        session.close()
-
-# 세션 스코프 사용
-def safe_operation():
-    with session_scope() as session:
-        user = User(name='John', email='john@example.com')
-        session.add(user)
-        # 자동으로 커밋 또는 롤백
-```
-
-## 6. 실용적인 예제
-
-### 데이터베이스 마이그레이션
-```python
-from alembic import op
-import sqlalchemy as sa
-
-# alembic revision -m "create users table"
-def upgrade():
-    op.create_table(
-        'users',
-        sa.Column('id', sa.Integer, primary_key=True),
-        sa.Column('name', sa.String(50), nullable=False),
-        sa.Column('email', sa.String(120), unique=True),
-        sa.Column('created_at', sa.DateTime, 
-                 server_default=sa.func.current_timestamp())
-    )
-
-def downgrade():
-    op.drop_table('users')
-```
-
-### 모델 믹스인
-```python
-from datetime import datetime
-
-class TimestampMixin:
-    created_at = Column(DateTime, default=datetime.utcnow)
-    updated_at = Column(DateTime, default=datetime.utcnow, 
-                       onupdate=datetime.utcnow)
-
-class User(Base, TimestampMixin):
-    __tablename__ = 'users'
-    id = Column(Integer, primary_key=True)
-    name = Column(String)
-```
-
-### 커스텀 타입
-```python
-from sqlalchemy.types import TypeDecorator
-import json
-
-class JSONType(TypeDecorator):
-    impl = String
-    
-    def process_bind_param(self, value, dialect):
-        if value is None:
-            return None
-        return json.dumps(value)
-    
-    def process_result_value(self, value, dialect):
-        if value is None:
-            return None
-        return json.loads(value)
-
-class User(Base):
-    __tablename__ = 'users'
-    id = Column(Integer, primary_key=True)
-    settings = Column(JSONType)
-```
-
-## 7. 주요 팁
+## **주요 팁**
+✅ **모범 사례:**
 - 세션 관리 주의
 - 적절한 인덱스 사용
 - Lazy Loading 이해

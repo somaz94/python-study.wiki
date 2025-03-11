@@ -1,7 +1,8 @@
-# 파이썬 함수형 프로그래밍
+### 📌 Python 함수형 프로그래밍 개념 정리
 
-## 1. 함수형 프로그래밍 기초
-함수형 프로그래밍은 순수 함수를 사용하여 프로그램을 작성하는 패러다임이다.
+## **1️⃣ 함수형 프로그래밍 기초**
+
+함수형 프로그래밍은 순수 함수를 사용하여 프로그램을 작성하는 패러다임입니다.
 
 ```python
 # 순수 함수의 예
@@ -12,11 +13,18 @@ def add(x, y):
 total = 0
 def add_to_total(x):
     global total
-    total += 이
+    total += x
     return total
 ```
 
-## 2. map, filter, reduce
+✅ **특징:**
+- 순수 함수
+- 부작용 없음
+- 참조 투명성
+
+---
+
+## **2️⃣ map, filter, reduce**
 
 ```python
 from functools import reduce
@@ -35,8 +43,14 @@ product = reduce(lambda x, y: x * y, numbers)
 print(product)  # 120
 ```
 
-## 3. 고차 함수
-함수를 인자로 받거나 함수를 반환하는 함수이다.
+✅ **특징:**
+- 데이터 변환
+- 요소 필터링
+- 집계 연산
+
+---
+
+## **3️⃣ 고차 함수**
 
 ```python
 def multiply_by(n):
@@ -51,10 +65,16 @@ print(times_two(5))    # 10
 print(times_three(5))  # 15
 ```
 
-## 4. 불변성
+✅ **특징:**
+- 함수를 인자로 전달
+- 함수를 반환
+- 클로저 활용
+
+---
+
+## **4️⃣ 불변성**
 
 ```python
-# 불변 데이터 구조 사용
 from typing import NamedTuple
 
 class Point(NamedTuple):
@@ -68,7 +88,14 @@ p1 = Point(1, 2)
 p2 = move_point(p1, 3, 4)  # 새로운 객체 생성
 ```
 
-## 5. 함수 합성
+✅ **특징:**
+- 불변 데이터 구조
+- 상태 변경 방지
+- 안전한 병렬 처리
+
+---
+
+## **5️⃣ 함수 합성**
 
 ```python
 def compose(f, g):
@@ -88,23 +115,15 @@ print(double_then_increment(3))  # 7
 print(increment_then_double(3))  # 8
 ```
 
-## 6. 재귀
+✅ **특징:**
+- 함수 조합
+- 코드 재사용
+- 모듈화
 
-```python
-def factorial(n):
-    if n <= 1:
-        return 1
-    return n * factorial(n - 1)
+---
 
-def fibonacci(n):
-    if n <= 1:
-        return n
-    return fibonacci(n-1) + fibonacci(n-2)
-```
+## **6️⃣ 실용적인 예제**
 
-## 7. 실용적인 예제
-
-### 데이터 처리 파이프라인
 ```python
 def pipeline(*funcs):
     def wrapper(x):
@@ -126,10 +145,20 @@ text = "  Hello World  "
 print(word_counter(text))  # 2
 ```
 
-## 주요 팁
+✅ **특징:**
+- 파이프라인 패턴
+- 함수 체이닝
+- 데이터 처리 자동화
+
+---
+
+## **주요 팁**
+✅ **모범 사례:**
 - 순수 함수 사용하기
 - 상태 변경 피하기
 - 함수를 일급 객체로 다루기
 - 고차 함수 활용하기
 - 불변성 유지하기
 - 부작용 최소화하기
+- 재귀 활용하기
+- 합성 함수 활용하기

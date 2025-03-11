@@ -1,6 +1,8 @@
-# Pandas
+### 📌 Python Pandas 개념 정리
 
-## 1. Pandas 기초
+---
+
+## **1️⃣ Pandas 기초**
 
 ```python
 import pandas as pd
@@ -26,7 +28,14 @@ df.to_excel('data.xlsx', sheet_name='Sheet1')
 df_excel = pd.read_excel('data.xlsx')
 ```
 
-## 2. 데이터 조작
+✅ **특징:**
+- DataFrame 생성
+- Series 생성
+- 파일 입출력
+
+---
+
+## **2️⃣ 데이터 조작**
 
 ```python
 # 데이터 선택
@@ -48,7 +57,15 @@ df.fillna(0)                  # 결측치를 0으로 채우기
 df.dropna()                   # 결측치가 있는 행 제거
 ```
 
-## 3. 데이터 분석
+✅ **특징:**
+- 데이터 선택
+- 조건부 필터링
+- 열 조작
+- 결측치 처리
+
+---
+
+## **3️⃣ 데이터 분석**
 
 ```python
 # 기본 통계
@@ -74,7 +91,14 @@ pivot = df.pivot_table(
 )
 ```
 
-## 4. 데이터 정제
+✅ **특징:**
+- 기술 통계
+- 그룹 연산
+- 피벗 테이블
+
+---
+
+## **4️⃣ 데이터 정제**
 
 ```python
 # 중복 제거
@@ -91,16 +115,17 @@ df['B'] = df['B'].str.strip()
 df['date'] = pd.to_datetime(df['date'])
 df.set_index('date', inplace=True)
 df.resample('D').mean()      # 일별 평균
-
-# 이상치 처리
-def remove_outliers(df, column, n_std):
-    mean = df[column].mean()
-    std = df[column].std()
-    return df[(df[column] >= mean - n_std * std) & 
-             (df[column] <= mean + n_std * std)]
 ```
 
-## 5. 데이터 병합
+✅ **특징:**
+- 중복 처리
+- 타입 변환
+- 문자열 처리
+- 시계열 처리
+
+---
+
+## **5️⃣ 데이터 병합**
 
 ```python
 # 데이터프레임 병합
@@ -117,65 +142,15 @@ concatenated = pd.concat([df1, df2], axis=0)  # 수직 연결
 concatenated_h = pd.concat([df1, df2], axis=1)  # 수평 연결
 ```
 
-## 6. 실용적인 예제
+✅ **특징:**
+- 데이터 병합
+- 조인 연산
+- 데이터 연결
 
-### 시계열 데이터 분석
-```python
-# 시계열 데이터 생성
-dates = pd.date_range('2023-01-01', periods=100, freq='D')
-ts = pd.Series(np.random.randn(100), index=dates)
+---
 
-# 이동평균 계산
-rolling_mean = ts.rolling(window=7).mean()
-
-# 시계열 리샘플링
-monthly = ts.resample('M').mean()
-weekly = ts.resample('W').sum()
-
-# 시계열 시프트
-lagged = ts.shift(1)  # 1일 지연
-pct_change = ts.pct_change()  # 변화율
-```
-
-### 데이터 전처리 파이프라인
-```python
-class DataPreprocessor:
-    def __init__(self):
-        self.data = None
-    
-    def load_data(self, file_path):
-        self.data = pd.read_csv(file_path)
-        return self
-    
-    def clean_data(self):
-        # 결측치 처리
-        self.data = self.data.fillna(self.data.mean())
-        
-        # 중복 제거
-        self.data = self.data.drop_duplicates()
-        
-        # 이상치 제거
-        numeric_columns = self.data.select_dtypes(include=[np.number]).columns
-        for col in numeric_columns:
-            self.data = remove_outliers(self.data, col, 3)
-        
-        return self
-    
-    def transform_features(self):
-        # 범주형 변수 인코딩
-        categorical_columns = self.data.select_dtypes(include=['object']).columns
-        self.data = pd.get_dummies(self.data, columns=categorical_columns)
-        
-        # 수치형 변수 정규화
-        numeric_columns = self.data.select_dtypes(include=[np.number]).columns
-        self.data[numeric_columns] = (self.data[numeric_columns] - 
-                                    self.data[numeric_columns].mean()) / \
-                                    self.data[numeric_columns].std()
-        
-        return self
-```
-
-## 7. 주요 팁
+## **주요 팁**
+✅ **모범 사례:**
 - 체이닝 연산 활용
 - 복사본 vs 뷰 이해
 - 인덱싱 최적화

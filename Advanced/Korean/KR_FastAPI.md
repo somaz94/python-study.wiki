@@ -1,7 +1,10 @@
-# 파이썬 FastAPI
+### 📌 Python FastAPI 개념 정리
 
-## 1. FastAPI 기초
-FastAPI는 현대적이고 빠른 웹 프레임워크이다.
+---
+
+## **1️⃣ FastAPI 기초**
+
+FastAPI는 현대적이고 빠른 웹 프레임워크입니다.
 
 ```python
 from fastapi import FastAPI, HTTPException
@@ -33,7 +36,14 @@ async def create_user(user: User):
     return user
 ```
 
-## 2. 의존성 주입
+✅ **특징:**
+- 빠른 성능
+- 자동 API 문서화
+- 타입 힌트 지원
+
+---
+
+## **2️⃣ 의존성 주입**
 
 ```python
 from fastapi import Depends, HTTPException
@@ -69,7 +79,14 @@ async def get_user(
     return user_service.get_user(user_id)
 ```
 
-## 3. 미들웨어와 보안
+✅ **특징:**
+- 의존성 관리
+- 데이터베이스 세션
+- 서비스 계층 분리
+
+---
+
+## **3️⃣ 미들웨어와 보안**
 
 ```python
 from fastapi import Security
@@ -114,7 +131,14 @@ async def get_current_user(
     return user
 ```
 
-## 4. 비동기 처리
+✅ **특징:**
+- JWT 인증
+- 미들웨어 처리
+- 보안 설정
+
+---
+
+## **4️⃣ 비동기 처리**
 
 ```python
 import asyncio
@@ -149,136 +173,15 @@ async def get_user(user_id: int):
     return user
 ```
 
-## 5. 웹소켓 지원
+✅ **특징:**
+- 비동기 처리
+- 백그라운드 작업
+- 성능 최적화
 
-```python
-from fastapi import WebSocket
+---
 
-# 웹소켓 연결 관리
-class ConnectionManager:
-    def __init__(self):
-        self.active_connections: List[WebSocket] = []
-    
-    async def connect(self, websocket: WebSocket):
-        await websocket.accept()
-        self.active_connections.append(websocket)
-    
-    async def disconnect(self, websocket: WebSocket):
-        self.active_connections.remove(websocket)
-    
-    async def broadcast(self, message: str):
-        for connection in self.active_connections:
-            await connection.send_text(message)
-
-manager = ConnectionManager()
-
-@app.websocket("/ws/{client_id}")
-async def websocket_endpoint(
-    websocket: WebSocket, 
-    client_id: int
-):
-    await manager.connect(websocket)
-    try:
-        while True:
-            data = await websocket.receive_text()
-            await manager.broadcast(f"Client {client_id}: {data}")
-    except WebSocketDisconnect:
-        await manager.disconnect(websocket)
-        await manager.broadcast(f"Client {client_id} left the chat")
-```
-
-## 6. 실용적인 예제
-
-### RESTful API 구현
-```python
-from typing import List
-from fastapi import FastAPI, Depends, HTTPException
-from sqlalchemy.orm import Session
-from . import crud, models, schemas
-
-app = FastAPI()
-
-# API 라우트
-@app.post("/users/", response_model=schemas.User)
-def create_user(
-    user: schemas.UserCreate,
-    db: Session = Depends(get_db)
-):
-    db_user = crud.get_user_by_email(db, email=user.email)
-    if db_user:
-        raise HTTPException(
-            status_code=400,
-            detail="이메일이 이미 등록되어 있습니다"
-        )
-    return crud.create_user(db=db, user=user)
-
-@app.get("/users/", response_model=List[schemas.User])
-def read_users(
-    skip: int = 0,
-    limit: int = 100,
-    db: Session = Depends(get_db)
-):
-    users = crud.get_users(db, skip=skip, limit=limit)
-    return users
-
-@app.get("/users/{user_id}", response_model=schemas.User)
-def read_user(user_id: int, db: Session = Depends(get_db)):
-    db_user = crud.get_user(db, user_id=user_id)
-    if db_user is None:
-        raise HTTPException(
-            status_code=404,
-            detail="사용자를 찾을 수 없습니다"
-        )
-    return db_user
-```
-
-### 파일 업로드 처리
-```python
-from fastapi import File, UploadFile
-import shutil
-from pathlib import Path
-
-@app.post("/uploadfile/")
-async def create_upload_file(file: UploadFile = File(...)):
-    try:
-        upload_dir = Path("uploads")
-        upload_dir.mkdir(exist_ok=True)
-        
-        file_path = upload_dir / file.filename
-        with file_path.open("wb") as buffer:
-            shutil.copyfileobj(file.file, buffer)
-        
-        return {
-            "filename": file.filename,
-            "content_type": file.content_type
-        }
-    except Exception as e:
-        raise HTTPException(
-            status_code=500,
-            detail=f"파일 업로드 실패: {str(e)}"
-        )
-```
-
-### 캐시 구현
-```python
-from fastapi_cache import FastAPICache
-from fastapi_cache.decorator import cache
-from fastapi_cache.backends.redis import RedisBackend
-
-@app.on_event("startup")
-async def startup():
-    redis = aioredis.from_url(
-        "redis://localhost", encoding="utf8", decode_responses=True
-    )
-    FastAPICache.init(RedisBackend(redis), prefix="fastapi-cache")
-
-@app.get("/items/{item_id}")
-@cache(expire=60)
-async def read_item(item_id: int):
-    return await get_item_from_db(item_id)
-```
-
-## 7. 주요 팁
+## **주요 팁**
+✅ **모범 사례:**
 - 타입 힌트 활용
 - 의존성 주입 활용
 - 비동기 처리 최적화

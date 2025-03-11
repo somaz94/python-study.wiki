@@ -1,7 +1,10 @@
-# 파이썬 멀티프로세싱
+### 📌 Python 멀티프로세싱 개념 정리
 
-## 1. 멀티프로세싱 기초
-멀티프로세싱은 여러 프로세스를 동시에 실행하여 병렬 처리를 구현한다.
+---
+
+## **1️⃣ 멀티프로세싱 기초**
+
+멀티프로세싱은 여러 프로세스를 동시에 실행하여 병렬 처리를 구현합니다.
 
 ```python
 from multiprocessing import Process
@@ -22,7 +25,14 @@ if __name__ == '__main__':
         p.join()
 ```
 
-## 2. 프로세스 간 통신
+✅ **특징:**
+- 프로세스 생성
+- 병렬 실행
+- 프로세스 관리
+
+---
+
+## **2️⃣ 프로세스 간 통신**
 
 ```python
 from multiprocessing import Process, Queue, Pipe
@@ -39,7 +49,6 @@ def receiver(queue):
             break
 
 if __name__ == '__main__':
-    # Queue 사용
     q = Queue()
     p1 = Process(target=sender, args=(q,))
     p2 = Process(target=receiver, args=(q,))
@@ -50,7 +59,14 @@ if __name__ == '__main__':
     p2.join()
 ```
 
-## 3. 프로세스 풀
+✅ **특징:**
+- 큐 사용
+- 파이프 통신
+- 데이터 교환
+
+---
+
+## **3️⃣ 프로세스 풀**
 
 ```python
 from multiprocessing import Pool
@@ -61,7 +77,6 @@ def heavy_work(x):
     return x * x
 
 if __name__ == '__main__':
-    # 프로세스 풀 생성
     with Pool(processes=4) as pool:
         results = pool.map(heavy_work, range(10))
         print(results)
@@ -71,7 +86,14 @@ if __name__ == '__main__':
         print(async_result.get())
 ```
 
-## 4. 공유 메모리
+✅ **특징:**
+- 작업 분배
+- 병렬 처리
+- 결과 수집
+
+---
+
+## **4️⃣ 공유 메모리**
 
 ```python
 from multiprocessing import Process, Value, Array
@@ -81,7 +103,6 @@ def increment(counter):
         counter.value += 1
 
 if __name__ == '__main__':
-    # 공유 변수 생성
     counter = Value('i', 0)
     
     processes = []
@@ -96,7 +117,14 @@ if __name__ == '__main__':
     print(f'최종 카운터: {counter.value}')
 ```
 
-## 5. 매니저 객체
+✅ **특징:**
+- 메모리 공유
+- 동기화 처리
+- 데이터 보호
+
+---
+
+## **5️⃣ 매니저 객체**
 
 ```python
 from multiprocessing import Process, Manager
@@ -120,6 +148,24 @@ if __name__ == '__main__':
         print(f'List: {list(l)}')
         print(f'Value: {v.value}')
 ```
+
+✅ **특징:**
+- 공유 객체 관리
+- 복잡한 데이터 구조
+- 프로세스 간 동기화
+
+---
+
+## **주요 팁**
+✅ **모범 사례:**
+- CPU 바운드 작업에 적합
+- 프로세스 수는 CPU 코어 수 고려
+- 프로세스 간 통신 비용 고려
+- 공유 상태 최소화
+- 메모리 사용량 주의
+- 적절한 에러 처리 구현
+- 리소스 관리
+- 데드락 방지
 
 ## 6. 실용적인 예제
 
@@ -198,11 +244,3 @@ if __name__ == '__main__':
     processor.join()
     writer.join()
 ```
-
-## 주요 팁
-- CPU 바운드 작업에 적합
-- 프로세스 수는 CPU 코어 수 고려
-- 프로세스 간 통신 비용 고려
-- 공유 상태 최소화
-- 메모리 사용량 주의
-- 적절한 에러 처리 구현

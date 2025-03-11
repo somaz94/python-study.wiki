@@ -1,6 +1,8 @@
-# Scikit-learn
+### 📌 Python Scikit-learn 개념 정리
 
-## 1. 기본 개념
+---
+
+## **1️⃣ 기본 개념**
 
 ```python
 from sklearn.model_selection import train_test_split
@@ -24,7 +26,14 @@ X_train_scaled = scaler.fit_transform(X_train)
 X_test_scaled = scaler.transform(X_test)
 ```
 
-## 2. 지도 학습
+✅ **특징:**
+- 데이터 분할
+- 스케일링
+- 전처리
+
+---
+
+## **2️⃣ 지도 학습**
 
 ```python
 from sklearn.linear_model import LogisticRegression
@@ -53,7 +62,14 @@ svm_model.fit(X_train_scaled, y_train)
 svm_pred = svm_model.predict(X_test_scaled)
 ```
 
-## 3. 비지도 학습
+✅ **특징:**
+- 다양한 모델
+- 모델 학습
+- 예측
+
+---
+
+## **3️⃣ 비지도 학습**
 
 ```python
 from sklearn.cluster import KMeans
@@ -77,7 +93,14 @@ plt.title('PCA로 축소된 클러스터')
 plt.show()
 ```
 
-## 4. 모델 평가와 검증
+✅ **특징:**
+- 클러스터링
+- 차원 축소
+- 시각화
+
+---
+
+## **4️⃣ 모델 평가와 검증**
 
 ```python
 from sklearn.model_selection import cross_val_score
@@ -104,7 +127,14 @@ grid_search.fit(X_train_scaled, y_train)
 print(f"최적 파라미터: {grid_search.best_params_}")
 ```
 
-## 5. 파이프라인
+✅ **특징:**
+- 교차 검증
+- 하이퍼파라미터 튜닝
+- 성능 평가
+
+---
+
+## **5️⃣ 파이프라인**
 
 ```python
 from sklearn.pipeline import Pipeline
@@ -125,6 +155,24 @@ pipeline_pred = pipeline.predict(X_test)
 # 파이프라인 평가
 print(classification_report(y_test, pipeline_pred))
 ```
+
+✅ **특징:**
+- 전처리 자동화
+- 모델 연결
+- 평가 보고서
+
+---
+
+## **주요 팁**
+✅ **모범 사례:**
+- 데이터 전처리 중요성
+- 교차 검증 활용
+- 하이퍼파라미터 튜닝
+- 파이프라인 구축
+- 모델 평가 지표 선택
+- 과적합 방지
+- 특성 선택과 엔지니어링
+- 불균형 데이터 처리
 
 ## 6. 실용적인 예제
 

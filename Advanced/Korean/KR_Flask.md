@@ -1,7 +1,10 @@
-# 파이썬 Flask
+### 📌 Python Flask 개념 정리
 
-## 1. Flask 기초
-Flask는 가볍고 유연한 파이썬 웹 프레임워크이다.
+---
+
+## **1️⃣ Flask 기초**
+
+Flask는 가볍고 유연한 파이썬 웹 프레임워크입니다.
 
 ```python
 from flask import Flask, request, jsonify
@@ -26,7 +29,14 @@ def create_user():
     return jsonify(user), 201
 ```
 
-## 2. 블루프린트와 구조화
+✅ **특징:**
+- 간단한 라우팅
+- JSON 응답
+- HTTP 메서드 지원
+
+---
+
+## **2️⃣ 블루프린트와 구조화**
 
 ```python
 from flask import Blueprint
@@ -51,7 +61,14 @@ app = Flask(__name__)
 app.register_blueprint(user_bp, url_prefix='/users')
 ```
 
-## 3. 데이터베이스 통합
+✅ **특징:**
+- 모듈화
+- 코드 구조화
+- URL 프리픽스
+
+---
+
+## **3️⃣ 데이터베이스 통합**
 
 ```python
 from flask_sqlalchemy import SQLAlchemy
@@ -70,14 +87,16 @@ class User(db.Model):
             'name': self.name,
             'email': self.email
         }
-
-@app.route('/users', methods=['GET'])
-def get_users():
-    users = User.query.all()
-    return jsonify([user.to_dict() for user in users])
 ```
 
-## 4. 인증과 보안
+✅ **특징:**
+- ORM 지원
+- 모델 정의
+- 쿼리 인터페이스
+
+---
+
+## **4️⃣ 인증과 보안**
 
 ```python
 from flask_login import LoginManager, UserMixin, login_required
@@ -96,24 +115,21 @@ class User(UserMixin, db.Model):
     
     def check_password(self, password):
         return check_password_hash(self.password_hash, password)
-
-@login_manager.user_loader
-def load_user(user_id):
-    return User.query.get(int(user_id))
-
-@app.route('/protected')
-@login_required
-def protected():
-    return '보호된 페이지입니다'
 ```
 
-## 5. 에러 처리와 로깅
+✅ **특징:**
+- 사용자 인증
+- 비밀번호 해싱
+- 세션 관리
+
+---
+
+## **5️⃣ 에러 처리와 로깅**
 
 ```python
 import logging
 from logging.handlers import RotatingFileHandler
 
-# 에러 핸들러
 @app.errorhandler(404)
 def not_found_error(error):
     return jsonify({'error': '페이지를 찾을 수 없습니다'}), 404
@@ -129,16 +145,20 @@ if not app.debug:
     file_handler.setFormatter(logging.Formatter(
         '%(asctime)s %(levelname)s: %(message)s [in %(pathname)s:%(lineno)d]'
     ))
-    file_handler.setLevel(logging.INFO)
     app.logger.addHandler(file_handler)
-    app.logger.setLevel(logging.INFO)
-    app.logger.info('애플리케이션 시작')
 ```
 
-## 6. 실용적인 예제
+✅ **특징:**
+- 에러 핸들링
+- 로그 관리
+- 디버깅 지원
 
-### RESTful API 구현
+---
+
+## **6️⃣ 실용적인 기능**
+
 ```python
+# RESTful API
 from flask_restful import Resource, Api
 
 api = Api(app)
@@ -148,98 +168,27 @@ class UserResource(Resource):
         if user_id:
             user = User.query.get_or_404(user_id)
             return user.to_dict()
-        users = User.query.all()
-        return [user.to_dict() for user in users]
-    
-    def post(self):
-        data = request.get_json()
-        user = User(name=data['name'], email=data['email'])
-        db.session.add(user)
-        db.session.commit()
-        return user.to_dict(), 201
-    
-    def put(self, user_id):
-        user = User.query.get_or_404(user_id)
-        data = request.get_json()
-        user.name = data.get('name', user.name)
-        user.email = data.get('email', user.email)
-        db.session.commit()
-        return user.to_dict()
+        return [user.to_dict() for user in User.query.all()]
 
-api.add_resource(UserResource, '/api/users', '/api/users/<int:user_id>')
-```
-
-### 비동기 작업 처리
-```python
-from celery import Celery
-
-celery = Celery('tasks', broker='redis://localhost:6379/0')
-
-@celery.task
-def send_email(to, subject, body):
-    # 이메일 전송 로직
-    pass
-
-@app.route('/send-newsletter')
-def send_newsletter():
-    users = User.query.all()
-    for user in users:
-        send_email.delay(
-            user.email,
-            '뉴스레터',
-            '새로운 소식이 있습니다!'
-        )
-    return '뉴스레터 전송이 시작되었습니다'
-```
-
-### 파일 업로드
-```python
-import os
-from werkzeug.utils import secure_filename
-
-UPLOAD_FOLDER = 'uploads'
-ALLOWED_EXTENSIONS = {'txt', 'pdf', 'png', 'jpg', 'jpeg', 'gif'}
-
-app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
-
-def allowed_file(filename):
-    return '.' in filename and \
-           filename.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSIONS
-
-@app.route('/upload', methods=['POST'])
-def upload_file():
-    if 'file' not in request.files:
-        return jsonify({'error': '파일이 없습니다'}), 400
-    
-    file = request.files['file']
-    if file.filename == '':
-        return jsonify({'error': '선택된 파일이 없습니다'}), 400
-    
-    if file and allowed_file(file.filename):
-        filename = secure_filename(file.filename)
-        file.save(os.path.join(app.config['UPLOAD_FOLDER'], filename))
-        return jsonify({'message': '파일이 업로드되었습니다'})
-```
-
-### 웹소켓 구현
-```python
+# 웹소켓
 from flask_socketio import SocketIO, emit
 
 socketio = SocketIO(app)
 
-@socketio.on('connect')
-def handle_connect():
-    emit('response', {'data': '연결되었습니다'})
-
 @socketio.on('message')
 def handle_message(message):
     emit('response', {'data': f'받은 메시지: {message}'}, broadcast=True)
-
-if __name__ == '__main__':
-    socketio.run(app, debug=True)
 ```
 
-## 7. 주요 팁
+✅ **특징:**
+- RESTful API
+- 웹소켓 지원
+- 실시간 통신
+
+---
+
+## **주요 팁**
+✅ **모범 사례:**
 - 적절한 구조화
 - 보안 설정 확인
 - 에러 처리 구현

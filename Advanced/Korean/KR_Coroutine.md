@@ -1,7 +1,10 @@
-# 파이썬 코루틴
+### 📌 Python 코루틴 개념 정리
 
-## 1. 코루틴 기초
-코루틴은 진입점이 여러 개인 서브루틴으로, 실행을 일시 중단하고 재개할 수 있다.
+---
+
+## **1️⃣ 코루틴 기초**
+
+코루틴은 진입점이 여러 개인 서브루틴으로, 실행을 일시 중단하고 재개할 수 있습니다.
 
 ```python
 async def simple_coroutine():
@@ -14,7 +17,14 @@ import asyncio
 asyncio.run(simple_coroutine())
 ```
 
-## 2. yield from과 async/await
+✅ **특징:**
+- 비동기 실행
+- 실행 중단/재개
+- 이벤트 루프 기반
+
+---
+
+## **2️⃣ yield from과 async/await**
 
 ```python
 # 제너레이터 기반 코루틴 (이전 방식)
@@ -35,7 +45,14 @@ async def chain_coroutines():
     return [first, second]
 ```
 
-## 3. 코루틴 상태와 예외 처리
+✅ **특징:**
+- 현대적 문법 지원
+- 코루틴 체이닝
+- 가독성 향상
+
+---
+
+## **3️⃣ 코루틴 상태와 예외 처리**
 
 ```python
 async def error_handling():
@@ -53,7 +70,14 @@ async def risky_operation():
     raise ValueError('의도적인 에러')
 ```
 
-## 4. 코루틴 조합하기
+✅ **특징:**
+- 예외 처리
+- 정리 작업
+- 상태 관리
+
+---
+
+## **4️⃣ 코루틴 조합하기**
 
 ```python
 async def parallel_operations():
@@ -73,7 +97,14 @@ async def sequential_operations():
     return [result1, result2, result3]
 ```
 
-## 5. 타임아웃과 취소
+✅ **특징:**
+- 병렬 실행
+- 순차 실행
+- 결과 수집
+
+---
+
+## **5️⃣ 타임아웃과 취소**
 
 ```python
 async def with_timeout():
@@ -93,91 +124,16 @@ async def cancellation_demo():
         print('작업이 취소됨')
 ```
 
-## 6. 실용적인 예제
+✅ **특징:**
+- 타임아웃 처리
+- 작업 취소
+- 리소스 관리
 
-### 비동기 생산자-소비자 패턴
-```python
-import asyncio
-from asyncio import Queue
+---
 
-async def producer(queue):
-    for i in range(5):
-        await queue.put(f'item-{i}')
-        await asyncio.sleep(1)
-    await queue.put(None)  # 종료 신호
-
-async def consumer(queue):
-    while True:
-        item = await queue.get()
-        if item is None:
-            break
-        print(f'처리: {item}')
-        queue.task_done()
-
-async def main():
-    queue = Queue()
-    producer_task = asyncio.create_task(producer(queue))
-    consumer_task = asyncio.create_task(consumer(queue))
-    await asyncio.gather(producer_task, consumer_task)
-```
-
-### 비동기 이벤트 처리
-```python
-class AsyncEventHandler:
-    def __init__(self):
-        self.events = {}
-
-    async def register(self, event_type, callback):
-        if event_type not in self.events:
-            self.events[event_type] = []
-        self.events[event_type].append(callback)
-
-    async def emit(self, event_type, data):
-        if event_type in self.events:
-            await asyncio.gather(
-                *(callback(data) for callback in self.events[event_type])
-            )
-
-async def example_usage():
-    handler = AsyncEventHandler()
-    
-    async def on_message(data):
-        print(f'메시지 수신: {data}')
-    
-    async def on_error(data):
-        print(f'에러 발생: {data}')
-    
-    await handler.register('message', on_message)
-    await handler.register('error', on_error)
-    
-    await handler.emit('message', 'Hello World')
-    await handler.emit('error', 'Connection Lost')
-```
-
-## 7. 디버깅과 프로파일링
-
-```python
-import logging
-import asyncio
-
-logging.basicConfig(level=logging.DEBUG)
-logger = logging.getLogger('코루틴')
-
-async def debuggable_coroutine():
-    logger.debug('코루틴 시작')
-    await asyncio.sleep(1)
-    logger.debug('코루틴 종료')
-
-# 성능 측정
-async def measure_time(coro):
-    start = asyncio.get_event_loop().time()
-    await coro
-    end = asyncio.get_event_loop().time()
-    print(f'실행 시간: {end - start:.2f}초')
-```
-
-## 주요 팁
-- async/await 문법 사용하기
+## **주요 팁**
+✅ **모범 사례:**
+- async/await 문법 사용
 - 적절한 에러 처리 구현
 - 코루틴 취소 처리 구현
 - 동시성 제어 도구 활용

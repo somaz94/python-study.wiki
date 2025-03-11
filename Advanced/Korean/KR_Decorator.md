@@ -1,7 +1,10 @@
-# 파이썬 데코레이터
+### 📌 Python 데코레이터 개념 정리
 
-## 1. 데코레이터 기초
-데코레이터는 함수나 클래스의 동작을 수정하거나 확장하는 방법이다.
+---
+
+## **1️⃣ 데코레이터 기초**
+
+데코레이터는 함수나 클래스의 동작을 수정하거나 확장하는 방법입니다.
 
 ```python
 # 기본 데코레이터
@@ -24,7 +27,14 @@ say_hello()
 # 함수 실행 후
 ```
 
-## 2. 매개변수가 있는 데코레이터
+✅ **특징:**
+- 함수 수정
+- 코드 재사용
+- 가독성 향상
+
+---
+
+## **2️⃣ 매개변수가 있는 데코레이터**
 
 ```python
 def with_params(func):
@@ -41,7 +51,14 @@ print(add(3, 4))  # 매개변수: (3, 4), {}
                   # 7
 ```
 
-## 3. 데코레이터에 인자 전달
+✅ **특징:**
+- 유연한 매개변수 처리
+- 함수 반환값 처리
+- 디버깅 용이
+
+---
+
+## **3️⃣ 데코레이터에 인자 전달**
 
 ```python
 def repeat(times):
@@ -60,7 +77,14 @@ def greet(name):
 greet("Alice")  # "Hello Alice" 3번 출력
 ```
 
-## 4. 클래스 데코레이터
+✅ **특징:**
+- 데코레이터 설정
+- 반복 실행
+- 커스터마이징
+
+---
+
+## **4️⃣ 클래스 데코레이터**
 
 ```python
 class Timer:
@@ -83,7 +107,14 @@ def slow_function():
 slow_function()  # 실행 시간: 1.001초
 ```
 
-## 5. 여러 데코레이터 사용
+✅ **특징:**
+- 객체지향적 접근
+- 상태 유지
+- 메서드 재사용
+
+---
+
+## **5️⃣ 여러 데코레이터 사용**
 
 ```python
 def bold(func):
@@ -104,45 +135,19 @@ def hello():
 print(hello())  # <b><i>Hello, World!</i></b>
 ```
 
-## 6. 실용적인 예제
+✅ **특징:**
+- 데코레이터 체이닝
+- 순서 중요성
+- HTML 태그 예시
 
-### 로깅 데코레이터
-```python
-import logging
+---
 
-def log_function_call(func):
-    def wrapper(*args, **kwargs):
-        logging.info(f"Calling {func.__name__}")
-        result = func(*args, **kwargs)
-        logging.info(f"Finished {func.__name__}")
-        return result
-    return wrapper
-
-@log_function_call
-def process_data():
-    print("Processing...")
-```
-
-### 캐싱 데코레이터
-```python
-def memoize(func):
-    cache = {}
-    def wrapper(*args):
-        if args not in cache:
-            cache[args] = func(*args)
-        return cache[args]
-    return wrapper
-
-@memoize
-def fibonacci(n):
-    if n < 2:
-        return n
-    return fibonacci(n-1) + fibonacci(n-2)
-```
-
-## 주요 팁
-- 함수의 동작을 수정할 때 사용
-- 코드 재사용성 향상
-- 관심사 분리에 유용
-- 과도한 중첩은 피하기
-- functools.wraps로 메타데이터 보존
+## **주요 팁**
+✅ **모범 사례:**
+- functools.wraps 사용
+- 문서화 유지
+- 에러 처리 구현
+- 성능 고려
+- 가독성 유지
+- 테스트 작성
+- 재사용성 고려
