@@ -1,3 +1,7 @@
+### 📌 Python 예외 처리(Exception Handling) 개념 정리
+
+---
+
 ## **1️⃣ 예외 처리(Exception Handling)**
 
 예외 처리는 프로그램 실행 중 발생할 수 있는 오류를 처리하는 방법이다.

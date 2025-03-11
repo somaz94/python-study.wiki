@@ -1,3 +1,8 @@
+
+### 📌 Python 프로그램 입출력(Program I/O) 개념 정리
+
+---
+
 ## **1️⃣ 명령줄 인수 (Command Line Arguments)**
 
 파이썬 프로그램은 `sys.argv`를 통해 명령줄 인수를 받을 수 있다.

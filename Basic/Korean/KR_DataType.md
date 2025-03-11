@@ -1,42 +1,37 @@
-# 파이썬 데이터 타입
+### 📌 Python 데이터 타입(DataType) 개념 정리
 
-## 1. 기본 데이터 타입
-파이썬의 기본 데이터 타입들을 살펴보겠습니다.
+---
 
-### 숫자형(Numeric)
+## **1️⃣ 기본 데이터 타입**
+
+파이썬의 기본 데이터 타입들을 살펴보겠다.
+
 ```python
-# 정수(int)
-x = 10
-y = -5
+# 숫자형(Numeric)
+x = 10                # 정수(int)
+pi = 3.14            # 실수(float)
+z = 3 + 4j           # 복소수(complex)
 
-# 실수(float)
-pi = 3.14
-e = 2.71828
-
-# 복소수(complex)
-z = 3 + 4j
-```
-
-### 문자열(String)
-```python
-# 문자열 생성
-name = "Python"
-desc = 'Programming Language'
-
-# 여러 줄 문자열
-text = """여러 줄의
+# 문자열(String)
+name = "Python"       # 큰따옴표
+desc = 'Language'     # 작은따옴표
+text = """여러 줄의   # 여러 줄 문자열
 문자열을 작성할 수
 있습니다."""
-```
 
-### 불리언(Boolean)
-```python
+# 불리언(Boolean)
 is_valid = True
 is_active = False
 ```
 
-## 2. 형변환
-데이터 타입 간의 변환 방법입니다.
+✅ **특징:**
+- 숫자형: 정수, 실수, 복소수 지원
+- 문자열: 작은따옴표, 큰따옴표, 삼중따옴표 사용 가능
+- 불리언: True, False 값만 가짐
+
+---
+
+## **2️⃣ 형 변환**
 
 ```python
 # 문자열 -> 숫자
@@ -54,7 +49,15 @@ bool([])     # False
 bool(0)      # False
 ```
 
-## 3. 타입 확인
+✅ **변환 규칙:**
+- 문자열은 적절한 형식이어야 변환 가능
+- 숫자는 모든 타입으로 변환 가능
+- 비어있는 객체나 0은 False로 변환
+
+---
+
+## **3️⃣ 타입 확인**
+
 ```python
 # type() 함수 사용
 type(123)     # <class 'int'>
@@ -67,8 +70,29 @@ isinstance(x, int)    # True
 isinstance(x, str)    # False
 ```
 
-## 4. 주요 특징
-- 파이썬은 동적 타이핑 언어입니다 (변수의 타입을 명시적으로 선언할 필요가 없음)
-- 모든 것이 객체입니다 (숫자, 문자열, 함수 등 모두 객체)
-- 불변(immutable) 타입: 숫자, 문자열, 튜플
-- 가변(mutable) 타입: 리스트, 딕셔너리, 셋
+✅ **확인 방법:**
+- type(): 객체의 타입을 반환
+- isinstance(): 객체가 특정 타입인지 확인
+- 상속 관계도 확인 가능
+
+---
+
+## **4️⃣ 데이터 타입 특징**
+
+```python
+# 불변(immutable) 타입
+str_value = "hello"
+num_value = 42
+tuple_value = (1, 2, 3)
+
+# 가변(mutable) 타입
+list_value = [1, 2, 3]
+dict_value = {"key": "value"}
+set_value = {1, 2, 3}
+```
+
+✅ **주요 특징:**
+- 동적 타이핑 지원 (타입 자동 결정)
+- 모든 것이 객체
+- 불변 타입: 숫자, 문자열, 튜플
+- 가변 타입: 리스트, 딕셔너리, 셋
