@@ -1,4 +1,4 @@
-### 📌 Python 변수(Variable) 개념 정리
+# Python 변수(Variable) 개념 정리
 
 ---
 
