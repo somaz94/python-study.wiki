@@ -39,6 +39,8 @@ print(sys.getsizeof(999999999999)) # 더 큰 숫자는 더 많은 메모리 사�
 - 메모리가 허용하는 한 무한대의 정수를 저장할 수 있음
 - 큰 정수의 경우 필요에 따라 메모리가 동적으로 할당됨
 
+<br/>
+
 ### 실수형
 실수형(floating-point)은 소수점이 포함된 숫자를 말한다.
 
@@ -75,6 +77,8 @@ print(math.isinf(pos_inf))    # True
 - 정확한 계산이 필요할 때는 `decimal` 모듈 사용 권장
 - 부동소수점 숫자는 IEEE 754 표준을 따르며, 특수값(inf, nan)도 표현 가능
 
+<br/>
+
 ### 2진수, 8진수, 16진수
 ```python
 # 2진수 (0b로 시작)
@@ -105,6 +109,8 @@ print(format(42, 'o'))    # '52' (접두어 없는 8진수)
 print(format(42, 'x'))    # '2a' (접두어 없는 16진수)
 print(format(42, 'X'))    # '2A' (대문자 16진수)
 ```
+
+<br/>
 
 ### 복소수
 ```python
@@ -284,6 +290,8 @@ total = price + tax
 print(f"세금: {tax}, 총액: {total}")  # 정확한 금융 계산
 ```
 
+<br/>
+
 ### Fraction 모듈
 `fractions` 모듈은 분수 연산을 지원한다.
 
@@ -352,6 +360,8 @@ print(math.factorial(5))  # 120 (팩토리얼)
 print(math.gcd(12, 18))   # 6 (최대공약수)
 print(math.isclose(0.1 + 0.2, 0.3, rel_tol=1e-9))  # False
 ```
+
+<br/>
 
 ### numpy 라이브러리
 `numpy`는 수치 계산을 위한 강력한 라이브러리다. (별도 설치 필요: `pip install numpy`)
