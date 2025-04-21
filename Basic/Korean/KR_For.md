@@ -274,9 +274,11 @@ for s in str_data:
 print(f"시간: {time.time() - start:.4f}초")
 ```
 
+<br/>
+
 ### 추가 최적화 팁:
 
-1. **지역 변수 활용**
+#### 1. **지역 변수 활용**
 
 ```python
 # 비효율적 방법 (전역 함수를 반복 참조)
@@ -296,7 +298,7 @@ def process_data_optimized(items):
     return result
 ```
 
-2. **적절한 자료구조 선택**
+#### 2. **적절한 자료구조 선택**
 
 ```python
 # 비효율적 방법 (리스트에서 검색)
@@ -399,6 +401,8 @@ def process_in_chunks(items, chunk_size=100):
         print(f"청크 {i//chunk_size + 1} 처리 완료 ({len(chunk)} 항목)")
 ```
 
+<br/>
+
 ### 2. 조기 종료 패턴
 
 ```python
@@ -413,6 +417,8 @@ def find_first_match(items, condition):
 first_even = find_first_match(range(1, 100), lambda x: x % 2 == 0 and x > 10)
 ```
 
+<br/>
+
 ### 3. 윈도우 슬라이딩
 
 ```python
@@ -426,6 +432,8 @@ text = "ABCDEFGHIJ"
 for window in sliding_window(text, 3):
     print(window)  # "ABC", "BCD", "CDE", ...
 ```
+
+<br/>
 
 ### 4. 상태 추적 반복
 
@@ -449,6 +457,8 @@ def track_state_changes(items):
 temps = [22, 22, 23, 23, 23, 24, 25, 25, 24, 24]
 print(track_state_changes(temps))  # [(22, 23), (23, 24), (24, 25), (25, 24)]
 ```
+
+<br/>
 
 ### 5. 중첩 루프 최적화
 
