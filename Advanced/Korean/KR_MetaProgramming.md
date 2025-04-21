@@ -1,4 +1,4 @@
-### 📌 Python 메타프로그래밍 개념 정리
+# Python 메타프로그래밍 개념 정리
 
 ## **1️⃣ 메타클래스 기초**
 
@@ -21,6 +21,8 @@ print(MyClass.custom_attribute)  # 'Added by metaclass'
 - 클래스 생성 제어
 - 속성 자동 추가
 - 상속 관리
+
+<br/>
 
 ---
 
@@ -46,6 +48,8 @@ print(obj.new_method())  # "This is a new method"
 - 메서드 동적 추가
 - 클래스 수정
 - 기능 확장
+
+<br/>
 
 ---
 
@@ -73,6 +77,8 @@ print(MyClass.title)  # "Developer"
 - 데이터 정제
 - 일관성 유지
 
+<br/>
+
 ---
 
 ## **4️⃣ 동적 클래스 생성**
@@ -97,6 +103,8 @@ user = UserModel(name='John', email='john@example.com', age=30)
 - 동적 클래스 생성
 - 필드 자동 설정
 - 유연한 모델 정의
+
+<br/>
 
 ---
 
@@ -128,6 +136,8 @@ class User:
 - 접근 제어
 - 데이터 보호
 
+<br/>
+
 ---
 
 ## **주요 팁**
@@ -140,3 +150,7 @@ class User:
 - 성능 영향 고려
 - 유지보수성 확보
 - 테스트 코드 작성
+
+<br/>
+
+---

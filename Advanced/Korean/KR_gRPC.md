@@ -1,4 +1,4 @@
-### 📌 Python gRPC 개념 정리
+# Python gRPC 개념 정리
 
 ---
 
@@ -38,6 +38,8 @@ message UserResponse {
 - 강력한 타입 시스템
 - 다중 언어 지원
 
+<br/>
+
 ---
 
 ## **2️⃣ 서버 구현**
@@ -70,6 +72,8 @@ class UserServicer(user_pb2_grpc.UserServiceServicer):
 - 서비스 구현
 - 요청 처리
 - 응답 생성
+
+<br/>
 
 ---
 
@@ -127,6 +131,8 @@ class UserServicer(user_pb2_grpc.UserServiceServicer):
 - 클라이언트 스트리밍
 - 양방향 스트리밍
 
+<br/>
+
 ---
 
 ## **5️⃣ 인터셉터**
@@ -153,6 +159,8 @@ class AuthInterceptor(grpc.ServerInterceptor):
 - 로깅
 - 메타데이터 처리
 
+<br/>
+
 ---
 
 ## **주요 팁**
@@ -165,3 +173,7 @@ class AuthInterceptor(grpc.ServerInterceptor):
 - 보안 고려
 - 모니터링 구현
 - 테스트 작성
+
+<br/>
+
+---

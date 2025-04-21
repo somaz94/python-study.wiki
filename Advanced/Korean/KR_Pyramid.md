@@ -1,4 +1,4 @@
-### 📌 Python Pyramid 개념 정리
+# Python Pyramid 개념 정리
 
 ---
 
@@ -39,6 +39,8 @@ if __name__ == '__main__':
 - 뷰 함수 정의
 - WSGI 서버 실행
 
+<br/>
+
 ---
 
 ## **2️⃣ 라우팅과 뷰**
@@ -74,6 +76,8 @@ def includeme(config):
 - 데코레이터 사용
 - URL 패턴 매칭
 - JSON 렌더링
+
+<br/>
 
 ---
 
@@ -125,6 +129,8 @@ def create_user(request):
 - 세션 관리
 - 트랜잭션 처리
 
+<br/>
+
 ---
 
 ## **4️⃣ 인증과 권한**
@@ -164,6 +170,8 @@ def secure_view(request):
 - 권한 관리
 - ACL 설정
 
+<br/>
+
 ---
 
 ## **주요 팁**
@@ -176,3 +184,7 @@ def secure_view(request):
 - 로깅 구현
 - 테스트 작성
 - 배포 전략
+
+<br/>
+
+---

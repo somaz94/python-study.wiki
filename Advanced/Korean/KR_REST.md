@@ -1,4 +1,4 @@
-### 📌 Python REST API 개념 정리
+# Python REST API 개념 정리
 
 ---
 
@@ -41,6 +41,8 @@ api.add_resource(UserResource, '/users/<int:user_id>')
 - 리소스 기반 설계
 - 상태 코드 활용
 
+<br/>
+
 ---
 
 ## **2️⃣ REST API 클라이언트**
@@ -76,6 +78,8 @@ class RESTClient:
 - 세션 관리
 - 헤더 설정
 - 에러 처리
+
+<br/>
 
 ---
 
@@ -118,6 +122,8 @@ class SecureResource(Resource):
 - 데코레이터 패턴
 - 에러 처리
 
+<br/>
+
 ---
 
 ## **4️⃣ API 버전 관리**
@@ -150,6 +156,8 @@ class VersionedResource(Resource):
 - URL 라우팅
 - 헤더 기반 버전
 
+<br/>
+
 ---
 
 ## **주요 팁**
@@ -162,3 +170,7 @@ class VersionedResource(Resource):
 - 캐싱 전략
 - 속도 제한 구현
 - 모니터링 추가
+
+<br/>
+
+---

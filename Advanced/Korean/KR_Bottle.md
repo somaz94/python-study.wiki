@@ -1,4 +1,4 @@
-### 📌 Python Bottle 개념 정리
+# Python Bottle 개념 정리
 
 ---
 
@@ -39,6 +39,8 @@ if __name__ == '__main__':
 - 간단한 라우팅 시스템
 - JSON 응답 지원
 
+<br/>
+
 ---
 
 ## **2️⃣ 라우팅과 HTTP 메서드**
@@ -77,6 +79,8 @@ def delete_item(id):
 - URL 패턴 매칭
 - 데코레이터 기반 라우팅
 
+<br/>
+
 ---
 
 ## **3️⃣ 템플릿과 정적 파일**
@@ -110,6 +114,8 @@ def hello_template(name):
 - 템플릿 엔진 내장
 - 정적 파일 서빙
 - 간단한 템플릿 문법
+
+<br/>
 
 ---
 
@@ -159,6 +165,8 @@ def create_user():
 - 커넥션 관리
 - 트랜잭션 처리
 
+<br/>
+
 ---
 
 ## **5️⃣ 미들웨어와 플러그인**
@@ -194,6 +202,8 @@ app.install(AuthPlugin())
 - 미들웨어 시스템
 - 플러그인 아키텍처
 - 인증 처리 지원
+
+<br/>
 
 ---
 
@@ -254,6 +264,8 @@ def serve_upload(filename):
     return static_file(filename, root='./uploads')
 ```
 
+<br/>
+
 ### 세션 관리
 ```python
 from bottle import request, response
@@ -293,6 +305,8 @@ def login():
     return {'error': '인증 실패'}
 ```
 
+<br/>
+
 ### 에러 처리
 ```python
 @error(404)
@@ -328,3 +342,7 @@ def handle_errors(fn):
 - 정적 파일 처리
 - 로깅 설정
 - 배포 전략
+
+<br/>
+
+---

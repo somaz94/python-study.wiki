@@ -1,4 +1,4 @@
-### 📌 Python HTTP 통신 개념 정리
+# Python HTTP 통신 개념 정리
 
 ---
 
@@ -24,6 +24,8 @@ response = requests.post('https://api.example.com/data', json=data)
 - 간단한 요청/응답
 - JSON 처리
 - 상태 코드 확인
+
+<br/>
 
 ---
 
@@ -56,6 +58,8 @@ response = requests.get(
 - 매개변수 전달
 - 인증 처리
 
+<br/>
+
 ---
 
 ## **3️⃣ 세션 관리**
@@ -79,6 +83,8 @@ with requests.Session() as session:
 - 세션 재사용
 - 헤더 유지
 - 리소스 관리
+
+<br/>
 
 ---
 
@@ -105,6 +111,8 @@ def make_request_with_retry(url, max_retries=3, delay=1):
 - 예외 처리
 - 재시도 로직
 - 지연 시간 설정
+
+<br/>
 
 ---
 
@@ -136,6 +144,8 @@ async def main():
 - 동시 요청
 - 성능 최적화
 
+<br/>
+
 ---
 
 ## **6️⃣ 실용적인 예제**
@@ -166,6 +176,8 @@ class APIClient:
 - 메서드 추상화
 - 재사용성
 
+<br/>
+
 ---
 
 ## **주요 팁**
@@ -178,3 +190,7 @@ class APIClient:
 - 인증 처리
 - 재시도 로직 구현
 - 프록시 사용 고려
+
+<br/>
+
+---

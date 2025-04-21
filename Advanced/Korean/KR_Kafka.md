@@ -1,11 +1,11 @@
-### 📌 Python Kafka 개념 정리
+# Python Kafka 개념 정리
 
 ---
 
 ## **1️⃣ Kafka 기초**
 
-Kafka는 고성능 분산 메시징 시스템입니다.
-
+Kafka는 고성능 분산 메시징 시스템이다.
+이
 ```python
 from kafka import KafkaProducer, KafkaConsumer
 from kafka.admin import KafkaAdminClient, NewTopic
@@ -44,6 +44,8 @@ class KafkaConfig:
 - 고성능 처리
 - 확장성
 
+<br/>
+
 ---
 
 ## **2️⃣ 프로듀서 구현**
@@ -79,6 +81,8 @@ class KafkaMessageProducer:
 - 직렬화
 - 파티셔닝
 
+<br/>
+
 ---
 
 ## **3️⃣ 컨슈머 구현**
@@ -113,6 +117,8 @@ class KafkaMessageConsumer:
 - 그룹 관리
 - 오프셋 관리
 - 자동 커밋
+
+<br/>
 
 ---
 
@@ -185,6 +191,8 @@ class KafkaStreamProcessor:
 - 변환 파이프라인
 - 스트림 연결
 
+<br/>
+
 ---
 
 ## **주요 팁**
@@ -199,3 +207,7 @@ class KafkaStreamProcessor:
 - 확장성 고려
 - 보안 설정
 - 성능 튜닝
+
+<br/>
+
+---

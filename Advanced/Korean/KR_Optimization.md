@@ -1,4 +1,4 @@
-### 📌 Python 성능 최적화 개념 정리
+# Python 성능 최적화 개념 정리
 
 ---
 
@@ -37,6 +37,8 @@ def fibonacci(n: int) -> int:
 - 제너레이터 활용
 - 캐싱 구현
 
+<br/>
+
 ---
 
 ## **2️⃣ 데이터 구조 최적화**
@@ -72,6 +74,8 @@ numbers = array.array('i', [1, 2, 3, 4, 5])
 - 효율적인 자료구조
 - 메모리 최적화
 - 검색 성능 향상
+
+<br/>
 
 ---
 
@@ -117,6 +121,8 @@ def knapsack(values: List[int], weights: List[int], capacity: int) -> int:
 - 시간 복잡도 개선
 - 공간 복잡도 고려
 
+<br/>
+
 ---
 
 ## **4️⃣ 병렬 처리와 비동기 처리**
@@ -157,6 +163,8 @@ async def process_data_async(data: List[int]) -> List[int]:
 - 비동기 처리
 - 리소스 활용
 
+<br/>
+
 ---
 
 ## **5️⃣ 메모리 최적화**
@@ -188,6 +196,8 @@ class ResourceManager:
 - 리소스 해제
 - 가비지 컬렉션
 
+<br/>
+
 ---
 
 ## **주요 팁**
@@ -202,3 +212,7 @@ class ResourceManager:
 - 데이터베이스 최적화
 - 코드 리팩토링
 - 성능 테스트 자동화
+
+<br/>
+
+---

@@ -1,4 +1,4 @@
-### 📌 Python Tornado 개념 정리
+# Python Tornado 개념 정리
 
 ---
 
@@ -42,6 +42,8 @@ if __name__ == "__main__":
 - 라우팅 설정
 - HTTP 메서드 구현
 
+<br/>
+
 ---
 
 ## **2️⃣ 비동기 처리**
@@ -76,6 +78,8 @@ class WebSocketHandler(tornado.websocket.WebSocketHandler):
 - 코루틴 사용
 - WebSocket 지원
 - 비동기 통신
+
+<br/>
 
 ---
 
@@ -127,6 +131,8 @@ class Application(tornado.web.Application):
 - 쿼리 실행
 - 에러 처리
 
+<br/>
+
 ---
 
 ## **4️⃣ 인증과 보안**
@@ -173,6 +179,8 @@ class LoginHandler(BaseHandler):
 - 쿠키 관리
 - 보안 설정
 
+<br/>
+
 ---
 
 ## **주요 팁**
@@ -185,3 +193,7 @@ class LoginHandler(BaseHandler):
 - 데이터베이스 최적화
 - 테스트 작성
 - 성능 모니터링
+
+<br/>
+
+---

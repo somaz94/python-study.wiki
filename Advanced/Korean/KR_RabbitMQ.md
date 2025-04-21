@@ -1,4 +1,4 @@
-### 📌 Python RabbitMQ 개념 정리
+# Python RabbitMQ 개념 정리
 
 ---
 
@@ -38,6 +38,8 @@ class RabbitMQClient:
 - 연결 설정
 - 인증 관리
 - 채널 생성
+
+<br/>
 
 ---
 
@@ -106,6 +108,8 @@ class RabbitMQConsumer:
 - 메시지 소비
 - QoS 설정
 
+<br/>
+
 ---
 
 ## **3️⃣ 고급 메시징 패턴**
@@ -148,6 +152,8 @@ class RabbitMQExchange:
 - 라우팅 설정
 - 메시지 패턴
 
+<br/>
+
 ---
 
 ## **4️⃣ 메시지 처리와 확인**
@@ -185,6 +191,8 @@ class MessageHandler:
 - 오류 처리
 - 재시도 로직
 
+<br/>
+
 ---
 
 ## **주요 팁**
@@ -197,3 +205,7 @@ class MessageHandler:
 - 성능 최적화
 - 모니터링
 - 보안 설정
+
+<br/>
+
+---

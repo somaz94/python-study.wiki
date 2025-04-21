@@ -1,4 +1,4 @@
-### 📌 Python Sanic 개념 정리
+# Python Sanic 개념 정리
 
 ---
 
@@ -39,6 +39,8 @@ if __name__ == "__main__":
 - 라우팅 설정
 - JSON 응답
 
+<br/>
+
 ---
 
 ## **2️⃣ 미들웨어와 리스너**
@@ -71,6 +73,8 @@ async def close_db(app, loop):
 - 서버 생명주기
 - 데이터베이스 연결
 
+<br/>
+
 ---
 
 ## **3️⃣ 블루프린트와 라우팅**
@@ -100,6 +104,8 @@ app.blueprint(bp)
 - 모듈화
 - URL 접두사
 - HTTP 메서드
+
+<br/>
 
 ---
 
@@ -152,6 +158,8 @@ async def protected_route(request):
 - 데코레이터 패턴
 - 에러 처리
 
+<br/>
+
 ---
 
 ## **주요 팁**
@@ -164,3 +172,7 @@ async def protected_route(request):
 - 보안 설정
 - 로깅 구현
 - 테스트 작성
+
+<br/>
+
+---

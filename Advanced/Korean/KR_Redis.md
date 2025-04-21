@@ -1,4 +1,4 @@
-### 📌 Python Redis 개념 정리
+# Python Redis 개념 정리
 
 ---
 
@@ -38,6 +38,8 @@ class RedisClient:
 - 연결 설정
 - 자동 디코딩
 - 연결 테스트
+
+<br/>
 
 ---
 
@@ -80,6 +82,8 @@ class RedisOperations:
 - 문자열 처리
 - 해시 처리
 - 리스트 처리
+
+<br/>
 
 ---
 
@@ -124,6 +128,8 @@ class RedisCache:
 - 직렬화
 - 만료 시간 설정
 
+<br/>
+
 ---
 
 ## **4️⃣ 세션 관리**
@@ -165,6 +171,8 @@ class RedisSession:
 - 세션 조회
 - 만료 시간 설정
 
+<br/>
+
 ---
 
 ## **주요 팁**
@@ -177,3 +185,7 @@ class RedisSession:
 - 백업 구성
 - 보안 설정
 - 모니터링 구축
+
+<br/>
+
+---

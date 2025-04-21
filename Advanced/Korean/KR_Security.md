@@ -1,4 +1,4 @@
-### 📌 Python 보안 프로그래밍 개념 정리
+# Python 보안 프로그래밍 개념 정리
 
 ---
 
@@ -37,6 +37,8 @@ def sanitize_url(url: str) -> str:
 - 입력 검증
 - SQL 인젝션 방지
 - XSS 방지
+
+<br/>
 
 ---
 
@@ -79,6 +81,8 @@ def hash_password(password: str, salt: bytes = None) -> Tuple[bytes, bytes]:
 - 비밀번호 해싱
 - 솔트 사용
 
+<br/>
+
 ---
 
 ## **3️⃣ 세션과 토큰 관리**
@@ -119,6 +123,8 @@ class JWTManager:
 - JWT 토큰
 - 만료 시간 설정
 
+<br/>
+
 ---
 
 ## **4️⃣ HTTPS와 SSL/TLS**
@@ -146,6 +152,8 @@ def create_https_server(
 - HTTPS 서버
 - 인증서 관리
 
+<br/>
+
 ---
 
 ## **주요 팁**
@@ -160,3 +168,7 @@ def create_https_server(
 - API 보안
 - 백업과 복구
 - 보안 업데이트
+
+<br/>
+
+---

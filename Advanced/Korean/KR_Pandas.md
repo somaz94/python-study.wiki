@@ -1,4 +1,4 @@
-### 📌 Python Pandas 개념 정리
+# Python Pandas 개념 정리
 
 ---
 
@@ -33,6 +33,8 @@ df_excel = pd.read_excel('data.xlsx')
 - Series 생성
 - 파일 입출력
 
+<br/>
+
 ---
 
 ## **2️⃣ 데이터 조작**
@@ -62,6 +64,8 @@ df.dropna()                   # 결측치가 있는 행 제거
 - 조건부 필터링
 - 열 조작
 - 결측치 처리
+
+<br/>
 
 ---
 
@@ -96,6 +100,8 @@ pivot = df.pivot_table(
 - 그룹 연산
 - 피벗 테이블
 
+<br/>
+
 ---
 
 ## **4️⃣ 데이터 정제**
@@ -123,6 +129,8 @@ df.resample('D').mean()      # 일별 평균
 - 문자열 처리
 - 시계열 처리
 
+<br/>
+
 ---
 
 ## **5️⃣ 데이터 병합**
@@ -147,6 +155,8 @@ concatenated_h = pd.concat([df1, df2], axis=1)  # 수평 연결
 - 조인 연산
 - 데이터 연결
 
+<br/>
+
 ---
 
 ## **주요 팁**
@@ -161,3 +171,7 @@ concatenated_h = pd.concat([df1, df2], axis=1)  # 수평 연결
 - 데이터 타입 최적화
 - 결측치 처리 전략
 - 그룹화 연산 활용
+
+<br/>
+
+---

@@ -22,6 +22,8 @@ asyncio.run(simple_coroutine())
 - 실행 중단/재개
 - 이벤트 루프 기반
 
+<br/>
+
 ---
 
 ## **2️⃣ yield from과 async/await**

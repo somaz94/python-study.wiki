@@ -1,4 +1,6 @@
-### 📌 Python GraphQL 개념 정리
+# Python GraphQL 개념 정리
+
+<br/>
 
 ---
 
@@ -43,6 +45,8 @@ app.add_url_rule(
 - 타입 시스템
 - 단일 엔드포인트
 
+<br/>
+
 ---
 
 ## **2️⃣ 뮤테이션**
@@ -83,6 +87,8 @@ schema = graphene.Schema(query=Query, mutation=Mutation)
 - 인자 검증
 - 응답 타입 정의
 
+<br/>
+
 ---
 
 ## **3️⃣ 관계 정의**
@@ -115,6 +121,8 @@ class Query(graphene.ObjectType):
 - 객체 간 관계
 - 중첩 쿼리
 - 리졸버 함수
+
+<br/>
 
 ---
 
@@ -153,6 +161,8 @@ def get_context():
 - 캐싱
 - N+1 문제 해결
 
+<br/>
+
 ---
 
 ## **5️⃣ 구독**
@@ -178,6 +188,8 @@ class Subscription(graphene.ObjectType):
 - 이벤트 기반
 - 웹소켓 지원
 
+<br/>
+
 ---
 
 ## **주요 팁**
@@ -190,3 +202,7 @@ class Subscription(graphene.ObjectType):
 - 성능 최적화
 - 문서화
 - 테스트 작성
+
+<br/>
+
+---

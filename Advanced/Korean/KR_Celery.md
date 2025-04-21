@@ -1,4 +1,4 @@
-### 📌 Python Celery 개념 정리
+# Python Celery 개념 정리
 
 ---
 
@@ -34,6 +34,8 @@ app.conf.update(
 - Redis/RabbitMQ 브로커 지원
 - 비동기 작업 처리
 - 유연한 설정 관리
+
+<br/>
 
 ---
 
@@ -81,6 +83,8 @@ result = task_chain()
 - 태스크 체이닝
 - 에러 처리와 재시도
 
+<br/>
+
 ---
 
 ## **3️⃣ 주기적 태스크 설정**
@@ -117,6 +121,8 @@ def health_check(system: str):
 - Crontab 스케줄링
 - 주기적 작업 실행
 - 인자 전달 지원
+
+<br/>
 
 ---
 
@@ -163,6 +169,8 @@ class TaskManager:
 - 자동 재시도 설정
 - 상세한 에러 처리
 - 태스크 상태 관리
+
+<br/>
 
 ---
 

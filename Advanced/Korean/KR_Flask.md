@@ -1,4 +1,4 @@
-### 📌 Python Flask 개념 정리
+# Python Flask 개념 정리
 
 ---
 
@@ -34,6 +34,8 @@ def create_user():
 - JSON 응답
 - HTTP 메서드 지원
 
+<br/>
+
 ---
 
 ## **2️⃣ 블루프린트와 구조화**
@@ -66,6 +68,8 @@ app.register_blueprint(user_bp, url_prefix='/users')
 - 코드 구조화
 - URL 프리픽스
 
+<br/>
+
 ---
 
 ## **3️⃣ 데이터베이스 통합**
@@ -94,6 +98,8 @@ class User(db.Model):
 - 모델 정의
 - 쿼리 인터페이스
 
+<br/>
+
 ---
 
 ## **4️⃣ 인증과 보안**
@@ -121,6 +127,8 @@ class User(UserMixin, db.Model):
 - 사용자 인증
 - 비밀번호 해싱
 - 세션 관리
+
+<br/>
 
 ---
 
@@ -152,6 +160,8 @@ if not app.debug:
 - 에러 핸들링
 - 로그 관리
 - 디버깅 지원
+
+<br/>
 
 ---
 
@@ -185,6 +195,8 @@ def handle_message(message):
 - 웹소켓 지원
 - 실시간 통신
 
+<br/>
+
 ---
 
 ## **주요 팁**
@@ -197,3 +209,7 @@ def handle_message(message):
 - 데이터베이스 최적화
 - 테스트 작성
 - 문서화
+
+<br/>
+
+---

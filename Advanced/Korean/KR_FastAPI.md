@@ -1,4 +1,4 @@
-### 📌 Python FastAPI 개념 정리
+# Python FastAPI 개념 정리
 
 ---
 
@@ -40,6 +40,8 @@ async def create_user(user: User):
 - 빠른 성능
 - 자동 API 문서화
 - 타입 힌트 지원
+
+<br/>
 
 ---
 
@@ -83,6 +85,8 @@ async def get_user(
 - 의존성 관리
 - 데이터베이스 세션
 - 서비스 계층 분리
+
+<br/>
 
 ---
 
@@ -136,6 +140,8 @@ async def get_current_user(
 - 미들웨어 처리
 - 보안 설정
 
+<br/>
+
 ---
 
 ## **4️⃣ 비동기 처리**
@@ -178,6 +184,8 @@ async def get_user(user_id: int):
 - 백그라운드 작업
 - 성능 최적화
 
+<br/>
+
 ---
 
 ## **주요 팁**
@@ -190,3 +198,7 @@ async def get_user(user_id: int):
 - 에러 처리 표준화
 - 캐싱 전략 수립
 - 보안 설정 확인
+
+<br/>
+
+---

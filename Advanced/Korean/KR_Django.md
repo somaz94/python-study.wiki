@@ -1,4 +1,4 @@
-### 📌 Python Django 개념 정리
+# Python Django 개념 정리
 
 ---
 
@@ -30,6 +30,8 @@ class User(models.Model):
 - ORM 지원
 - 관리자 인터페이스
 
+<br/>
+
 ---
 
 ## **2️⃣ URL 패턴과 뷰**
@@ -56,6 +58,8 @@ def user_detail(request, pk):
 - URL 패턴 매칭
 - 뷰 함수/클래스
 - 템플릿 렌더링
+
+<br/>
 
 ---
 
@@ -106,6 +110,8 @@ class CustomUser(AbstractUser):
 - 권한 관리
 - 세션 처리
 
+<br/>
+
 ---
 
 ## **5️⃣ REST API와 캐시**
@@ -129,6 +135,8 @@ def cached_view(request):
 - RESTful API
 - 캐시 시스템
 - 성능 최적화
+
+<br/>
 
 ---
 
@@ -160,6 +168,8 @@ class UserAdmin(admin.ModelAdmin):
 - 관리자 커스터마이징
 - 이메일 발송
 
+<br/>
+
 ---
 
 ## **주요 팁**
@@ -172,3 +182,7 @@ class UserAdmin(admin.ModelAdmin):
 - 배포 전략
 - 로깅 설정
 - 문서화
+
+<br/>
+
+---

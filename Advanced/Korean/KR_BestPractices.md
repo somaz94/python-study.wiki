@@ -1,4 +1,4 @@
-### 📌 Python Best Pratices 사례
+# Python Best Pratices 사례
 
 ---
 
@@ -33,6 +33,8 @@ class User:
 - 명확한 이름 사용
 - 타입 힌트 활용
 - 문서화 주석 추가
+
+<br/>
 
 ---
 
@@ -76,6 +78,8 @@ def safe_operation(func):
 - 커스텀 예외 정의
 - 로깅 활용
 - 데코레이터 패턴 사용
+
+<br/>
 
 ---
 
@@ -131,6 +135,8 @@ class ConfigManager:
 - 싱글톤 패턴 구현
 - 환경별 설정 분리
 
+<br/>
+
 ---
 
 ## **4️⃣ 테스트 작성**
@@ -168,6 +174,8 @@ class TestCalculator:
 - pytest 활용
 - 픽스처 사용
 - 예외 테스트 포함
+
+<br/>
 
 ---
 
@@ -218,6 +226,8 @@ class DocumentationExample:
 - 타입 힌트 포함
 - 예외 명세 기록
 
+<br/>
+
 ---
 
 ## **6️⃣ 실용적인 예제**
@@ -259,6 +269,8 @@ class UserAPI:
 - Pydantic 모델 사용
 - 컨텍스트 매니저 활용
 
+<br/>
+
 ### 데이터베이스 접근
 ```python
 from contextlib import contextmanager
@@ -290,6 +302,8 @@ class DatabaseManager:
 ✅ **특징:**
 - 데이터베이스 접근 패턴 보여줌
 
+<br/>
+
 ## **주요 팁**
 ✅ **모범 사례:**
 - 일관된 코드 스타일
@@ -304,3 +318,7 @@ class DatabaseManager:
 - 보안 고려
 - 유지보수성 향상
 - 재사용성 고려
+
+<br/>
+
+---

@@ -1,4 +1,4 @@
-### 📌 Python aiohttp 개념 정리
+# Python aiohttp 개념 정리
 
 ---
 
@@ -32,6 +32,8 @@ if __name__ == '__main__':
 - 비동기 HTTP 서버/클라이언트 지원
 - 라우팅 시스템 제공
 - JSON 응답 처리 간편
+
+<br/>
 
 ---
 
@@ -70,6 +72,8 @@ asyncio.run(main())
 - 세션 관리 자동화
 - 비동기 요청 처리
 - JSON 데이터 처리 지원
+
+<br/>
 
 ---
 
@@ -110,6 +114,8 @@ app.router.set_error_handler(404, handle_404)
 - 전역 에러 처리
 - 커스텀 미들웨어 지원
 - 라우팅 에러 처리
+
+<br/>
 
 ---
 
@@ -191,6 +197,8 @@ app.router.add_get('/ws', websocket_handler)
 - 실시간 양방향 통신
 - 자동 연결 관리
 - 다양한 메시지 타입 지원
+
+<br/>
 
 ---
 
@@ -316,3 +324,7 @@ async def logout(request):
 - 로깅 구현
 - 테스트 작성
 - 성능 모니터링
+
+<br/>
+
+---

@@ -1,4 +1,4 @@
-### 📌 Python Scikit-learn 개념 정리
+# Python Scikit-learn 개념 정리
 
 ---
 
@@ -30,6 +30,8 @@ X_test_scaled = scaler.transform(X_test)
 - 데이터 분할
 - 스케일링
 - 전처리
+
+<br/>
 
 ---
 
@@ -67,6 +69,8 @@ svm_pred = svm_model.predict(X_test_scaled)
 - 모델 학습
 - 예측
 
+<br/>
+
 ---
 
 ## **3️⃣ 비지도 학습**
@@ -97,6 +101,8 @@ plt.show()
 - 클러스터링
 - 차원 축소
 - 시각화
+
+<br/>
 
 ---
 
@@ -132,6 +138,8 @@ print(f"최적 파라미터: {grid_search.best_params_}")
 - 하이퍼파라미터 튜닝
 - 성능 평가
 
+<br/>
+
 ---
 
 ## **5️⃣ 파이프라인**
@@ -161,6 +169,8 @@ print(classification_report(y_test, pipeline_pred))
 - 모델 연결
 - 평가 보고서
 
+<br/>
+
 ---
 
 ## **주요 팁**
@@ -174,7 +184,11 @@ print(classification_report(y_test, pipeline_pred))
 - 특성 선택과 엔지니어링
 - 불균형 데이터 처리
 
+<br/>
+
 ## 6. 실용적인 예제
+
+<br/>
 
 ### 텍스트 분류
 ```python
@@ -199,6 +213,8 @@ class TextClassifier:
         pred_labels = self.predict(texts)
         return classification_report(true_labels, pred_labels)
 ```
+
+<br/>
 
 ### 이상치 탐지
 ```python
@@ -226,6 +242,8 @@ class AnomalyDetector:
         scaled_data = self.scaler.transform(data)
         return -self.detector.score_samples(scaled_data)
 ```
+
+<br/>
 
 ## 7. 주요 팁
 - 데이터 전처리 중요성
