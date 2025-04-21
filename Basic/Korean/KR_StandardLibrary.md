@@ -1,5 +1,5 @@
 
-### 📌 Python 표준 라이브러리(Standard Library) 개념 정리
+# Python 표준 라이브러리(Standard Library) 개념 정리
 ---
 
 ## **1️⃣ 시간/날짜 관련**

@@ -1,4 +1,4 @@
-### 📌 Python 입출력(Input/Output) 개념 정리
+# Python 입출력(Input/Output) 개념 정리
 
 ---
 

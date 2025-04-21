@@ -1,4 +1,4 @@
-### 📌 Python 패키지(Package) 개념 정리
+# Python 패키지(Package) 개념 정리
 
 ---
 

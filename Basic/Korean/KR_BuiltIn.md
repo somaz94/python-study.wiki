@@ -1,4 +1,4 @@
-### 📌 Python 내장 함수(Built-in Functions) 개념 정리
+# Python 내장 함수(Built-in Functions) 개념 정리
 
 ---
 

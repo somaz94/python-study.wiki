@@ -1,5 +1,5 @@
 
-### 📌 Python 프로그램 입출력(Program I/O) 개념 정리
+# Python 프로그램 입출력(Program I/O) 개념 정리
 
 ---
 

@@ -1,4 +1,4 @@
-### 📌 Python 파일 입출력(File I/O) 개념 정리
+# Python 파일 입출력(File I/O) 개념 정리
 
 ---
 

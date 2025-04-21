@@ -1,4 +1,4 @@
-### 📌 Python 모듈(Module) 개념 정리
+# Python 모듈(Module) 개념 정리
 
 ---
 

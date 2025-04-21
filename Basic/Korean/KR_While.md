@@ -273,6 +273,8 @@ def compute_factorial_optimized3(n):
     return result
 ```
 
+<br/>
+
 ### 조건 검사 최적화
 
 ```python
