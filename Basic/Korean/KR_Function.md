@@ -688,4 +688,3 @@ print(repo.find_by_email("johndoe@example.com"))
 <br/>
 
 ---
-</rewritten_file>

@@ -1,4 +1,4 @@
-### 📌 Python 예외 처리(Exception Handling) 개념 정리
+# Python 예외 처리(Exception Handling) 개념 정리
 
 ---
 
