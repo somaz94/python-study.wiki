@@ -1,4 +1,4 @@
-### 📌 Python 단위 테스트 개념 정리
+# Python 단위 테스트 개념 정리
 
 ---
 
@@ -37,6 +37,8 @@ class TestCalculator(unittest.TestCase):
 - setUp과 tearDown
 - assertion 메서드
 
+<br/>
+
 ---
 
 ## **2️⃣ pytest 사용하기**
@@ -72,6 +74,8 @@ def test_multiply_by_two(input, expected):
 - 간단한 assert 문
 - fixture 사용
 - 매개변수화된 테스트
+
+<br/>
 
 ---
 
@@ -117,6 +121,8 @@ def test_api_call(mock_get):
 - 메서드 패치
 - 호출 검증
 
+<br/>
+
 ---
 
 ## **4️⃣ 테스트 실행과 디버깅**
@@ -149,6 +155,8 @@ class TestWithSetup(unittest.TestCase):
 - 테스트 정리
 - 디버깅 지원
 
+<br/>
+
 ---
 
 ## **주요 팁**
@@ -161,3 +169,7 @@ class TestWithSetup(unittest.TestCase):
 - 테스트 커버리지 관리
 - CI/CD 파이프라인 통합
 - 정기적인 테스트 실행
+
+<br/>
+
+---

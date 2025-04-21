@@ -1,8 +1,8 @@
-### 📌 Python 컴프리헨션 개념 정리
+# Python Comprehension 개념 정리
 
 ---
 
-## **1️⃣ 리스트 컴프리헨션**
+## **1️⃣ List Comprehension**
 
 리스트를 간단하게 생성하는 방법입니다.
 
@@ -28,9 +28,11 @@ matrix = [[i+j for j in range(3)] for i in range(3)]
 - 조건문 포함 가능
 - 중첩 반복문 지원
 
+<br/>
+
 ---
 
-## **2️⃣ 딕셔너리 컴프리헨션**
+## **2️⃣ Dictionary Comprehension**
 
 ```python
 # 기본 형식
@@ -55,9 +57,11 @@ doubled = {k: v*2 for k, v in prices.items()}
 - 기존 딕셔너리 변환
 - 조건부 필터링
 
+<br/>
+
 ---
 
-## **3️⃣ 셋 컴프리헨션**
+## **3️⃣ Set Comprehension**
 
 ```python
 # 기본 형식
@@ -77,9 +81,11 @@ vowels = {c for c in 'hello world' if c in 'aeiou'}
 - 고유 요소 수집
 - 집합 연산 지원
 
+<br/>
+
 ---
 
-## **4️⃣ 제너레이터 컴프리헨션**
+## **4️⃣ Generator Comprehension**
 
 ```python
 # 기본 형식
@@ -99,9 +105,11 @@ for square in squares:
 - 지연 평가
 - 이터레이터 프로토콜
 
+<br/>
+
 ---
 
-## **5️⃣ 중첩된 컴프리헨션**
+## **5️⃣ 중첩된 Comprehension**
 
 ```python
 # 예제 1: 2차원 리스트 평탄화
@@ -118,6 +126,8 @@ result = [x+y for x in [1,2,3] for y in [10,20,30] if (x+y) % 2 == 0]
 - 다중 반복문 지원
 - 조건부 필터링
 
+<br/>
+
 ---
 
 ## **주요 팁**
@@ -126,3 +136,7 @@ result = [x+y for x in [1,2,3] for y in [10,20,30] if (x+y) % 2 == 0]
 - 복잡한 컴프리헨션은 일반 반복문으로 작성
 - 제너레이터 컴프리헨션은 대용량 데이터 처리시 유용
 - 중첩된 컴프리헨션은 신중하게 사용
+
+<br/>
+
+---

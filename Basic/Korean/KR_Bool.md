@@ -378,3 +378,7 @@ def update_user(user, new_data):
     # 업데이트 로직
     user.update(new_data)
 ```
+
+<br/>
+
+---

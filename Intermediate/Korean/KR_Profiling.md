@@ -1,4 +1,4 @@
-### 📌 Python 성능 프로파일링
+# Python 성능 프로파일링
 
 ---
 
@@ -32,6 +32,8 @@ stats.dump_stats('profile.stats')
 - 함수 호출 추적
 - 실행 시간 측정
 - 결과 저장
+
+<br/>
 
 ---
 
@@ -69,6 +71,8 @@ profiler.print_stats()
 - 시간 측정
 - 상세 정보
 
+<br/>
+
 ---
 
 ## **3️⃣ memory_profiler 사용하기**
@@ -98,6 +102,8 @@ if __name__ == '__main__':
 - 메모리 사용량 추적
 - 라인별 분석
 - 메모리 누수 탐지
+
+<br/>
 
 ---
 
@@ -129,6 +135,8 @@ print(f"평균 실행 시간: {sum(result)/len(result)} 초")
 - 코드 실행 시간 측정
 - 반복 실행
 - 통계 정보
+
+<br/>
 
 ---
 
@@ -166,6 +174,8 @@ def profile_decorator(func: Callable) -> Callable:
 - 자동화된 프로파일링
 - 유연한 적용
 
+<br/>
+
 ---
 
 ## **주요 팁**
@@ -178,3 +188,7 @@ def profile_decorator(func: Callable) -> Callable:
 - 결과 분석 방법
 - 정기적인 모니터링
 - 최적화 전략 수립
+
+<br/>
+
+---

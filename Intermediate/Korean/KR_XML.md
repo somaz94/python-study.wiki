@@ -1,4 +1,4 @@
-### 📌 Python XML 처리 개념 정리
+# Python XML 처리 개념 정리
 
 ---
 
@@ -28,6 +28,8 @@ print(tree.find('person/name').text)  # John
 - 태그 기반
 - 유니코드 지원
 
+<br/>
+
 ---
 
 ## **2️⃣ XML 파일 처리**
@@ -51,6 +53,8 @@ def create_xml():
 - 파일 읽기/쓰기
 - 트리 구조 처리
 - 인코딩 지원
+
+<br/>
 
 ---
 
@@ -84,6 +88,8 @@ def find_elements(root):
 - 요소 생성
 - 속성 관리
 - 요소 검색
+
+<br/>
 
 ---
 
@@ -128,6 +134,8 @@ def validate_xml(xml_file, schema_file):
 - 에러 처리
 - 데이터 유효성
 
+<br/>
+
 ---
 
 ## **주요 팁**
@@ -140,3 +148,7 @@ def validate_xml(xml_file, schema_file):
 - 스키마 검증 활용
 - 성능 최적화
 - 코드 가독성 유지
+
+<br/>
+
+---

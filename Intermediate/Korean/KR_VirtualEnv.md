@@ -1,4 +1,4 @@
-### 📌 Python 가상환경 개념 정리
+# Python 가상환경 개념 정리
 
 ---
 
@@ -37,6 +37,8 @@ pip install -r requirements.txt
 - 패키지 관리
 - 프로젝트별 의존성
 
+<br/>
+
 ---
 
 ## **2️⃣ virtualenvwrapper 사용**
@@ -69,6 +71,8 @@ rmvirtualenv myproject
 - 편리한 관리 도구
 - 프로젝트 연동
 - 환경 전환 용이
+
+<br/>
 
 ---
 
@@ -103,6 +107,8 @@ poetry run python script.py
 - 빌드 도구 통합
 - 패키지 게시 지원
 
+<br/>
+
 ---
 
 ## **4️⃣ Pipenv 사용하기**
@@ -131,6 +137,8 @@ pipenv lock
 - Pipfile 사용
 - 개발/운영 분리
 - 보안 기능
+
+<br/>
 
 ---
 
@@ -161,6 +169,8 @@ conda env create -f environment.yml
 - 패키지 관리
 - 크로스 플랫폼
 
+<br/>
+
 ---
 
 ## **주요 팁**
@@ -173,3 +183,7 @@ conda env create -f environment.yml
 - 환경 재현성 보장
 - 자동화 스크립트 활용
 - 문서화 철저
+
+<br/>
+
+---

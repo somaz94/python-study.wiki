@@ -333,4 +333,6 @@ print(hash((1, 2)))    # 해시 값 출력
 Go | Array `[3]int` (고정 크기) | Slice `[]int` (가변 크기)
 Python | Tuple `(1,2,3)` (변경 불가능) | List `[1,2,3]` (변경 가능)
 
+<br/>
+
 ---

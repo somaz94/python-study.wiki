@@ -1,4 +1,4 @@
-### 📌 Python JSON 처리 개념 정리
+# Python JSON 처리 개념 정리
 
 ---
 
@@ -30,6 +30,8 @@ print(python_data["name"])  # John
 - 문자열 직렬화
 - 기본 데이터 타입 지원
 
+<br/>
+
 ---
 
 ## **2️⃣ 파일 입출력**
@@ -55,6 +57,8 @@ with open('data.json', 'r', encoding='utf-8') as f:
 - 파일 저장/로드
 - UTF-8 인코딩
 - 들여쓰기 지원
+
+<br/>
 
 ---
 
@@ -84,6 +88,8 @@ json_str = json.dumps(data, cls=CustomEncoder)
 - 커스텀 인코더
 - 복잡한 객체 변환
 - 유연한 확장
+
+<br/>
 
 ---
 
@@ -116,6 +122,8 @@ def validate_json(data):
 - 스키마 정의
 - 에러 처리
 
+<br/>
+
 ---
 
 ## **5️⃣ 실용적인 예제**
@@ -143,6 +151,8 @@ class Config:
 - 기본값 처리
 - 에러 복구
 
+<br/>
+
 ---
 
 ## **주요 팁**
@@ -155,3 +165,7 @@ class Config:
 - 보안 주의 (검증되지 않은 데이터)
 - 깔끔한 포맷팅 (indent 사용)
 - 적절한 예외 처리
+
+<br/>
+
+---

@@ -1,4 +1,4 @@
-### 📌 Python MongoDB 개념 정리
+# Python MongoDB 개념 정리
 
 ---
 
@@ -22,6 +22,8 @@ posts = db.posts
 - 문서 지향 데이터베이스
 - NoSQL 구조
 - 유연한 스키마
+
+<br/>
 
 ---
 
@@ -62,6 +64,8 @@ def delete_user(user_id):
 - CRUD 연산
 - 예외 처리
 - ID 관리
+
+<br/>
 
 ---
 
@@ -104,6 +108,8 @@ def create_indexes():
 - 조인 연산
 - 인덱스 관리
 
+<br/>
+
 ---
 
 ## **4️⃣ 데이터 모델링**
@@ -136,6 +142,8 @@ class User:
 - 시간 관리
 - 직렬화
 
+<br/>
+
 ---
 
 ## **5️⃣ 벌크 작업**
@@ -166,6 +174,8 @@ def bulk_update(filter_criteria, update_data):
 - 성능 최적화
 - 에러 처리
 
+<br/>
+
 ---
 
 ## **주요 팁**
@@ -178,3 +188,7 @@ def bulk_update(filter_criteria, update_data):
 - 쿼리 성능 모니터링
 - 백업 전략 수립
 - 보안 설정 확인
+
+<br/>
+
+---

@@ -623,3 +623,7 @@ re.search(r"\b[A-Z][a-z]*\b", "Hello World")  # 대문자로 시작하는 단어
 8. `startswith()/endswith()`: 시작/끝 문자열 확인
 9. `isalpha()/isdigit()/isalnum()`: 문자열 타입 확인
 10. `encode()/decode()`: 인코딩/디코딩
+
+<br/>
+
+---

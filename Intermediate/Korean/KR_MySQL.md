@@ -1,4 +1,4 @@
-### 📌 Python MySQL 개념 정리
+# Python MySQL 개념 정리
 
 ---
 
@@ -26,6 +26,8 @@ cursor = conn.cursor(dictionary=True)  # 결과를 딕셔너리 형태로 반환
 - 관계형 데이터베이스
 - SQL 기반
 - 연결 관리
+
+<br/>
 
 ---
 
@@ -71,6 +73,8 @@ def get_user(user_id):
 - 예외 처리
 - 트랜잭션 관리
 
+<br/>
+
 ---
 
 ## **3️⃣ 고급 데이터베이스 작업**
@@ -110,6 +114,8 @@ def transfer_money(from_account, to_account, amount):
 - 트랜잭션 관리
 - 원자성 보장
 - 에러 처리
+
+<br/>
 
 ---
 
@@ -166,6 +172,8 @@ class DatabaseMigration:
 - 버전 관리
 - 데이터 이전
 
+<br/>
+
 ---
 
 ## **주요 팁**
@@ -178,3 +186,7 @@ class DatabaseMigration:
 - 보안 설정 확인
 - 성능 모니터링
 - 에러 처리 구현
+
+<br/>
+
+---

@@ -347,4 +347,6 @@ print(f"list 검색: {list_time:.6f}초, set 검색: {set_time:.6f}초")
 - 큰 데이터를 다룰 때는 메모리 효율적인 array 모듈이나 numpy 고려
 - 데이터 변경이 거의 없다면 불변 자료형인 튜플 고려
 
+<br/>
+
 ---

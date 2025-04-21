@@ -1,4 +1,4 @@
-### 📌 Python ORM 개념 정리
+# Python ORM 개념 정리
 
 ---
 
@@ -32,6 +32,8 @@ class User(Base):
 - 객체-관계 매핑
 - 모델 정의
 - 세션 관리
+
+<br/>
 
 ---
 
@@ -104,6 +106,8 @@ def delete_user(user_id):
 - 트랜잭션 관리
 - 예외 처리
 
+<br/>
+
 ---
 
 ## **3️⃣ 관계 설정**
@@ -130,6 +134,8 @@ User.posts = relationship("Post", back_populates="user")
 - 관계 정의
 - 외래 키 설정
 - 양방향 관계
+
+<br/>
 
 ---
 
@@ -169,6 +175,8 @@ def advanced_query_examples():
 - 조인 연산
 - 집계 함수
 
+<br/>
+
 ---
 
 ## **주요 팁**
@@ -181,3 +189,7 @@ def advanced_query_examples():
 - 캐싱 전략 수립
 - 마이그레이션 관리
 - 트랜잭션 처리
+
+<br/>
+
+---

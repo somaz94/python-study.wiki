@@ -1,4 +1,4 @@
-### 📌 Python CSV 처리 개념 정리
+# Python CSV 처리 개념 정리
 
 ---
 
@@ -32,6 +32,8 @@ with open('output.csv', 'w', newline='', encoding='utf-8') as file:
 - 텍스트 기반 형식
 - 범용적 호환성
 
+<br/>
+
 ---
 
 ## **2️⃣ DictReader와 DictWriter**
@@ -61,6 +63,8 @@ with open('output.csv', 'w', newline='', encoding='utf-8') as file:
 - 딕셔너리 형태 처리
 - 직관적인 데이터 처리
 
+<br/>
+
 ---
 
 ## **3️⃣ CSV 파일 포맷 설정**
@@ -89,6 +93,8 @@ with open('output.csv', 'w', newline='', encoding='utf-8') as file:
 - 구분자 설정
 - 인용 부호 처리
 - 사용자 정의 형식
+
+<br/>
 
 ---
 
@@ -127,6 +133,8 @@ def process_csv(input_file, output_file):
 - 자동 형변환
 - 에러 처리
 
+<br/>
+
 ---
 
 ## **5️⃣ 대용량 CSV 처리**
@@ -155,6 +163,8 @@ def process_large_csv(file_path, chunk_size=1000):
 - 청크 단위 처리
 - 대용량 파일 지원
 
+<br/>
+
 ---
 
 ## **주요 팁**
@@ -166,3 +176,7 @@ def process_large_csv(file_path, chunk_size=1000):
 - 에러 처리 추가
 - 메모리 사용량 고려
 - pandas 활용 고려
+
+<br/>
+
+---

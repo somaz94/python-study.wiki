@@ -1,4 +1,4 @@
-### 📌 Python 날짜와 시간 개념 정리
+# Python 날짜와 시간 개념 정리
 
 ---
 
@@ -30,6 +30,8 @@ print(dt.minute)  # 30
 - 속성 접근
 - 현재 시간 조회
 
+<br/>
+
 ---
 
 ## **2️⃣ 날짜/시간 연산**
@@ -52,6 +54,8 @@ print(diff.days)  # 365
 - 날짜 간 연산
 - 시간 간격 계산
 - timedelta 활용
+
+<br/>
 
 ---
 
@@ -83,6 +87,8 @@ parsed = datetime.strptime(date_string, "%Y-%m-%d %H:%M:%S")
 - 문자열 변환
 - 유연한 파싱
 
+<br/>
+
 ---
 
 ## **4️⃣ 시간대 처리**
@@ -109,6 +115,8 @@ local_time = utc_time.astimezone(seoul_tz)
 - UTC 지원
 - pytz 활용
 
+<br/>
+
 ---
 
 ## **5️⃣ 실용적인 예제**
@@ -132,6 +140,8 @@ print(f"나이: {age}세")
 - 날짜 비교
 - 실제 활용 사례
 
+<br/>
+
 ---
 
 ## **주요 팁**
@@ -141,3 +151,7 @@ print(f"나이: {age}세")
 - 시간대 변환 시 pytz 사용
 - 날짜 비교는 date 객체 사용
 - 시간 측정은 time.perf_counter() 고려
+
+<br/>
+
+---

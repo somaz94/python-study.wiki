@@ -1,4 +1,4 @@
-### 📌 Python SQLite 개념 정리
+# Python SQLite 개념 정리
 
 ---
 
@@ -31,6 +31,8 @@ conn.commit()
 - 파일 기반 DB
 - 경량화
 - 내장 지원
+
+<br/>
 
 ---
 
@@ -74,6 +76,8 @@ def delete_user(user_id):
 - CRUD 연산
 - 매개변수화된 쿼리
 - 트랜잭션 처리
+
+<br/>
 
 ---
 
@@ -120,6 +124,8 @@ def get_user_orders():
 - 조인 쿼리
 - 에러 처리
 
+<br/>
+
 ---
 
 ## **4️⃣ 데이터베이스 관리**
@@ -159,6 +165,8 @@ class DatabaseManager:
 - 에러 처리
 - 쿼리 실행
 
+<br/>
+
 ---
 
 ## **주요 팁**
@@ -171,3 +179,7 @@ class DatabaseManager:
 - 커넥션 풀링 고려
 - 보안 주의 (SQL 인젝션)
 - 성능 최적화
+
+<br/>
+
+---

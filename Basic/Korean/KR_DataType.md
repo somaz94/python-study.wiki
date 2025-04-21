@@ -300,3 +300,7 @@ print(isinstance(person, Person))  # True
 - 데이터와 메서드를 캡슐화
 - 상속을 통한 타입 계층 구조 생성 가능
 - 타입 체크 및 인스턴스 확인 가능
+
+<br/>
+
+---

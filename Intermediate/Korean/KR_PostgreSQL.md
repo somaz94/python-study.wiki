@@ -1,4 +1,4 @@
-### 📌 Python PostgreSQL 개념 정리
+# Python PostgreSQL 개념 정리
 
 ---
 
@@ -29,6 +29,8 @@ cur = conn.cursor(cursor_factory=DictCursor)
 - 데이터베이스 연결
 - 커서 관리
 - 에러 처리
+
+<br/>
 
 ---
 
@@ -87,6 +89,8 @@ def insert_user(name, email):
 - 데이터 삽입
 - 트랜잭션 관리
 
+<br/>
+
 ---
 
 ## **3️⃣ 고급 기능**
@@ -128,6 +132,8 @@ def add_tags(post_id, tags):
 - JSON 처리
 - 전체 텍스트 검색
 - 배열 데이터 처리
+
+<br/>
 
 ---
 
@@ -177,6 +183,8 @@ def transfer_money(from_account, to_account, amount):
 - 동시성 제어
 - 에러 처리
 
+<br/>
+
 ---
 
 ## **주요 팁**
@@ -189,3 +197,7 @@ def transfer_money(from_account, to_account, amount):
 - 보안 설정 확인
 - 성능 모니터링
 - 에러 처리 구현
+
+<br/>
+
+---
