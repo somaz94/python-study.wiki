@@ -1,4 +1,4 @@
-### 📌 Python 제어 흐름(Control Flow) 개념 정리
+# Python 제어 흐름(Control Flow) 개념 정리
 
 ---
 

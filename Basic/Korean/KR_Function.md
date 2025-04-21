@@ -1,4 +1,4 @@
-### 📌 Python 함수(Function) 개념 정리
+# Python 함수(Function) 개념 정리
 
 ---
 

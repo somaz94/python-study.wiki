@@ -1,4 +1,4 @@
-### 📌 Python 반복문(While) 개념 정리
+# Python 반복문(While) 개념 정리
 
 ---
 
