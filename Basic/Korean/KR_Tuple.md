@@ -1,4 +1,4 @@
-### 📌 Python 튜플(Tuple) 개념 정리
+# Python 튜플(Tuple) 개념 정리
 
 ---
 

@@ -1,4 +1,4 @@
-### 📌 Python 문자열(String) 개념 정리
+# Python 문자열(String) 개념 정리
 
 ---
 

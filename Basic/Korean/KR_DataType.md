@@ -1,4 +1,4 @@
-### 📌 Python 데이터 타입(DataType) 개념 정리
+# Python 데이터 타입(DataType) 개념 정리
 
 ---
 

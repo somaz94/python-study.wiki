@@ -1,4 +1,4 @@
-### 📌 Python 숫자형(Number) 개념 정리
+# Python 숫자형(Number) 개념 정리
 
 ---
 

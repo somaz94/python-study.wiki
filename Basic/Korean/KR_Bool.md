@@ -1,4 +1,4 @@
-### 📌 Python 불(Bool) 자료형 개념 정리
+# Python 불(Bool) 자료형 개념 정리
 
 ---
 

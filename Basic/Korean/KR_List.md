@@ -1,4 +1,4 @@
-### 📌 Python 리스트(List) 개념 정리
+# Python 리스트(List) 개념 정리
 
 ---
 

@@ -1,6 +1,4 @@
-# 파이썬 리터럴 (Python Literals)
-
-### 📌 Python 리터럴(Literal) 개념 정리
+# Python 리터럴(Literal) 개념 정리
 
 ---
 
