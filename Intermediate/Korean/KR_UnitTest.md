@@ -154,7 +154,7 @@ class TestExample:
     def test_data(self, sample_data):
         assert sample_data['name'] == 'Test'
         assert sample_data['value'] == 42
-    
+
     def test_item_count(self, sample_data):
         assert len(sample_data['items']) == 3
 
@@ -244,7 +244,7 @@ class UserService:
     
     def get_user(self, user_id):
         return self.db.find_user(user_id)
-    
+
     def create_user(self, user_data):
         if not user_data.get('name'):
             raise ValueError("사용자 이름은 필수이다")

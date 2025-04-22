@@ -237,7 +237,7 @@ if os.path.exists('temp.txt'):
 
 # 파일 이름 변경
 if os.path.exists('old.txt'):
-    os.rename('old.txt', 'new.txt')
+os.rename('old.txt', 'new.txt')
     print('파일 이름이 변경되었습니다')
 
 # 파일 복사

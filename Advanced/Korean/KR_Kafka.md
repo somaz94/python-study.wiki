@@ -4,8 +4,8 @@
 
 ## **1️⃣ Kafka 기초**
 
-Kafka는 고성능 분산 메시징 시스템이다.
-이
+Kafka는 고성능 분산 메시징 시스템이다.<br/>
+
 ```python
 from kafka import KafkaProducer, KafkaConsumer
 from kafka.admin import KafkaAdminClient, NewTopic
@@ -39,7 +39,9 @@ class KafkaConfig:
         admin_client.create_topics([topic])
 ```
 
-✅ **특징:**
+<br/>
+
+✅ **특징:**<br/>
 - 분산 시스템
 - 고성능 처리
 - 확장성
@@ -49,6 +51,8 @@ class KafkaConfig:
 ---
 
 ## **2️⃣ 프로듀서 구현**
+
+Kafka에 메시지를 발행하는 프로듀서 구현 방법이다.<br/>
 
 ```python
 class KafkaMessageProducer:
@@ -76,7 +80,9 @@ class KafkaMessageProducer:
         return future.get(timeout=10)
 ```
 
-✅ **특징:**
+<br/>
+
+✅ **특징:**<br/>
 - 비동기 전송
 - 직렬화
 - 파티셔닝
@@ -86,6 +92,8 @@ class KafkaMessageProducer:
 ---
 
 ## **3️⃣ 컨슈머 구현**
+
+Kafka에서 메시지를 소비하는 컨슈머 구현 방법이다.<br/>
 
 ```python
 class KafkaMessageConsumer:
@@ -113,7 +121,9 @@ class KafkaMessageConsumer:
             self.close()
 ```
 
-✅ **특징:**
+<br/>
+
+✅ **특징:**<br/>
 - 그룹 관리
 - 오프셋 관리
 - 자동 커밋
@@ -123,6 +133,8 @@ class KafkaMessageConsumer:
 ---
 
 ## **4️⃣ 배치 처리**
+
+Kafka 메시지를 일괄적으로 처리하는 배치 처리 방법이다.<br/>
 
 ```python
 from typing import List, Callable
@@ -149,14 +161,20 @@ class KafkaBatchProcessor:
             self.flush_batch()
 ```
 
-✅ **특징:**
+<br/>
+
+✅ **특징:**<br/>
 - 배치 처리
 - 성능 최적화
 - 메모리 관리
 
+<br/>
+
 ---
 
 ## **5️⃣ 스트림 처리**
+
+Kafka 메시지 스트림을 처리하는 방법이다.<br/>
 
 ```python
 class KafkaStreamProcessor:
@@ -186,7 +204,9 @@ class KafkaStreamProcessor:
         self.consumer.consume_messages(message_handler)
 ```
 
-✅ **특징:**
+<br/>
+
+✅ **특징:**<br/>
 - 실시간 처리
 - 변환 파이프라인
 - 스트림 연결
@@ -196,7 +216,7 @@ class KafkaStreamProcessor:
 ---
 
 ## **주요 팁**
-✅ **모범 사례:**
+✅ **모범 사례:**<br/>
 - 파티션 전략 수립
 - 메시지 순서 보장
 - 오프셋 관리

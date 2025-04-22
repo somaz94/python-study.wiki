@@ -632,8 +632,8 @@ from urllib import request, parse, error
 
 # 기본 GET 요청
 try:
-    response = request.urlopen('https://python.org')
-    html = response.read()
+response = request.urlopen('https://python.org')
+html = response.read()
     # 응답 정보
     print(f"상태 코드: {response.status}")
     print(f"헤더: {response.getheaders()}")
