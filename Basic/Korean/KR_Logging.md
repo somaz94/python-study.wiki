@@ -49,20 +49,26 @@ logger.critical('치명적 에러 메시지')
 - 파일 출력
 - 포맷 지정
 
-✅ **로그 레벨 상세:**<br/>
+<br/>
+
+### 로그 레벨 상세
 1. **DEBUG (10)**: 상세한 디버깅 정보, 개발 중에 유용
 2. **INFO (20)**: 일반적인 정보 메시지, 정상 동작 확인
 3. **WARNING (30)**: 잠재적 문제 상황, 하지만 프로그램은 계속 실행
 4. **ERROR (40)**: 특정 기능이 동작하지 않는 오류 상황
 5. **CRITICAL (50)**: 프로그램 자체가 실행을 계속할 수 없는 심각한 오류
 
-✅ **기본 로깅 구성 요소:**<br/>
+<br/>
+
+### 기본 로깅 구성 요소
 - **Logger**: 로깅 인터페이스를 제공하는 객체
 - **Handler**: 로그 메시지를 적절한 대상으로 전달
 - **Formatter**: 로그 메시지의 최종 형식 지정
 - **Filter**: 어떤 로그 메시지를 출력할지 결정
 
-✅ **로거 이름 패턴:**<br/>
+<br/>
+
+### 로거 이름 패턴
 - `__name__` 변수 사용: 모듈 이름을 로거 이름으로 사용하여 계층적 구조 생성
 - 루트 로거: 이름 없이 `logging.getLogger()`로 생성
 - 애플리케이션 전용 로거: `logging.getLogger('app_name')`
@@ -114,7 +120,7 @@ logger.addHandler(console_handler)
 - 다중 핸들러
 - 레벨별 처리
 
-✅ **주요 핸들러 유형:**<br/>
+### 주요 핸들러 유형
 1. **StreamHandler**: 스트림(보통 sys.stdout, sys.stderr)으로 로그 출력
 2. **FileHandler**: 파일에 로그 기록
 3. **RotatingFileHandler**: 파일 크기 기반 로테이션
@@ -125,7 +131,9 @@ logger.addHandler(console_handler)
 8. **SocketHandler**: TCP/IP 소켓으로 로그 전송
 9. **NullHandler**: 로그 무시 (라이브러리 개발용)
 
-✅ **로그 로테이션 전략:**<br/>
+<br/>
+
+### 로그 로테이션 전략
 ```python
 # 크기 기반 로테이션 (더 상세한 예시)
 size_handler = RotatingFileHandler(
@@ -167,7 +175,9 @@ class S3RotatingFileHandler(RotatingFileHandler):
             )
 ```
 
-✅ **핸들러 레벨 설정:**<br/>
+<br/>
+
+### 핸들러 레벨 설정
 각 핸들러는 독립적인 로그 레벨을 가질 수 있어, 다양한 중요도의 메시지를 적절한 출력 대상으로 보낼 수 있다.
 
 ```python
@@ -249,7 +259,9 @@ datefmt=%Y-%m-%d %H:%M:%S
 - 유연한 구성
 - 재사용성
 
-✅ **설정 파일 로드 방법:**<br/>
+<br/>
+
+### 설정 파일 로드 방법
 ```python
 import logging
 import logging.config
@@ -262,7 +274,9 @@ logger = logging.getLogger('myapp')
 logger.info('설정 파일에서 로드된 로거로 메시지 기록')
 ```
 
-✅ **JSON/YAML 기반 설정:**<br/>
+<br/>
+
+### JSON/YAML 기반 설정:
 복잡한, 계층적 구성이 필요한 경우 dictConfig를 사용하는 것이 유용하다.
 
 ```python
@@ -321,7 +335,9 @@ logging.config.dictConfig(config)
 logger = logging.getLogger('myapp')
 ```
 
-✅ **환경별 설정:**<br/>
+<br/>
+
+### 환경별 설정
 개발, 테스트, 프로덕션 환경에 따라 다른 로깅 설정을 적용할 수 있다.
 
 ```python
@@ -340,7 +356,9 @@ with open(config_path, 'r') as f:
 logging.config.dictConfig(config)
 ```
 
-✅ **동적 설정 변경:**<br/>
+<br/>
+
+### 동적 설정 변경
 애플리케이션 실행 중에도 로깅 설정을 변경할 수 있다.
 
 ```python
@@ -399,7 +417,11 @@ class CustomLogger(logging.Logger):
 - 로그 필터링
 - 커스텀 로직
 
-✅ **로깅 시스템 확장 방법:**<br/>
+<br/>
+
+### 로깅 시스템 확장 방법
+
+<br/>
 
 **1. 커스텀 필터 활용:**<br/>
 ```python
@@ -440,6 +462,8 @@ logger.info("사용자 이메일: user@example.com, 카드번호: 1234-5678-9012
 # 출력: "사용자 이메일: [이메일 삭제됨], 카드번호: XXXX-XXXX-XXXX-XXXX"
 ```
 
+<br/>
+
 **2. 커스텀 로거 구현:**<br/>
 ```python
 import logging
@@ -475,6 +499,8 @@ logger.start_timer('데이터 처리')
 # ... 시간이 걸리는 작업 수행 ...
 logger.end_timer('데이터 처리')
 ```
+
+<br/>
 
 **3. 커스텀 핸들러 구현:**<br/>
 ```python
@@ -518,7 +544,9 @@ logger = logging.getLogger('app')
 logger.addHandler(slack_handler)
 ```
 
-✅ **로깅 시스템 확장 사례:**<br/>
+<br/>
+
+✅ **로깅 시스템 확장 사례:**
 - **비즈니스 이벤트 로깅**: 중요 비즈니스 이벤트를 별도로 기록
 - **감사(Audit) 로깅**: 규제 준수를 위한 감사 추적 기록
 - **구조화된 로깅**: JSON 형식으로 로그 출력하여 검색 및 분석 용이
@@ -558,7 +586,11 @@ class ContextualLogger:
 - 스레드 안전성
 - 요청 식별
 
-✅ **로깅 컨텍스트 구현 방법:**<br/>
+<br/>
+
+### 로깅 컨텍스트 구현 방법
+
+<br/>
 
 **1. 컨텍스트 변수 활용:**<br/>
 ```python
@@ -597,6 +629,8 @@ def process_request(request_data, user=None):
     return {"status": "success", "request_id": req_id}
 ```
 
+<br/>
+
 **2. 스레드 로컬 스토리지 사용:**<br/>
 ```python
 import logging
@@ -634,6 +668,8 @@ def clear_request_context():
     if hasattr(context, 'start_time'):
         delattr(context, 'start_time')
 ```
+
+<br/>
 
 **3. 컨텍스트 매니저 패턴:**<br/>
 ```python
@@ -723,16 +759,25 @@ logger.info("사용자 로그인", extra={
 })
 ```
 
-✅ **구조화된 로깅의 이점:**<br/>
+
+<br/>
+
+### 구조화된 로깅의 이점
 - 기계가 읽기 쉬운 형식
 - 필드 기반 검색 및 필터링
 - 로그 집계 및 분석 용이
 - 로그 시각화 도구와의 통합
 
-✅ **구조화된 로깅 구현 방법:**<br/>
+<br/>
+
+### 구조화된 로깅 구현 방법
+
+<br/>
 
 **1. Python 기본 로깅과 JSON 포맷터:**<br/>
 앞서 보여준 JsonFormatter 클래스 사용
+
+<br/>
 
 **2. 서드파티 라이브러리 활용:**<br/>
 ```python
@@ -762,6 +807,8 @@ structlog.configure(
 logger = structlog.get_logger()
 logger.info("이벤트 발생", user_id=123, action="login")
 ```
+
+<br/>
 
 **3. 로그 이벤트에 메타데이터 추가:**<br/>
 ```python
@@ -816,7 +863,9 @@ class EnhancedJsonFormatter(logging.Formatter):
 
 다양한 애플리케이션 상황에 맞는 고급 로깅 패턴과 기법이다.<br/>
 
-✅ **로그 집계 및 중앙화:**<br/>
+<br/>
+
+### 로그 집계 및 중앙화
 ```python
 # Sentry 연동 예시
 import logging
@@ -851,7 +900,9 @@ logger.addHandler(logstash_handler)
 logger.setLevel(logging.INFO)
 ```
 
-✅ **분산 시스템 로깅:**<br/>
+<br/>
+
+### 분산 시스템 로깅
 ```python
 # OpenTelemetry와 트레이싱 통합 예시
 import logging
@@ -876,7 +927,9 @@ logger = logging.getLogger('app')
 logger.addFilter(TraceContextFilter())
 ```
 
-✅ **조건부 로깅과 샘플링:**<br/>
+<br/>
+
+### 조건부 로깅과 샘플링
 ```python
 import logging
 import random
@@ -903,7 +956,9 @@ logger = logging.getLogger('app')
 logger.addHandler(debug_handler)
 ```
 
-✅ **비동기 로깅:**<br/>
+<br/>
+
+### 비동기 로깅
 ```python
 import logging
 import logging.handlers
@@ -945,7 +1000,9 @@ listener.start()
 
 로깅 시스템에서 민감한 정보를 보호하고 규정을 준수하는 방법이다.<br/>
 
-✅ **민감 정보 보호:**<br/>
+<br/>
+
+### 민감 정보 보호
 ```python
 import logging
 import re
@@ -1003,7 +1060,9 @@ class EncryptedFileHandler(logging.FileHandler):
             self.handleError(record)
 ```
 
-✅ **감사(Audit) 로깅:**<br/>
+<br/>
+
+### 감사(Audit) 로깅
 ```python
 import logging
 import functools
@@ -1061,7 +1120,11 @@ def update_user(user_id, name=None, email=None, password=None):
 
 로깅 시스템을 효율적으로 설계하고 성능 영향을 최소화하는 방법이다.<br/>
 
-✅ **로깅 성능 개선 기법:**<br/>
+<br/>
+
+### 로깅 성능 개선 기법:**<br/>
+
+<br/>
 
 **1. 지연 평가(Lazy Evaluation):**<br/>
 ```python
@@ -1084,10 +1147,14 @@ def more_efficient(data):
     logger.debug("복잡한 데이터 처리 결과: %s", process_data(data))   # 효율적
 ```
 
+<br/>
+
 **2. 비동기 로깅:**<br/>
 ```python
 # 앞서 설명한 QueueHandler와 QueueListener 활용
 ```
+
+<br/>
 
 **3. 배치 처리:**<br/>
 ```python
@@ -1146,6 +1213,8 @@ class BatchingHandler(logging.Handler):
             self.timer.cancel()
         super().close()
 ```
+
+<br/>
 
 **4. 로그 샘플링:**<br/>
 ```python
