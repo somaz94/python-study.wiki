@@ -20,9 +20,9 @@ post-status: ## Show new, modified, and deleted wiki pages
 	@git diff --cached --name-only Home.md 2>/dev/null || true
 
 post-commit: ## Auto-commit wiki changes with generated message
-	@NEW_FILES=$$({ git ls-files --others --exclude-standard '*.md'; git diff --cached --diff-filter=A --name-only '*.md'; } 2>/dev/null | sort -u | grep '\.md$$'); \
-	MOD_FILES=$$({ git diff --name-only '*.md'; git diff --cached --diff-filter=M --name-only '*.md'; } 2>/dev/null | sort -u | grep '\.md$$'); \
-	DEL_FILES=$$({ git ls-files --deleted '*.md'; git diff --cached --diff-filter=D --name-only '*.md'; } 2>/dev/null | sort -u | grep '\.md$$'); \
+	@NEW_FILES=$$({ git ls-files --others --exclude-standard '*.md'; git diff --cached --no-renames --diff-filter=A --name-only '*.md'; } 2>/dev/null | sort -u | grep '\.md$$'); \
+	MOD_FILES=$$({ git diff --name-only '*.md'; git diff --cached --no-renames --diff-filter=M --name-only '*.md'; } 2>/dev/null | sort -u | grep '\.md$$'); \
+	DEL_FILES=$$({ git ls-files --deleted '*.md'; git diff --cached --no-renames --diff-filter=D --name-only '*.md'; } 2>/dev/null | sort -u | grep '\.md$$'); \
 	ALL_FILES=""; \
 	[ -n "$$NEW_FILES" ] && ALL_FILES="$$NEW_FILES"; \
 	[ -n "$$MOD_FILES" ] && ALL_FILES="$$ALL_FILES $$MOD_FILES"; \
