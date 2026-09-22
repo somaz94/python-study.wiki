@@ -436,7 +436,7 @@ def process_data(data: Dict[str, Any]) -> Dict[str, Any]:
 
 <br/>
 
-✅ **특징:**<br/>
+✅ **예제 요약:**<br/>
 - API 디자인 패턴
 - 데이터베이스 트랜잭션 관리
 - 비동기 코드 구성
