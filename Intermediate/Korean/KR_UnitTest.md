@@ -85,7 +85,7 @@ python test_calculator.py
 # unittest 모듈 사용
 python -m unittest test_calculator.py
 
-# 디렉토리 내 모든 테스트 실행
+# 디렉터리 내 모든 테스트 실행
 python -m unittest discover
 ```
 
@@ -158,7 +158,7 @@ class TestExample:
     def test_item_count(self, sample_data):
         assert len(sample_data['items']) == 3
 
-# 매개변수화된 테스트
+# 파라미터화된 테스트
 @pytest.mark.parametrize('input,expected', [
     (2, 4),
     (3, 6),
@@ -169,7 +169,7 @@ class TestExample:
 def test_multiply_by_two(input, expected):
     assert input * 2 == expected
 
-# 매개변수화된 테스트 - 팰린드롬
+# 파라미터화된 테스트 - 팰린드롬
 @pytest.mark.parametrize('string,is_valid', [
     ("racecar", True),
     ("level", True),
@@ -180,7 +180,7 @@ def test_multiply_by_two(input, expected):
 def test_palindrome_parameterized(string, is_valid):
     assert is_palindrome(string) == is_valid
 
-# 매개변수화된 테스트 - 대문자 변환
+# 파라미터화된 테스트 - 대문자 변환
 @pytest.mark.parametrize('input_str,expected', [
     ("hello world", "Hello World"),
     ("python testing", "Python Testing"),
@@ -438,7 +438,7 @@ class TestWithSetup(unittest.TestCase):
     def setUpClass(cls):
         """전체 테스트 시작 전 1회 실행된다"""
         logger.info("테스트 클래스 시작")
-        # 임시 디렉토리 생성
+        # 임시 디렉터리 생성
         cls.test_dir = tempfile.mkdtemp()
     
     def setUp(self):
@@ -478,7 +478,7 @@ class TestWithSetup(unittest.TestCase):
         """전체 테스트 종료 후 1회 실행된다"""
         logger.info("테스트 클래스 종료")
         
-        # 임시 디렉토리 삭제
+        # 임시 디렉터리 삭제
         os.rmdir(cls.test_dir)
 ```
 
@@ -766,7 +766,7 @@ class TestUserSystem(unittest.TestCase):
         self.user_service = UserService(self.user_repo)
     
     def test_user_registration_workflow(self):
-        """사용자 등록 워크플로우 통합 테스트"""
+        """사용자 등록 워크플로 통합 테스트"""
         # 새 사용자 등록
         user_id = self.user_service.register_user("testuser", "test@example.com")
         self.assertIsNotNone(user_id)

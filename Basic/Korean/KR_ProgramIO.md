@@ -445,7 +445,7 @@ import logging.handlers
 import os
 from datetime import datetime
 
-# 로그 디렉토리 생성
+# 로그 디렉터리 생성
 log_dir = 'logs'
 if not os.path.exists(log_dir):
     os.makedirs(log_dir)

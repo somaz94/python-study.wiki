@@ -284,7 +284,7 @@ import gc
 
 @contextmanager
 def memory_tracker() -> Generator[None, None, None]:
-    """메모리 사용량을 추적하는 컨텍스트 매니저
+    """메모리 사용량을 추적하는 컨텍스트 관리자
     
     Yields:
         None
@@ -361,11 +361,11 @@ class ResourceManager:
                 print(f"리소스 해제 중 오류 발생: {e}")
     
     def __enter__(self) -> 'ResourceManager':
-        """컨텍스트 매니저 진입"""
+        """컨텍스트 관리자 진입"""
         return self
     
     def __exit__(self, exc_type, exc_val, exc_tb) -> None:
-        """컨텍스트 매니저 종료 시 모든 리소스 해제"""
+        """컨텍스트 관리자 종료 시 모든 리소스 해제"""
         self.release_all()
         
     def __del__(self) -> None:

@@ -681,7 +681,7 @@ logger = logging.getLogger('app')
 
 @contextmanager
 def log_context(**kwargs):
-    """로깅 컨텍스트를 설정하는 컨텍스트 매니저"""
+    """로깅 컨텍스트를 설정하는 컨텍스트 관리자"""
     # 이전 MDC 저장
     old_mdc = logging.MDC.get_map() if hasattr(logging, 'MDC') else {}
     

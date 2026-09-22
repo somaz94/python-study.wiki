@@ -807,12 +807,12 @@ def transfer_money(from_id, to_id, amount):
 
 ### 트랜잭션 시작 모드 설정
 SQLite는 트랜잭션을 시작할 때 다음 락 모드를 지정할 수 있다(Python `sqlite3`의 `isolation_level` 매개변수도 이 이름을 받는다):
-- **DEFERRED**(기본값): 데이터 수정 시에만 락 획득
-- **IMMEDIATE**: 트랜잭션 시작 시 락 획득
+- **DEFERRED**(기본값): 첫 읽기/쓰기 시점까지 락 획득을 미룸
+- **IMMEDIATE**: 트랜잭션 시작 시 쓰기 예약(RESERVED) 락 획득
 - **EXCLUSIVE**: 독점적 락 획득<br/>
 
 ```python
-# 격리 수준 지정
+# 트랜잭션 시작 모드 지정
 conn = sqlite3.connect('example.db')
 conn.execute('BEGIN IMMEDIATE TRANSACTION')
 # 작업 수행

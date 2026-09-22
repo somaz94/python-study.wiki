@@ -267,10 +267,10 @@ class AsyncHandler(tornado.web.RequestHandler):
         return "비동기 작업 완료"
 
 class ParallelRequestHandler(tornado.web.RequestHandler):
-    """병렬 비동기 요청 처리 예제"""
+    """동시 비동기 요청 처리 예제"""
     
     async def get(self) -> None:
-        """여러 API를 병렬로 호출"""
+        """여러 API를 동시에 호출"""
         # HTTP 클라이언트 생성
         http_client = tornado.httpclient.AsyncHTTPClient()
         

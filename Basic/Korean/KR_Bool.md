@@ -100,7 +100,7 @@ class MyClass:
     def __bool__(self):
         return self.value > 0
 
-# 부울 평가
+# 불리언 평가
 obj_true = MyClass(10)
 obj_false = MyClass(-5)
 

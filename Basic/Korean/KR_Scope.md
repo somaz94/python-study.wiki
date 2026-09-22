@@ -247,7 +247,7 @@ import numpy as np
 print(np.array([1, 2, 3]))
 
 # 패키지와 네임스페이스
-# 디렉토리 구조:
+# 디렉터리 구조:
 # mypackage/
 #   __init__.py
 #   module1.py

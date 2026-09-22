@@ -88,10 +88,10 @@ workon myproject
 # 가상환경 삭제
 rmvirtualenv myproject
 
-# 프로젝트 디렉토리와 가상환경 연결
+# 프로젝트 디렉터리와 가상환경 연결
 mkproject newproject
 
-# 현재 디렉토리를 프로젝트로 설정
+# 현재 디렉터리를 프로젝트로 설정
 setvirtualenvproject
 
 # 가상환경 복제
@@ -330,7 +330,7 @@ pyenv versions
 # 전역 파이썬 버전 설정
 pyenv global 3.9.7
 
-# 디렉토리별 파이썬 버전 설정
+# 디렉터리별 파이썬 버전 설정
 pyenv local 3.8.12
 
 # 현재 세션의 파이썬 버전 설정

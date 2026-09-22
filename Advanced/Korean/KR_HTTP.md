@@ -251,7 +251,7 @@ session.hooks['response'] = [logging_hook]
 # 세션에 타임아웃 설정
 session.request('GET', 'https://api.example.com/data', timeout=(3.05, 27))  # (연결 타임아웃, 읽기 타임아웃)
 
-# 컨텍스트 매니저로 세션 사용 (자동으로 리소스 정리)
+# 컨텍스트 관리자로 세션 사용 (자동으로 리소스 정리)
 with requests.Session() as session:
     session.headers.update({'Authorization': 'Bearer session_token'})
     response = session.get('https://api.example.com/data')

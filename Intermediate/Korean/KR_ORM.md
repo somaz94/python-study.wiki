@@ -206,12 +206,12 @@ def delete_users_by_email_domain(domain):
     finally:
         session.close()
 
-# 컨텍스트 매니저를 사용한 세션 관리
+# 컨텍스트 관리자를 사용한 세션 관리
 from contextlib import contextmanager
 
 @contextmanager
 def session_scope():
-    """트랜잭션 관리를 위한 세션 컨텍스트 매니저"""
+    """트랜잭션 관리를 위한 세션 컨텍스트 관리자"""
     session = Session()
     try:
         yield session
@@ -222,7 +222,7 @@ def session_scope():
     finally:
         session.close()
 
-# 컨텍스트 매니저 사용 예시
+# 컨텍스트 관리자 사용 예시
 def create_user_with_context(name, email):
     with session_scope() as session:
         user = User(name=name, email=email)

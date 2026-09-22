@@ -10,7 +10,7 @@
 # 리터럴 예시
 x = 42        # 숫자 리터럴
 name = "홍길동"  # 문자열 리터럴
-is_valid = True  # 부울 리터럴
+is_valid = True  # 불리언 리터럴
 ```
 
 ✅ **특징:**
@@ -236,7 +236,7 @@ set_comp = {x for x in range(10) if x % 2 == 0}  # 집합 컴프리헨션
 # 리터럴 조합
 result = 10 + 20  # 숫자 리터럴 조합
 greeting = "Hello, " + "World!"  # 문자열 리터럴 조합
-flags = True or False  # 부울 리터럴 조합
+flags = True or False  # 불리언 리터럴 조합
 
 # 리터럴 컴프리헨션
 squares = [x**2 for x in range(10)]  # 리스트 컴프리헨션
@@ -287,7 +287,7 @@ def greet(name="Anonymous"):
 
 # 함수 반환 값으로 활용
 def is_adult(age):
-    return age >= 18  # 비교 결과인 부울 리터럴 반환
+    return age >= 18  # 비교 결과인 불리언 리터럴 반환
 
 # 컬렉션 초기화에 활용
 config = {

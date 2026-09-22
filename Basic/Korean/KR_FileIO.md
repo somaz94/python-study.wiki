@@ -215,7 +215,7 @@ if os.path.exists('test.txt'):
 else:
     print('파일이 존재하지 않습니다')
 
-# 파일인지 디렉토리인지 확인
+# 파일인지 디렉터리인지 확인
 if os.path.isfile('test.txt'):
     print('test.txt는 파일입니다')
 elif os.path.isdir('test_dir'):
@@ -246,17 +246,17 @@ if os.path.exists('source.txt'):
     shutil.copy('source.txt', 'destination.txt')  # 파일 복사
     shutil.copy2('source.txt', 'destination2.txt')  # 메타데이터 포함 복사
 
-# 디렉토리 생성
+# 디렉터리 생성
 if not os.path.exists('new_directory'):
-    os.makedirs('new_directory', exist_ok=True)  # 중첩 디렉토리 생성
+    os.makedirs('new_directory', exist_ok=True)  # 중첩 디렉터리 생성
     print('디렉토리가 생성되었습니다')
 
-# 디렉토리 삭제
+# 디렉터리 삭제
 if os.path.exists('empty_dir') and os.path.isdir('empty_dir'):
-    os.rmdir('empty_dir')  # 빈 디렉토리만 삭제 가능
+    os.rmdir('empty_dir')  # 빈 디렉터리만 삭제 가능
     print('빈 디렉토리가 삭제되었습니다')
 
-# 디렉토리와 내용 모두 삭제
+# 디렉터리와 내용 모두 삭제
 if os.path.exists('dir_with_files') and os.path.isdir('dir_with_files'):
     shutil.rmtree('dir_with_files')
     print('디렉토리와 내용이 모두 삭제되었습니다')
@@ -419,16 +419,16 @@ def copy_image(src, dst):
 ```python
 import os
 
-# 현재 작업 디렉토리 확인
+# 현재 작업 디렉터리 확인
 current_dir = os.getcwd()
 print(f"현재 디렉토리: {current_dir}")
 
-# 디렉토리 변경
-# os.chdir('../')  # 상위 디렉토리로 이동
+# 디렉터리 변경
+# os.chdir('../')  # 상위 디렉터리로 이동
 # print(f"변경된 디렉토리: {os.getcwd()}")
 
-# 디렉토리 내용 나열
-entries = os.listdir('.')  # 현재 디렉토리 내용
+# 디렉터리 내용 나열
+entries = os.listdir('.')  # 현재 디렉터리 내용
 print("현재 디렉토리 내용:")
 for entry in entries:
     if os.path.isfile(entry):
@@ -438,7 +438,7 @@ for entry in entries:
 
 # 특정 확장자 파일 찾기
 def find_files_by_extension(directory, extension):
-    """지정된 디렉토리에서 특정 확장자를 가진 파일 찾기"""
+    """지정된 디렉터리에서 특정 확장자를 가진 파일 찾기"""
     result = []
     for entry in os.listdir(directory):
         full_path = os.path.join(directory, entry)
@@ -446,9 +446,9 @@ def find_files_by_extension(directory, extension):
             result.append(full_path)
     return result
 
-# 재귀적으로 디렉토리 탐색
+# 재귀적으로 디렉터리 탐색
 def list_all_files(directory):
-    """디렉토리 내의 모든 파일을 재귀적으로 나열"""
+    """디렉터리 내의 모든 파일을 재귀적으로 나열"""
     for root, dirs, files in os.walk(directory):
         for file in files:
             full_path = os.path.join(root, file)
@@ -456,7 +456,7 @@ def list_all_files(directory):
 
 # 특정 패턴의 파일 찾기
 import glob
-python_files = glob.glob('*.py')  # 현재 디렉토리의 모든 .py 파일
+python_files = glob.glob('*.py')  # 현재 디렉터리의 모든 .py 파일
 print("Python 파일:")
 for file in python_files:
     print(file)

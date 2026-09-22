@@ -1123,7 +1123,7 @@ async def init_app():
         'secret_key': os.getenv('SECRET_KEY', 'insecure-secret'),
     }
     
-    # 종속성 설정, 라우트 등록
+    # 의존성 설정, 라우트 등록
     # [생략]
     
     return app
@@ -1154,7 +1154,7 @@ async def health_check(request):
 
 async def readiness_check(request):
     """서비스가 준비되었는지 확인하는 엔드포인트"""
-    # 데이터베이스, 캐시 등 외부 종속성 연결 확인
+    # 데이터베이스, 캐시 등 외부 의존성 연결 확인
     database_ok = await check_database(request.app)
     cache_ok = await check_cache(request.app)
     

@@ -426,7 +426,7 @@ import shutil
 if os.path.exists('example.txt'):
     print('파일이 존재합니다.')
 
-# 파일인지 디렉토리인지 확인
+# 파일인지 디렉터리인지 확인
 if os.path.isfile('example.txt'):
     print('파일입니다.')
 elif os.path.isdir('example_dir'):
@@ -448,28 +448,28 @@ if os.path.exists('new_name.txt'):
 # 파일 이동
 if os.path.exists('copy.txt'):
     if not os.path.exists('temp'):
-        os.mkdir('temp')  # 디렉토리 생성
+        os.mkdir('temp')  # 디렉터리 생성
     shutil.move('copy.txt', 'temp/moved.txt')
 
 # 파일 삭제
 if os.path.exists('new_name.txt'):
     os.remove('new_name.txt')
 
-# 디렉토리 생성
+# 디렉터리 생성
 if not os.path.exists('new_dir'):
-    os.mkdir('new_dir')  # 단일 디렉토리 생성
-    # os.makedirs('path/to/nested/dir')  # 중첩 디렉토리 생성
+    os.mkdir('new_dir')  # 단일 디렉터리 생성
+    # os.makedirs('path/to/nested/dir')  # 중첩 디렉터리 생성
 
-# 디렉토리 삭제
+# 디렉터리 삭제
 if os.path.exists('new_dir'):
-    os.rmdir('new_dir')  # 빈 디렉토리만 삭제 가능
-    # shutil.rmtree('dir_with_files')  # 파일이 있는 디렉토리 삭제
+    os.rmdir('new_dir')  # 빈 디렉터리만 삭제 가능
+    # shutil.rmtree('dir_with_files')  # 파일이 있는 디렉터리 삭제
 
-# 현재 작업 디렉토리
+# 현재 작업 디렉터리
 current_dir = os.getcwd()
 print(f'현재 디렉토리: {current_dir}')
 
-# 디렉토리 내용 나열
+# 디렉터리 내용 나열
 if os.path.exists('.'):
     files = os.listdir('.')
     print('현재 디렉토리 내용:')

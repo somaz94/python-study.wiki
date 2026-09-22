@@ -37,21 +37,21 @@ time.strftime('%Y-%m-%d') # 날짜 포맷팅
 import os
 
 # 경로 관련
-os.getcwd()                      # 현재 작업 디렉토리 반환
-os.chdir('../')                  # 디렉토리 이동
+os.getcwd()                      # 현재 작업 디렉터리 반환
+os.chdir('../')                  # 디렉터리 이동
 os.path.join('dir', 'file.txt')  # 경로 결합 ('dir/file.txt' 또는 'dir\\file.txt')
-os.path.exists('file.txt')       # 파일/디렉토리 존재 여부 확인
+os.path.exists('file.txt')       # 파일/디렉터리 존재 여부 확인
 os.path.isfile('file.txt')       # 파일 여부 확인
-os.path.isdir('dir')             # 디렉토리 여부 확인
+os.path.isdir('dir')             # 디렉터리 여부 확인
 os.path.abspath('file.txt')      # 절대 경로 반환
 
 # 파일 시스템
-os.listdir('.')                  # 디렉토리 내용 나열
-os.mkdir('new_dir')              # 디렉토리 생성
-os.makedirs('dir1/dir2')         # 중첩 디렉토리 생성 (부모 디렉토리 포함)
+os.listdir('.')                  # 디렉터리 내용 나열
+os.mkdir('new_dir')              # 디렉터리 생성
+os.makedirs('dir1/dir2')         # 중첩 디렉터리 생성 (부모 디렉터리 포함)
 os.remove('file.txt')            # 파일 삭제
-os.rmdir('dir')                  # 빈 디렉토리 삭제
-os.rename('old.txt', 'new.txt')  # 파일/디렉토리 이름 변경
+os.rmdir('dir')                  # 빈 디렉터리 삭제
+os.rename('old.txt', 'new.txt')  # 파일/디렉터리 이름 변경
 
 # 환경 및 프로세스
 os.environ['PATH']               # 환경 변수 접근
@@ -73,27 +73,27 @@ os.system('ls -la')              # 시스템 명령어 실행 (반환값은 종�
 from pathlib import Path
 
 # 경로 객체 생성
-p = Path('.')                    # 현재 디렉토리
+p = Path('.')                    # 현재 디렉터리
 file_path = Path('dir/file.txt') # 파일 경로
 
 # 경로 정보
 print(file_path.name)            # 'file.txt' (파일명)
 print(file_path.stem)            # 'file' (확장자 제외 파일명)
 print(file_path.suffix)          # '.txt' (확장자)
-print(file_path.parent)          # 'dir' (부모 디렉토리)
+print(file_path.parent)          # 'dir' (부모 디렉터리)
 print(file_path.exists())        # 파일 존재 여부
 print(file_path.is_file())       # 파일 여부
-print(Path.home())               # 사용자 홈 디렉토리
+print(Path.home())               # 사용자 홈 디렉터리
 
 # 경로 조작
 new_path = file_path.with_name('newfile.txt')   # 이름만 변경
 other_path = file_path.with_suffix('.md')       # 확장자만 변경
 abs_path = file_path.absolute()                 # 절대 경로 반환
 
-# 디렉토리 순회
-for item in Path('.').glob('*.py'):             # 현재 디렉토리의 모든 .py 파일
+# 디렉터리 순회
+for item in Path('.').glob('*.py'):             # 현재 디렉터리의 모든 .py 파일
     print(item)
-for item in Path('.').rglob('*.py'):            # 모든 하위 디렉토리 포함 .py 파일
+for item in Path('.').rglob('*.py'):            # 모든 하위 디렉터리 포함 .py 파일
     print(item)
 
 # 파일 조작
@@ -118,14 +118,14 @@ import shutil
 # 파일 복사 및 이동
 shutil.copy('src.txt', 'dst.txt')       # 파일 복사 (메타데이터 유지 안 함)
 shutil.copy2('src.txt', 'dst.txt')      # 파일 복사 (메타데이터 유지)
-shutil.copytree('src_dir', 'dst_dir')   # 디렉토리 트리 복사
-shutil.move('src.txt', 'dst.txt')       # 파일 또는 디렉토리 이동
+shutil.copytree('src_dir', 'dst_dir')   # 디렉터리 트리 복사
+shutil.move('src.txt', 'dst.txt')       # 파일 또는 디렉터리 이동
 
-# 디렉토리 관리
-shutil.rmtree('dir')                    # 디렉토리와 모든 내용 삭제 (주의 필요)
+# 디렉터리 관리
+shutil.rmtree('dir')                    # 디렉터리와 모든 내용 삭제 (주의 필요)
 
 # 파일 압축 및 아카이브
-shutil.make_archive('archive', 'zip', 'dir')   # 디렉토리를 ZIP으로 압축
+shutil.make_archive('archive', 'zip', 'dir')   # 디렉터리를 ZIP으로 압축
 shutil.unpack_archive('archive.zip', 'dir')    # 아카이브 압축 해제
 
 # 디스크 공간
@@ -147,9 +147,9 @@ print(f"전체: {total // (2**30)}GB, 사용: {used // (2**30)}GB, 여유: {free
 import glob
 
 # 파일 패턴 매칭
-py_files = glob.glob('*.py')                 # 현재 디렉토리의 모든 .py 파일
-all_py_files = glob.glob('**/*.py', recursive=True)  # 모든 하위 디렉토리 포함
-markdown_files = glob.glob('docs/*.md')      # docs 디렉토리의 모든 .md 파일
+py_files = glob.glob('*.py')                 # 현재 디렉터리의 모든 .py 파일
+all_py_files = glob.glob('**/*.py', recursive=True)  # 모든 하위 디렉터리 포함
+markdown_files = glob.glob('docs/*.md')      # docs 디렉터리의 모든 .md 파일
 
 # 복잡한 패턴
 images = glob.glob('images/*.{jpg,png,gif}', recursive=True)  # 여러 확장자 지정
@@ -184,10 +184,10 @@ with tempfile.NamedTemporaryFile() as named_f:
     print(f"임시 파일 경로: {named_f.name}")
     # 블록 종료 시 자동으로 파일 삭제
 
-# 임시 디렉토리
+# 임시 디렉터리
 with tempfile.TemporaryDirectory() as tmpdir:
     print(f"임시 디렉토리: {tmpdir}")
-    # 블록 종료 시 자동으로 디렉토리 삭제
+    # 블록 종료 시 자동으로 디렉터리 삭제
 
 # 직접 관리 (수동 삭제 필요)
 temp_dir = tempfile.mkdtemp()

@@ -249,7 +249,7 @@ def fibonacci(n):
 
 print(fibonacci(6))  # 8
 
-# 꼬리 재귀 최적화
+# 꼬리 재귀 (CPython은 꼬리 호출 최적화를 하지 않음)
 def factorial_tail(n, acc=1):
     if n <= 1:
         return acc

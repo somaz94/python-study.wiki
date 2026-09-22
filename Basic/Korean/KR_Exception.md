@@ -349,7 +349,7 @@ with open('file.txt', 'r') as f:
 ### **자체 컨텍스트 관리자 작성**
 
 ```python
-# 클래스 기반 컨텍스트 매니저
+# 클래스 기반 컨텍스트 관리자
 class MyContextManager:
     def __init__(self, name):
         self.name = name
@@ -410,7 +410,7 @@ with my_context("데코레이터") as value:
 ### **컨텍스트 관리자 응용**
 
 ```python
-# 임시 디렉토리 컨텍스트 매니저
+# 임시 디렉터리 컨텍스트 관리자
 import tempfile
 import shutil
 import os
@@ -425,7 +425,7 @@ def temporary_directory():
         print(f"임시 디렉토리 삭제: {temp_dir}")
         shutil.rmtree(temp_dir)
 
-# 데이터베이스 트랜잭션 컨텍스트 매니저 (가상)
+# 데이터베이스 트랜잭션 컨텍스트 관리자 (가상)
 @contextmanager
 def transaction():
     print("트랜잭션 시작")
@@ -443,7 +443,7 @@ with temporary_directory() as temp_dir:
     with open(file_path, "w") as f:
         f.write("테스트 데이터")
     print(f"파일 생성됨: {file_path}")
-    # 컨텍스트 종료 시 임시 디렉토리와 파일 삭제
+    # 컨텍스트 종료 시 임시 디렉터리와 파일 삭제
 ```
 
 <br/>

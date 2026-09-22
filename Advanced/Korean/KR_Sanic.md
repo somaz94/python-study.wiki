@@ -384,7 +384,7 @@ async def setup_something(app: Sanic, loop):
 # 나중에 리스너 등록
 app.register_listener(setup_something, 'before_server_start')
 
-# 헬스체크 경로
+# 헬스 체크 경로
 @app.route('/health')
 async def health_check(request: Request):
     """서버 상태 확인 엔드포인트"""

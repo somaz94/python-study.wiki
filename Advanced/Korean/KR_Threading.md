@@ -478,7 +478,7 @@ class ThreadPoolManager(Generic[T]):
         self.max_workers = max_workers
         
     def map_tasks(self, func: Callable[..., T], tasks: List[Any]) -> List[T]:
-        """작업 매핑 및 병렬 실행"""
+        """작업 매핑 및 동시 실행"""
         results: List[T] = []
         
         with concurrent.futures.ThreadPoolExecutor(max_workers=self.max_workers) as executor:
@@ -566,7 +566,7 @@ urls = [
 # 1. 기본 ThreadPoolExecutor 사용
 print("1. 기본 ThreadPoolExecutor 실행")
 with concurrent.futures.ThreadPoolExecutor(max_workers=3) as executor:
-    # map 메서드로 간단하게 병렬 처리
+    # map 메서드로 간단하게 동시 처리
     results = list(executor.map(download_url, urls))
     for result in results:
         print(f"다운로드 완료: {result['url']}, 크기: {result['size']}, 시간: {result['time']:.2f}초")

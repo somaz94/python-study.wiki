@@ -390,7 +390,7 @@ async def get_github_stars(username: str):
             return {"error": "GitHub API 호출 실패"}
         
         user_data = response.json()
-        # 병렬 API 호출
+        # 순차 API 호출: 이전 호출이 끝난 뒤 저장소 목록 조회
         repos_response = await client.get(f"https://api.github.com/users/{username}/repos")
         repos = repos_response.json()
         
@@ -418,12 +418,12 @@ async def get_user(
         raise HTTPException(status_code=404, detail="사용자를 찾을 수 없습니다")
     return user
 
-# 병렬 처리
+# 동시 처리
 @app.get("/parallel-tasks")
 async def parallel_tasks():
     start_time = time.time()
     
-    # 병렬로 비동기 작업 실행
+    # 비동기 작업 동시 실행
     task1 = asyncio.create_task(asyncio.sleep(1))
     task2 = asyncio.create_task(asyncio.sleep(1))
     task3 = asyncio.create_task(asyncio.sleep(1))

@@ -1973,8 +1973,8 @@ def setup_redis_cluster():
 - **특화 기능 활용**: Redis 모듈 및 확장 기능 활용
   - RediSearch: 전문 검색 엔진
   - RedisTimeSeries: 시계열 데이터 처리
-  - RedisGears: 서버측 데이터 처리 엔진
-  - RedisAI: 머신러닝 모델 호스팅
+  - RedisGears: 서버 측 데이터 처리 엔진 (지원 종료)
+  - RedisAI: 머신러닝 모델 호스팅 (지원 종료)
 
 - **확장성 계획**: 처음부터 확장성을 고려한 설계
   - 샤딩 키 식별

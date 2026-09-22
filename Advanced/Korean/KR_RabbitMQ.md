@@ -104,7 +104,7 @@ class RabbitMQClient:
     @contextmanager
     def connection_context(self):
         """
-        컨텍스트 매니저를 통한 RabbitMQ 연결 관리
+        컨텍스트 관리자를 통한 RabbitMQ 연결 관리
         
         사용 예:
         ```

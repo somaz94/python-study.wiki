@@ -325,7 +325,7 @@ ENV PYTHONUNBUFFERED=1 \
     POETRY_NO_INTERACTION=1 \
     POETRY_VIRTUALENVS_CREATE=false
 
-# 작업 디렉토리 설정
+# 작업 디렉터리 설정
 WORKDIR /app
 
 # 시스템 의존성 설치
@@ -353,7 +353,7 @@ RUN python -m compileall /app
 # 포트 설정
 EXPOSE 8000
 
-# 헬스체크
+# 헬스 체크
 HEALTHCHECK --interval=30s --timeout=30s --start-period=5s --retries=3 \
   CMD curl -f http://localhost:8000/health || exit 1
 

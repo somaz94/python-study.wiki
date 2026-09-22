@@ -444,7 +444,7 @@ jobs:
           # 새 환경 시작
           docker-compose -f docker-compose.$NEW_ENV.yml up -d
           
-          # 헬스체크
+          # 헬스 체크
           sleep 30
           if curl -s http://localhost:8080/health | grep -q "ok"; then
             # 로드밸런서 업데이트
@@ -651,7 +651,7 @@ test_failures = Counter('ci_test_failures_total', 'Total number of test failures
 deployment_success = Counter('ci_deployments_total', 'Total number of deployments', ['environment', 'status'])
 
 def get_github_builds(owner, repo, token):
-    """GitHub Actions 워크플로우 실행 정보 수집"""
+    """GitHub Actions 워크플로 실행 정보 수집"""
     headers = {'Authorization': f'token {token}'}
     url = f'https://api.github.com/repos/{owner}/{repo}/actions/runs'
     

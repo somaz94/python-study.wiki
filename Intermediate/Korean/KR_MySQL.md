@@ -442,7 +442,7 @@ def post_analytics():
     
     return cursor.fetchall()
 
-# 전체텍스트 검색
+# 전문 검색
 def search_posts(query):
     cursor.execute('''
         SELECT *
@@ -548,7 +548,7 @@ def connection_pool_example():
             print(f"쿼리 실행 중 오류: {e}")
             return None
     
-    # 병렬 처리 예시
+    # 동시 처리 예시
     import concurrent.futures
     
     with concurrent.futures.ThreadPoolExecutor(max_workers=5) as executor:

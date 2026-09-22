@@ -32,7 +32,7 @@ def basic_profiling():
     stats.dump_stats('profile.stats')
     return result
 
-# 컨텍스트 매니저를 사용한 프로파일링
+# 컨텍스트 관리자를 사용한 프로파일링
 def context_manager_profiling():
     result = None
     with cProfile.Profile() as pr:

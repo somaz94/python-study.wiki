@@ -500,9 +500,9 @@ def map_reduce_workflow(data_chunks):
     
     return workflow
 
-# 동적 워크플로우 생성
+# 동적 워크플로 생성
 def create_dynamic_workflow(initial_data):
-    """실행 시점에 동적으로 워크플로우 생성"""
+    """실행 시점에 동적으로 워크플로 생성"""
     if initial_data['type'] == 'simple':
         return simple_task.s(initial_data)
     elif initial_data['type'] == 'complex':

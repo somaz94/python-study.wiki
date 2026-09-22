@@ -335,7 +335,7 @@ XPath를 사용하면 다음과 같은 작업이 가능하다:
 
 ```python
 import xml.etree.ElementTree as ET
-from lxml import etree  # 완전한 XPath 지원을 위해
+from lxml import etree  # 더 풍부한 XPath 지원을 위해
 
 # 샘플 XML 데이터
 xml_data = '''

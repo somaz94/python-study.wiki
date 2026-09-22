@@ -105,7 +105,7 @@ async def say_after(delay, what):
 async def concurrent_example():
     start = time.time()
     
-    # 병렬 실행
+    # 동시 실행
     task1 = asyncio.create_task(say_after(1, '작업 1 완료'))
     task2 = asyncio.create_task(say_after(2, '작업 2 완료'))
     
@@ -117,7 +117,7 @@ async def concurrent_example():
     
     end = time.time()
     print(f"끝난 시간: {time.strftime('%X')}")
-    print(f"총 소요 시간: {end - start:.2f} 초")  # 약 2초 소요 (병렬 실행)
+    print(f"총 소요 시간: {end - start:.2f} 초")  # 약 2초 소요 (동시 실행)
 
 asyncio.run(concurrent_example())
 ```
@@ -277,7 +277,7 @@ async def fetch_data(url: str) -> Dict[str, Any]:
             return await response.json()
 
 async def fetch_all_data(urls: List[str]) -> List[Dict[str, Any]]:
-    """여러 URL에서 병렬로 데이터 가져오기"""
+    """여러 URL에서 동시에 데이터 가져오기"""
     tasks = [fetch_data(url) for url in urls]
     return await asyncio.gather(*tasks)
 
@@ -286,7 +286,7 @@ async def process_user_data():
     # 여러 API 엔드포인트에서 데이터 가져오기
     user_data = await fetch_data("https://api.example.com/users/1")
     
-    # 사용자의 게시물과 댓글 병렬로 가져오기
+    # 사용자의 게시물과 댓글 동시에 가져오기
     posts_url = f"https://api.example.com/users/{user_data['id']}/posts"
     comments_url = f"https://api.example.com/users/{user_data['id']}/comments"
     

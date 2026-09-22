@@ -15,14 +15,14 @@ my_package/
 ├── LICENSE             # 라이선스 정보
 ├── MANIFEST.in         # 추가 파일 포함 설정
 ├── requirements.txt    # 의존성 목록
-├── docs/               # 문서 디렉토리
+├── docs/               # 문서 디렉터리
 │   ├── conf.py
 │   └── index.rst
 ├── my_package/         # 실제 패키지 코드
 │   ├── __init__.py     # 패키지 초기화 파일
 │   ├── module1.py      # 모듈 1
 │   ├── module2.py      # 모듈 2
-│   ├── data/           # 데이터 파일 디렉토리
+│   ├── data/           # 데이터 파일 디렉터리
 │   │   └── sample.json
 │   └── subpackage/     # 하위 패키지
 │       ├── __init__.py
@@ -642,7 +642,7 @@ import os
 import sys
 import datetime
 
-# 소스 코드 디렉토리 추가
+# 소스 코드 디렉터리 추가
 sys.path.insert(0, os.path.abspath('..'))
 
 # 프로젝트 정보

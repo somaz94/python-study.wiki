@@ -7,7 +7,7 @@
 gRPC는 구글이 개발한 고성능 RPC(Remote Procedure Call) 프레임워크이다.<br/>
 
 ```python
-# 프로토버프 정의 (user.proto)
+# 프로토콜 버퍼 정의 (user.proto)
 syntax = "proto3";
 
 package user;

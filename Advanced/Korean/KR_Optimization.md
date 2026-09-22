@@ -77,7 +77,7 @@ def process_items_inefficient(items: List[int]) -> List[int]:
 
 def process_items_efficient(items: List[int]) -> List[int]:
     """함수 호출을 최소화한 효율적 방식"""
-    append = result.append  # 지역 변수에 메소드 바인딩
+    append = result.append  # 지역 변수에 메서드 바인딩
     result = []
     for item in items:
         append(item * 2)

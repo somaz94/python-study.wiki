@@ -240,7 +240,7 @@ def add_user_skill(user_id, new_skill):
     conn.commit()
     return cur.fetchone()
 
-# 전체 텍스트 검색 인덱스 생성
+# 전문 검색 인덱스 생성
 def setup_text_search():
     """게시물 검색을 위한 인덱스를 설정한다."""
     commands = [
@@ -281,7 +281,7 @@ def setup_text_search():
         conn.rollback()
         print(f"Error setting up text search: {e}")
 
-# 전체 텍스트 검색 실행
+# 전문 검색 실행
 def search_posts(query, limit=10):
     """게시물 내용을 검색한다."""
     sql = """
@@ -653,7 +653,7 @@ class ConnectionPool:
 
 @contextmanager
 def get_db_connection():
-    """데이터베이스 연결을 컨텍스트 매니저로 제공한다."""
+    """데이터베이스 연결을 컨텍스트 관리자로 제공한다."""
     pool = ConnectionPool.get_instance()
     conn = pool.get_connection()
     try:
@@ -663,7 +663,7 @@ def get_db_connection():
 
 @contextmanager
 def get_db_cursor(commit=True):
-    """데이터베이스 커서를 컨텍스트 매니저로 제공한다."""
+    """데이터베이스 커서를 컨텍스트 관리자로 제공한다."""
     with get_db_connection() as conn:
         cur = conn.cursor()
         try:
@@ -719,7 +719,7 @@ def optimize_database_indexes():
   - 애플리케이션 성능 향상
 - 파라미터화된 쿼리 사용
   - SQL 인젝션 방지
-  - 쿼리 최적화 및 재사용
+  - 같은 쿼리 문장을 값만 바꿔 재사용
   - 드라이버의 안전한 값 바인딩 활용 (psycopg2는 클라이언트 측에서 처리)
   - 데이터 타입 안전성 확보
 - 트랜잭션 적절히 활용

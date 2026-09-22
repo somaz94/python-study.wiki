@@ -146,7 +146,7 @@ importlib.reload(my_module)
 ```python
 # 파일 시스템 작업
 import os
-print(os.getcwd())  # 현재 작업 디렉토리 출력
+print(os.getcwd())  # 현재 작업 디렉터리 출력
 
 # 경로 조작
 import os.path
@@ -460,18 +460,18 @@ def modern_dynamic_import(module_name):
 ### 2. 모듈 자동 탐색 및 로드
 
 ```python
-# plugins/ 디렉토리의 모든 모듈 자동 로드
+# plugins/ 디렉터리의 모든 모듈 자동 로드
 import os
 import importlib
 
 def load_plugins(plugin_dir='plugins'):
     plugins = {}
     
-    # 플러그인 디렉토리가 존재하는지 확인
+    # 플러그인 디렉터리가 존재하는지 확인
     if not os.path.exists(plugin_dir):
         return plugins
     
-    # 플러그인 디렉토리의 모든 Python 파일 탐색
+    # 플러그인 디렉터리의 모든 Python 파일 탐색
     for filename in os.listdir(plugin_dir):
         if filename.endswith('.py') and not filename.startswith('__'):
             module_name = filename[:-3]  # .py 확장자 제거

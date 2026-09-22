@@ -354,7 +354,7 @@ profile_function(slow_function, 10000)
 - `objgraph`: 객체 참조 시각화
 
 ```python
-# 고급 시간 측정 컨텍스트 매니저
+# 고급 시간 측정 컨텍스트 관리자
 import time
 from contextlib import contextmanager
 

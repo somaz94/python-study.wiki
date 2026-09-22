@@ -646,7 +646,7 @@ class SafeDatabase:
     
     def safe_query(self, query: str, params: Tuple = ()) -> List[Dict[str, Any]]:
         """
-        매개변수화된 쿼리를 안전하게 실행한다
+        파라미터화된 쿼리를 안전하게 실행한다
         
         Args:
             query: SQL 쿼리(매개변수는 ? 사용)

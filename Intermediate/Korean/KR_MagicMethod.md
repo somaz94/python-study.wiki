@@ -386,7 +386,7 @@ add5 = Adder(5)
 print(add5(10))       # 15 - 객체를 함수처럼 호출
 print(callable(add5))  # True
 
-# 설명자 (Descriptor)
+# 디스크립터 (Descriptor)
 class Validator:
     def __init__(self, min_value=None, max_value=None):
         self.min_value = min_value
@@ -417,7 +417,7 @@ class Person:
         self.age = age
         self.height = height
 
-# 설명자 사용 예시
+# 디스크립터 사용 예시
 p = Person("홍길동", 30, 175)
 print(p.age)      # 30
 

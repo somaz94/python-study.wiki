@@ -350,7 +350,7 @@ def sequential_process():
     print(f"순차 처리 시간: {time.time() - start:.2f}초")
     return results
 
-# ThreadPoolExecutor를 사용한 병렬 처리
+# ThreadPoolExecutor를 사용한 동시 처리
 def parallel_process_threads():
     start = time.time()
     items = list(range(100))

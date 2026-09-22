@@ -286,7 +286,7 @@ class SecureFileUpload:
         self.allowed_extensions = allowed_extensions
         self.max_size = max_size
         
-        # 업로드 디렉토리 생성
+        # 업로드 디렉터리 생성
         os.makedirs(upload_dir, exist_ok=True)
     
     def is_allowed_file(self, filename: str) -> bool:
