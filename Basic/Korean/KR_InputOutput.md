@@ -416,7 +416,7 @@ with open('binary.dat', 'rb') as f:
 
 <br/>
 
-### 7. 파일 및 디렉토리 관리
+### 7. 파일 및 디렉터리 관리
 
 ```python
 import os

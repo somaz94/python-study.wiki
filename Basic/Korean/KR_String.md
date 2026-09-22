@@ -71,7 +71,7 @@ You need python
 <br/>
 
 ### 4. 원시 문자열(Raw String)
-역슬래시(`\`)를 일반 문자로 처리하고 싶을 때 사용합니다.
+역슬래시(`\`)를 일반 문자로 처리하고 싶을 때 사용한다.
 
 ```python
 # 일반 문자열
@@ -457,7 +457,7 @@ multiline.splitlines()  # ['Line1', 'Line2', 'Line3']
 
 <br/>
 
-### 10. 문자열 맵핑과 번역
+### 10. 문자열 매핑과 번역
 ```python
 # maketrans로 변환 테이블 생성 후 translate로 변환
 translation_table = str.maketrans('abc', '123')
@@ -491,7 +491,7 @@ a = a.upper()  # a는 이제 "HI"
 
 ## **8️⃣ 문자열 인코딩과 디코딩**
 
-파이썬 3에서 문자열은 기본적으로 유니코드를 사용합니다.
+파이썬 3에서 문자열은 기본적으로 유니코드를 사용한다.
 
 ```python
 # 문자열 인코딩 (str -> bytes)
@@ -531,7 +531,7 @@ text.encode('ascii', errors='xmlcharrefreplace')  # b'&#50504;&#45397;&#54616;&#
 
 ## **9️⃣ 바이트 문자열과 변환**
 
-Python 3에서는 바이트(bytes)와 문자열(str)이 명확히 구분됩니다.
+Python 3에서는 바이트(bytes)와 문자열(str)이 명확히 구분된다.
 
 ```python
 # 바이트 리터럴 생성
@@ -566,7 +566,7 @@ ba  # bytearray(b'Hello')
 
 ## **🔟 정규표현식과 문자열**
 
-정규표현식은 복잡한 문자열 패턴을 검색하거나 조작할 때 사용합니다.
+정규표현식은 복잡한 문자열 패턴을 검색하거나 조작할 때 사용한다.
 
 ```python
 import re

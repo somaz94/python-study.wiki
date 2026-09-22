@@ -91,7 +91,7 @@ result = task_chain()
 - 태스크 체이닝
 - 에러 처리와 재시도
 - 태스크 상태 추적
-- 시그니처를 통한 인자 전달
+- 시그니처로 인자 전달
 
 <br/>
 
@@ -631,7 +631,7 @@ task_send_sent_event = True
 
 <br/>
 
-### 도커 컴포즈 구성:
+### Docker Compose 구성:
 
 ```yaml
 # docker-compose.yml

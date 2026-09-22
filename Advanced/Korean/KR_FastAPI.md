@@ -453,7 +453,7 @@ async def parallel_tasks():
 
 ## **5️⃣ WebSocket과 이벤트 스트리밍**
 
-WebSocket 및 서버-전송 이벤트를 활용한 실시간 애플리케이션 구현이다.<br/>
+WebSocket 및 서버 전송 이벤트를 활용한 실시간 애플리케이션 구현이다.<br/>
 
 ```python
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect, Depends
@@ -548,7 +548,7 @@ eventSource.onerror = (error) => {
 
 ✅ **특징:**<br/>
 - 양방향 실시간 통신
-- 서버-전송 이벤트
+- 서버 전송 이벤트
 - 메시지 브로드캐스팅
 - 연결 관리
 - 비동기 이벤트 스트리밍

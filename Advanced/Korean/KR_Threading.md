@@ -4,7 +4,7 @@
 
 ## **1️⃣ 스레드 기초**
 
-스레드는 프로그램 내에서 동시에 실행되는 작은 실행 단위로, 같은 프로세스 내에서 메모리를 공유합니다.
+스레드는 프로그램 내에서 동시에 실행되는 작은 실행 단위로, 같은 프로세스 내에서 메모리를 공유한다.
 
 ```python
 import threading
@@ -49,7 +49,7 @@ thread.join()  # 스레드가 종료될 때까지 대기
 
 ## **2️⃣ 다중 스레드**
 
-여러 스레드를 동시에 실행하여 병렬 작업을 처리할 수 있습니다.
+여러 스레드를 동시에 실행하여 병렬 작업을 처리할 수 있다.
 
 ```python
 import threading
@@ -128,7 +128,7 @@ print(f"처리 결과: {results}")
 
 ✅ **특징:**
 - 함수 기반 및 클래스 기반 스레드 구현
-- Thread 클래스 상속을 통한 확장
+- Thread 클래스 상속으로 확장
 - 다중 스레드 생성 및 관리
 - 매개변수 전달과 결과 수집
 - 스레드 간 독립적 실행
@@ -139,7 +139,7 @@ print(f"처리 결과: {results}")
 
 ## **3️⃣ 스레드 동기화**
 
-여러 스레드가 공유 자원에 접근할 때 데이터 일관성을 유지하기 위한 동기화 메커니즘입니다.
+여러 스레드가 공유 자원에 접근할 때 데이터 일관성을 유지하기 위한 동기화 메커니즘이다.
 
 ```python
 import threading
@@ -212,7 +212,7 @@ print(f"재진입 락 카운터 값: {recursive_counter.value}")  # 예상 결�
 
 ✅ **특징:**
 - Lock을 사용한 상호 배제
-- RLock을 통한 재진입 지원
+- RLock으로 재진입 지원
 - 컨텍스트 관리자(with 문) 활용
 - 스레드 안전한 클래스 구현
 - 경쟁 조건(Race Condition) 방지
@@ -223,7 +223,7 @@ print(f"재진입 락 카운터 값: {recursive_counter.value}")  # 예상 결�
 
 ## **4️⃣ 조건 변수와 이벤트**
 
-스레드 간 통신과 상태 알림을 위한 메커니즘입니다.
+스레드 간 통신과 상태 알림을 위한 메커니즘이다.
 
 ```python
 import threading
@@ -323,7 +323,7 @@ for t in event_threads:
 ```
 
 ✅ **특징:**
-- 조건 변수(Condition)를 통한 대기와 통지
+- 조건 변수(Condition)로 대기와 통지 구현
 - 이벤트(Event)를 사용한 스레드 신호 전달
 - 생산자-소비자 패턴 구현
 - 스레드 간 효율적인 통신
@@ -335,7 +335,7 @@ for t in event_threads:
 
 ## **5️⃣ 세마포어와 바운디드 세마포어**
 
-리소스 접근을 제한하고 관리하기 위한 동기화 메커니즘입니다.
+리소스 접근을 제한하고 관리하기 위한 동기화 메커니즘이다.
 
 ```python
 import threading
@@ -425,11 +425,11 @@ for thread in semaphore_threads + resource_threads:
 ```
 
 ✅ **특징:**
-- 세마포어를 통한 동시 접근 제한
+- 세마포어로 동시 접근 제한
 - 바운디드 세마포어로 정확한 리소스 카운팅
 - 리소스 풀 패턴 구현
 - 동시성 수준 제어
-- try/finally를 통한 리소스 정리 보장
+- try/finally로 리소스 정리 보장
 
 <br/>
 
@@ -437,7 +437,7 @@ for thread in semaphore_threads + resource_threads:
 
 ## **6️⃣ 스레드 풀 및 Future**
 
-`concurrent.futures` 모듈을 사용한 스레드 풀 기반 병렬 처리 방식입니다.
+`concurrent.futures` 모듈을 사용한 스레드 풀 기반 병렬 처리 방식이다.
 
 ```python
 import concurrent.futures
@@ -587,13 +587,13 @@ print(f"모든 다운로드 완료. 총 {len(download_results)}개 URL 처리됨
 ```
 
 ✅ **특징:**
-- ThreadPoolExecutor를 통한 스레드 풀 관리
-- Future 객체를 통한 비동기 작업 관리
+- ThreadPoolExecutor로 스레드 풀 관리
+- Future 객체로 비동기 작업 관리
 - 작업 진행 상황 추적 기능
 - 다양한 병렬 처리 패턴 지원
 - 제네릭 타입을 활용한 유연한 인터페이스
 - 연쇄 작업 처리 패턴
-- as_completed를 통한 완료 순서대로 결과 처리
+- as_completed로 완료 순서대로 결과 처리
 - 예외 처리 및 에러 관리
 
 <br/>

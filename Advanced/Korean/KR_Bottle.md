@@ -723,7 +723,7 @@ def add_security_headers():
 <br/>
 
 ✅ **특징:**<br/>
-- CSRF 방어 매커니즘
+- CSRF 방어 메커니즘
 - 입력 데이터 검증
 - 보안 헤더 설정
 - XSS 방지

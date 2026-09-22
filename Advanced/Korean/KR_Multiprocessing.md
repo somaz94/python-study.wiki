@@ -805,9 +805,9 @@ if __name__ == '__main__':
 
 ---
 
-## **5️⃣ 매니저 객체**
+## **5️⃣ Manager 객체**
 
-다양한 복잡한 자료구조를 프로세스 간에 안전하게 공유하기 위한 매니저 객체이다.<br/>
+다양한 복잡한 자료구조를 프로세스 간에 안전하게 공유하기 위한 Manager 객체이다.<br/>
 
 ```python
 from multiprocessing import Process, Manager, Lock

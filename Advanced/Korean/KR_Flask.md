@@ -505,7 +505,7 @@ def deactivate_user(user_id):
 - 디버깅 지원
 - 사용자 정의 예외
 - API 오류 처리
-- 로그 회전
+- 로그 로테이션
 
 <br/>
 

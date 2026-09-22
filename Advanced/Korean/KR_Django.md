@@ -245,7 +245,7 @@ def user_create(request):
 - CSRF 보호
 - 모델 연동
 - 위젯 커스터마이징
-- 클린 메소드 활용
+- 클린 메서드 활용
 
 <br/>
 

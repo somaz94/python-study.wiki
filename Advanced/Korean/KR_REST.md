@@ -96,8 +96,8 @@ api.add_resource(UserResource, '/users', '/users/<int:user_id>')
 - HTTP 메서드 구현 (GET, POST, PUT, PATCH, DELETE)
 - 리소스 기반 설계로 직관적인 API 구조화
 - REST 원칙에 맞는 상태 코드 활용
-- URI를 통한 리소스 식별
-- 타입 힌팅을 통한 코드 가독성 향상
+- URI로 리소스 식별
+- 타입 힌팅으로 코드 가독성 향상
 - 메서드 문서화로 API 이해도 증가
 - 명확한 요청/응답 구조
 - 상태를 저장하지 않는 무상태(Stateless) 통신
@@ -411,7 +411,7 @@ class RESTClient:
 - 에러 처리 및 로깅 통합
 - 응답 시간 측정 및 디버깅
 - JSON 변환 자동화
-- 타입 힌팅을 통한 코드 가독성 향상
+- 타입 힌팅으로 코드 가독성 향상
 - 리소스 정리를 위한 소멸자 구현
 
 <br/>
@@ -632,7 +632,7 @@ api.add_resource(AuthResource, '/auth')
 - 데코레이터 패턴을 활용한 인증 로직 분리
 - 속도 제한(Rate Limiting) 구현
 - 토큰 만료 및 갱신 관리
-- 로깅을 통한 보안 이벤트 추적
+- 로깅으로 보안 이벤트 추적
 - 상세한 오류 메시지 및 코드
 - HTTP 헤더를 활용한 인증 정보 전달
 - 보안 헤더 설정
@@ -867,8 +867,8 @@ def api_versions() -> Dict[str, Any]:
 - API 버전 정보 및 지원 정책 제공
 - 버전별 기능 차이 명시
 - 버전 지원 종료 일정 관리
-- 타입 힌팅을 통한 코드 가독성 향상
-- 로깅을 통한 버전 요청 추적
+- 타입 힌팅으로 코드 가독성 향상
+- 로깅으로 버전 요청 추적
 - 지원하지 않는 버전에 대한 오류 처리
 - 기본 버전 설정으로 하위 호환성 유지
 
@@ -1070,10 +1070,10 @@ def generate_client_code(spec_path: str, language: str) -> str:
 <br/>
 
 ✅ **특징:**<br/>
-- OpenAPI/Swagger 명세를 통한 문서화
+- OpenAPI/Swagger 명세로 문서화
 - apispec을 활용한 동적 문서 생성
 - Marshmallow 스키마와 통합된 데이터 검증
-- Swagger UI를 통한 대화형 문서
+- Swagger UI로 제공하는 대화형 문서
 - 도큐멘테이션 주석 활용
 - 자동화된 클라이언트 코드 생성
 - 요청/응답 스키마 정의

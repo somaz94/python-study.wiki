@@ -88,7 +88,7 @@ message DeleteUserResponse {
 
 ### **gRPC vs REST 비교:**
 
-gRPC와 REST는 API 설계에 있어 각각 다른 장단점을 가지고 있다.<br/>
+gRPC와 REST는 API를 설계할 때 저마다 장단점이 다르다.<br/>
 
 | 기능 | gRPC | REST |
 |------|------|------|
@@ -536,7 +536,7 @@ class AuthInterceptor(grpc.ServerInterceptor):
 
 ## **주요 팁**
 ✅ **모범 사례:**
-- 프로토버프 설계 신중히
+- 프로토콜 버퍼 설계 신중히
 - 스트리밍 적절히 활용
 - 에러 처리 표준화
 - 인터셉터 활용

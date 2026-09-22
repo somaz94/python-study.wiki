@@ -618,7 +618,7 @@ def get_popular_posts(limit=10):
   - 네트워크 보안 강화
   - 민감 데이터 암호화 고려
 - 도구 활용
-  - MongoDB Compass를 통한 시각적 관리
+  - MongoDB Compass로 시각적 관리
   - Aggregation Builder로 복잡한 쿼리 작성
   - MongoDB Atlas 모니터링 도구 활용
 

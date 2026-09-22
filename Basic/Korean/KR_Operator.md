@@ -344,7 +344,7 @@ print("{name}님은 {age}세입니다.".format(**person))  # 홍길동님은 30�
 
 <br/>
 
-### 3. 월즈 연산자(Walrus Operator) - Python 3.8+
+### 3. 왈러스 연산자(Walrus Operator) - Python 3.8+
 
 ```python
 # 기존 방식
