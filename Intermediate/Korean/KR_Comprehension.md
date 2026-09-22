@@ -223,7 +223,7 @@ transposed = [[row[i] for row in matrix] for i in range(len(matrix[0]))]
 - 중복 계산을 피하기 위해 변수 활용
 - 가능하면 내장 함수(map, filter)보다 컴프리헨션 선호
 - 여러 조건이 있는 경우 복합 조건보다 다중 필터링 고려
-- 뷰티풀수프나 판다스와 같은 라이브러리와 조합하여 사용
+- BeautifulSoup, pandas 같은 라이브러리와 조합하여 사용
 
 <br/>
 

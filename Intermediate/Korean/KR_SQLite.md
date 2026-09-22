@@ -351,7 +351,7 @@ def crud_example():
 
 ## **3️⃣ 고급 쿼리 작업**
 
-SQLite에서 보다 복잡하고 고급 기능을 활용한 쿼리 작업들이다.<br/>
+SQLite의 고급 기능을 활용한 더 복잡한 쿼리 작업들이다.<br/>
 
 ```python
 import sqlite3
@@ -805,8 +805,8 @@ def transfer_money(from_id, to_id, amount):
         )
 ```
 
-### 격리 수준 설정
-SQLite는 다음 격리 수준을 지원한다:
+### 트랜잭션 시작 모드 설정
+SQLite는 트랜잭션을 시작할 때 다음 락 모드를 지정할 수 있다(Python `sqlite3`의 `isolation_level` 매개변수도 이 이름을 받는다):
 - **DEFERRED**(기본값): 데이터 수정 시에만 락 획득
 - **IMMEDIATE**: 트랜잭션 시작 시 락 획득
 - **EXCLUSIVE**: 독점적 락 획득<br/>

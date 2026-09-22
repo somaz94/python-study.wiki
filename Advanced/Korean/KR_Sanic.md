@@ -4,7 +4,7 @@
 
 ## **1️⃣ Sanic 기초**
 
-Sanic은 Python 3.7+ 기반의 고성능 비동기 웹 프레임워크로, 빠른 HTTP 응답 속도를 제공하며 uvloop와 httptools를 활용하여 Node.js 및 Go와 비슷한 성능을 목표로 한다.<br/>
+Sanic은 Python 기반의 고성능 비동기 웹 프레임워크로, 빠른 HTTP 응답 속도를 제공하며 uvloop와 httptools를 활용하여 Node.js 및 Go와 비슷한 성능을 목표로 한다.<br/>
 
 ```python
 from sanic import Sanic
@@ -165,7 +165,7 @@ if __name__ == "__main__":
 
 ## **2️⃣ 미들웨어와 리스너**
 
-Sanic은 요청 처리 전후에 코드를 실행할 수 있는 미들웨어와 서버 생명주기 이벤트를 처리하는 리스너를 제공하여 애플리케이션의 확장성과 기능성을 높인다.<br/>
+Sanic은 요청 처리 전후에 코드를 실행할 수 있는 미들웨어와 서버 생명주기 이벤트를 처리하는 리스너를 제공하여 애플리케이션을 유연하게 확장할 수 있게 한다.<br/>
 
 ```python
 from sanic import Sanic, Request, response
@@ -1027,7 +1027,7 @@ if __name__ == "__main__":
 - JWT 기반 인증 시스템 구현
 - 역할 기반 접근 제어(RBAC) 구현
 - 데코레이터 패턴으로 경로 보호
-- CSRF 토큰 방어 메커니즘
+- CSRF 토큰 기반 방어 메커니즘
 - 보안 강화 HTTP 헤더 추가
 - 토큰 차단 목록 지원
 - 세션 관리 및 안전한 쿠키 사용

@@ -134,7 +134,7 @@ class KafkaMessageConsumer:
 
 ## **4️⃣ 배치 처리**
 
-Kafka 메시지를 일괄적으로 처리하는 배치 처리 방법이다.<br/>
+Kafka 메시지를 여러 건씩 묶어 한 번에 처리하는 방법이다.<br/>
 
 ```python
 from typing import List, Callable

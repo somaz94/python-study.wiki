@@ -246,7 +246,7 @@ def create_user_with_context(name, email):
 
 ## **3️⃣ 관계 설정**
 
-ORM에서 테이블 간의 관계를 객체지향적으로 표현하는 방법이다.<br/>
+ORM에서 테이블 간의 관계를 객체 지향적으로 표현하는 방법이다.<br/>
 
 ```python
 from sqlalchemy import ForeignKey, DateTime, Text
@@ -1043,7 +1043,7 @@ class TestUserRepository(unittest.TestCase):
   - 다수 레코드 처리 시 벌크 연산 사용
   - 메모리 사용량 최소화
   - ORM 오버헤드 감소
-  - 데이터베이스 부하 분산
+  - 데이터베이스 부하 감소
 - 캐싱 전략 수립
   - 세션 캐시 활용
   - 외부 캐시(Redis 등) 통합

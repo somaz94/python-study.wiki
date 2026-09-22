@@ -220,7 +220,7 @@ with timer():
 
 ## **8️⃣ match-case 문(Python 3.10+)**
 
-구조적 패턴 매칭을 제공하는 Switch-case와 유사한 구문이다.
+구조적 패턴 매칭을 제공하는 switch-case와 유사한 구문이다.
 
 ```python
 # 기본 사용법

@@ -49,7 +49,7 @@ thread.join()  # 스레드가 종료될 때까지 대기
 
 ## **2️⃣ 다중 스레드**
 
-여러 스레드를 동시에 실행하여 병렬 작업을 처리할 수 있다.
+여러 스레드를 실행하여 작업을 동시에 처리할 수 있다.
 
 ```python
 import threading
@@ -327,7 +327,7 @@ for t in event_threads:
 - 이벤트(Event)를 사용한 스레드 신호 전달
 - 생산자-소비자 패턴 구현
 - 스레드 간 효율적인 통신
-- 내장 collections.deque 활용
+- 표준 라이브러리 collections.deque 활용
 
 <br/>
 
@@ -437,7 +437,7 @@ for thread in semaphore_threads + resource_threads:
 
 ## **6️⃣ 스레드 풀 및 Future**
 
-`concurrent.futures` 모듈을 사용한 스레드 풀 기반 병렬 처리 방식이다.
+`concurrent.futures` 모듈을 사용한 스레드 풀 기반 동시 처리 방식이다.
 
 ```python
 import concurrent.futures
@@ -590,7 +590,7 @@ print(f"모든 다운로드 완료. 총 {len(download_results)}개 URL 처리됨
 - ThreadPoolExecutor로 스레드 풀 관리
 - Future 객체로 비동기 작업 관리
 - 작업 진행 상황 추적 기능
-- 다양한 병렬 처리 패턴 지원
+- 다양한 동시 처리 패턴 지원
 - 제네릭 타입을 활용한 유연한 인터페이스
 - 연쇄 작업 처리 패턴
 - as_completed로 완료 순서대로 결과 처리
@@ -602,11 +602,11 @@ print(f"모든 다운로드 완료. 총 {len(download_results)}개 URL 처리됨
 
 ## **주요 팁**
 ✅ **모범 사례:**
-- GIL(Global Interpreter Lock) 이해하기
-  - 파이썬의 GIL로 인해 CPU 바운드 작업은 멀티프로세싱이 더 효율적
-  - I/O 바운드 작업(네트워크, 파일)에 스레딩 활용이 적합
+- GIL(Global Interpreter Lock) 이해
+  - 파이썬의 GIL 때문에 CPU 바운드 작업에는 멀티프로세싱 활용
+  - I/O 바운드 작업(네트워크, 파일)에는 스레딩 활용
 - 스레드 생명주기 관리
-  - 데몬 스레드를 적절히 활용하여 자원 누수 방지
+  - 자원 정리가 필요한 작업에는 데몬 스레드 사용 지양
   - join()으로 모든 스레드가 완료될 때까지 대기
 - 공유 자원 관리
   - 경쟁 조건(Race Condition)을 방지하기 위해 Lock 사용
@@ -614,13 +614,13 @@ print(f"모든 다운로드 완료. 총 {len(download_results)}개 URL 처리됨
 - 데드락(Deadlock) 방지
   - 락 획득 순서를 일관되게 유지
   - 가능하면 with 문을 사용하여 리소스 자동 해제
-  - 타임아웃 설정으로 영원한 대기 방지
+  - 타임아웃 설정으로 무한 대기 방지
 - 에러 처리
   - 모든 스레드에서 예외 처리 구현
   - 메인 스레드에서 예외 감지 및 로깅
   - threading.excepthook 활용
 - 성능 최적화
-  - 너무 많은 스레드 생성 피하기(수백 개 이상)
+  - 과도한 스레드 생성 방지(수백 개 이상)
   - ThreadPoolExecutor로 효율적인 스레드 재사용
   - CPU 바운드 작업은 multiprocessing 모듈 고려
 - 스레드 안전(Thread-Safe) 설계
@@ -628,9 +628,9 @@ print(f"모든 다운로드 완료. 총 {len(download_results)}개 URL 처리됨
   - 스레드 로컬 저장소(thread-local storage) 활용
   - 가능하면 큐 등의 스레드 안전한 자료구조 사용
 - 디버깅과 테스트
-  - 스레드 이름 지정으로 로깅 및 디버깅 용이하게
+  - 스레드 이름 지정으로 로깅 및 디버깅 편의성 향상
   - 스레드 간 경쟁 조건 테스트를 위한 전략 수립
-  - 단일 스레드 모드로 검증 후 병렬 모드로 전환
+  - 단일 스레드 모드로 검증 후 멀티스레드 모드로 전환
 
 <br/>
 

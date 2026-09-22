@@ -98,7 +98,7 @@ from ..other_package import some_module
 - 명시적인 상대 경로 사용 (암묵적 상대 경로는 Python 3에서 제거됨)
 - 과도한 상대 경로 임포트(`...` 등) 지양: 코드 이해도 저하
 - 상대 경로 임포트는 패키지 내 모듈 재구성 시 유리
-- `from __future__ import absolute_import`를 사용하여 명시적 임포트 강제 가능
+- `from __future__ import absolute_import`는 Python 2 전용이며, Python 3에서는 기본 동작이라 필요 없음
 
 <br/>
 

@@ -177,7 +177,7 @@ adult_names = [person['name'] for person in data if person['age'] >= 18]
 
 ---
 
-## **7️⃣ for 반복문과, 이터레이터, 제너레이터**
+## **7️⃣ for 반복문과 이터레이터, 제너레이터**
 
 파이썬의 반복 관련 고급 개념들을 살펴본다.
 

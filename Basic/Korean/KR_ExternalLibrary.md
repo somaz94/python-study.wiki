@@ -395,7 +395,7 @@ plt.tight_layout()
 - 세부적인 스타일 및 레이아웃 제어
 - 고품질 출판물 수준의 그래픽 제작
 - 다양한 출력 형식(PNG, PDF, SVG 등) 지원
-- Pandas, NumPy와 잘 통합됨
+- pandas, NumPy와 잘 통합됨
 
 <br/>
 
@@ -880,7 +880,7 @@ plt.title('K-means 클러스터링')
 - pip 설치 전 가상환경 사용 권장
 - requirements.txt로 의존성 관리
 - Faker 사용 시 seed 설정으로 재현 가능한 데이터 생성
-- SymPy 사용 시 Fraction으로 정확한 분수 계산
+- SymPy 사용 시 `sp.Rational`로 정확한 분수 계산
 - NumPy, pandas 등 계산 집약적 라이브러리는 최신 버전 사용
 - 웹 개발 시 Flask 디버그 모드는 개발 환경에서만 활성화
 - scikit-learn 모델 저장 시 joblib 사용 권장

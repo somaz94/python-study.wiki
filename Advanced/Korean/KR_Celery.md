@@ -4,7 +4,7 @@
 
 ## **1️⃣ Celery 기본 설정**
 
-Celery는 분산 작업 큐를 제공하는 비동기 작업 큐이다.<br/>
+Celery는 여러 워커에 작업을 분산해 처리하는 비동기 작업 큐이다.<br/>
 
 ```python
 # tasks.py
@@ -198,7 +198,7 @@ class TaskManager:
 
 ## **5️⃣ 워커 설정과 모니터링**
 
-Celery 워커의 설정과 모니터링을 위한 방법이다.<br/>
+Celery 워커를 설정하고 모니터링하는 방법이다.<br/>
 
 ```python
 from celery.signals import worker_ready, worker_shutting_down
@@ -406,7 +406,7 @@ def process_data_pipeline(sources: List[str], destination_prefix: str):
 ✅ **특징:**<br/>
 - 대량 작업의 병렬 처리
 - 작업 속도 제한
-- 복잡한 워크플로우 구성
+- 복잡한 워크플로 구성
 - 이벤트 기반 처리
 - 자원 효율적 사용
 - 확장성 있는 설계
@@ -474,7 +474,7 @@ task_acks_late = True
 
 <br/>
 
-### 캔버스 워크플로우:
+### 캔버스 워크플로:
 
 ```python
 from celery import group, chain, chord, signature
@@ -530,9 +530,9 @@ def create_dynamic_workflow(initial_data):
 ✅ **특징:**<br/>
 - 우선순위 기반 작업 처리
 - 리소스별 워커 최적화
-- 복잡한 워크플로우 패턴
+- 복잡한 워크플로 패턴
 - 맵리듀스 구현
-- 동적 워크플로우 구성
+- 동적 워크플로 구성
 
 <br/>
 

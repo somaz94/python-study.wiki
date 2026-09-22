@@ -625,7 +625,7 @@ print(output)
 - 명령줄 인수는 `argparse`를 사용하여 체계적으로 구성한다
 - 각 인수에 도움말 메시지를 항상 제공한다
 - 민감한 정보(비밀번호, API 키 등)는 환경 변수로 관리한다
-- 환경 변수는 항상 기본값과 함께 사용한다 (`os.environ.get('VAR', 'default')`)
+- 대부분의 환경 변수는 기본값과 함께 읽는다 (`os.environ.get('VAR', 'default')`)
 - 로깅은 `print` 대신 `logging` 모듈을 활용한다
 - 로그 레벨을 적절히 구분하여 디버깅과 운영을 구분한다
 - 외부 프로세스 실행 시 `subprocess.run()`의 `check=True` 옵션을 사용하여 오류를 확인한다

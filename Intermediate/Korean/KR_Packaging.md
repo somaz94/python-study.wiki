@@ -795,7 +795,7 @@ def function1(param1, param2=None):
   - 개발 의존성과 런타임 의존성 분리
 - 버전 관리 전략 수립
   - 시맨틱 버저닝(Semantic Versioning) 준수
-  - 주요 변경 사항은 메이저 버전 업데이트
+  - 하위 호환성이 깨지는 변경은 메이저 버전 업데이트
   - CHANGELOG 유지
   - 자동 버전 관리 도구 활용 (setuptools_scm)
 - 문서화 철저

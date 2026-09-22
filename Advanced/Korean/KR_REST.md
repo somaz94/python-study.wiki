@@ -100,7 +100,7 @@ api.add_resource(UserResource, '/users', '/users/<int:user_id>')
 - 타입 힌팅으로 코드 가독성 향상
 - 메서드 문서화로 API 이해도 증가
 - 명확한 요청/응답 구조
-- 상태를 저장하지 않는 무상태(Stateless) 통신
+- 상태를 저장하지 않는 통신(Stateless)
 
 <br/>
 
@@ -407,7 +407,7 @@ class RESTClient:
 - 인증 헤더 자동 설정
 - 재시도 메커니즘으로 일시적 오류 처리
 - 타임아웃 설정으로 응답 지연 제한
-- HTTP 메서드 완전 지원 (GET, POST, PUT, PATCH, DELETE)
+- 주요 HTTP 메서드 지원 (GET, POST, PUT, PATCH, DELETE)
 - 에러 처리 및 로깅 통합
 - 응답 시간 측정 및 디버깅
 - JSON 변환 자동화
@@ -1074,7 +1074,7 @@ def generate_client_code(spec_path: str, language: str) -> str:
 - apispec을 활용한 동적 문서 생성
 - Marshmallow 스키마와 통합된 데이터 검증
 - Swagger UI로 제공하는 대화형 문서
-- 도큐멘테이션 주석 활용
+- 문서화 주석(docstring) 활용
 - 자동화된 클라이언트 코드 생성
 - 요청/응답 스키마 정의
 - API 엔드포인트 메타데이터 정의
