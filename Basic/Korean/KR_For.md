@@ -356,7 +356,7 @@ def parallel_process_threads():
     items = list(range(100))
     with concurrent.futures.ThreadPoolExecutor(max_workers=10) as executor:
         results = list(executor.map(process_item, items))
-    print(f"스레드 병렬 처리 시간: {time.time() - start:.2f}초")
+    print(f"스레드 동시 처리 시간: {time.time() - start:.2f}초")
     return results
 
 # ProcessPoolExecutor를 사용한 병렬 처리

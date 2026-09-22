@@ -430,7 +430,7 @@ if os.path.exists('example.txt'):
 if os.path.isfile('example.txt'):
     print('파일입니다.')
 elif os.path.isdir('example_dir'):
-    print('디렉토리입니다.')
+    print('디렉터리입니다.')
 
 # 파일 크기 확인
 if os.path.exists('example.txt'):
@@ -467,12 +467,12 @@ if os.path.exists('new_dir'):
 
 # 현재 작업 디렉터리
 current_dir = os.getcwd()
-print(f'현재 디렉토리: {current_dir}')
+print(f'현재 디렉터리: {current_dir}')
 
 # 디렉터리 내용 나열
 if os.path.exists('.'):
     files = os.listdir('.')
-    print('현재 디렉토리 내용:')
+    print('현재 디렉터리 내용:')
     for file in files:
         print(f'- {file}')
 ```

@@ -348,7 +348,7 @@ class AsyncDataFetcher:
     
     async def fetch_data(self, endpoint: str) -> Dict[str, Any]:
         if not self.session:
-            raise RuntimeError("세션이 초기화되지 않았습니다. 컨텍스트 매니저로 사용하세요.")
+            raise RuntimeError("세션이 초기화되지 않았습니다. 컨텍스트 관리자로 사용하세요.")
         
         url = f"{self.base_url}/{endpoint}"
         async with self.session.get(url) as response:

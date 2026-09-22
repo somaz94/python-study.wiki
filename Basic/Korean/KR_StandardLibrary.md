@@ -186,12 +186,12 @@ with tempfile.NamedTemporaryFile() as named_f:
 
 # 임시 디렉터리
 with tempfile.TemporaryDirectory() as tmpdir:
-    print(f"임시 디렉토리: {tmpdir}")
+    print(f"임시 디렉터리: {tmpdir}")
     # 블록 종료 시 자동으로 디렉터리 삭제
 
 # 직접 관리 (수동 삭제 필요)
 temp_dir = tempfile.mkdtemp()
-print(f"수동 관리 임시 디렉토리: {temp_dir}")
+print(f"수동 관리 임시 디렉터리: {temp_dir}")
 # 사용 후 반드시 shutil.rmtree(temp_dir)로 삭제해야 함
 ```
 

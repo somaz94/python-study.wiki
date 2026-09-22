@@ -111,7 +111,7 @@ class RedisClient:
     @contextmanager
     def pipeline_context(self, transaction: bool = True):
         """
-        파이프라인 컨텍스트 매니저
+        파이프라인 컨텍스트 관리자
         
         사용 예:
         ```
@@ -889,14 +889,14 @@ class RedisCache:
 
     def cache_context(self, key: str, expiry: int = 3600):
         """
-        컨텍스트 매니저를 통한 캐싱
+        컨텍스트 관리자를 통한 캐싱
         
         Args:
             key: 캐시 키
             expiry: 캐시 만료 시간(초)
             
         Returns:
-            contextmanager: 컨텍스트 매니저
+            contextmanager: 컨텍스트 관리자
         """
         @contextmanager
         def cache_cm():
@@ -1496,7 +1496,7 @@ class RedisAdvancedPatterns:
         retry_delay: float = 0.2
     ):
         """
-        분산 락 컨텍스트 매니저
+        분산 락 컨텍스트 관리자
         
         Args:
             lock_name: 락 이름

@@ -76,7 +76,7 @@ for person in root.findall('person'):
 
 Python에서는 `xml.etree.ElementTree` 모듈을 사용하여 XML 파일을 읽고 쓸 수 있다. 이 모듈은 XML을 트리 구조로 변환해 효율적으로 처리할 수 있게 한다.<br/>
 
-XML 파일 처리의 기본 워크플로우는 다음과 같다:
+XML 파일 처리의 기본 워크플로는 다음과 같다:
 - 파일에서 XML 읽기 또는 새 XML 트리 생성
 - 요소 및 속성 조작
 - 변경사항 파일에 저장<br/>

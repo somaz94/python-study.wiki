@@ -433,7 +433,7 @@ async def parallel_tasks():
     
     end_time = time.time()
     return {
-        "message": "모든 병렬 작업 완료",
+        "message": "모든 동시 작업 완료",
         "time_taken": end_time - start_time  # 약 1초
     }
 ```

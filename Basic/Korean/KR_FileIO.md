@@ -219,7 +219,7 @@ else:
 if os.path.isfile('test.txt'):
     print('test.txt는 파일입니다')
 elif os.path.isdir('test_dir'):
-    print('test_dir은 디렉토리입니다')
+    print('test_dir은 디렉터리입니다')
 
 # 파일 정보 확인
 if os.path.exists('test.txt'):
@@ -249,17 +249,17 @@ if os.path.exists('source.txt'):
 # 디렉터리 생성
 if not os.path.exists('new_directory'):
     os.makedirs('new_directory', exist_ok=True)  # 중첩 디렉터리 생성
-    print('디렉토리가 생성되었습니다')
+    print('디렉터리가 생성되었습니다')
 
 # 디렉터리 삭제
 if os.path.exists('empty_dir') and os.path.isdir('empty_dir'):
     os.rmdir('empty_dir')  # 빈 디렉터리만 삭제 가능
-    print('빈 디렉토리가 삭제되었습니다')
+    print('빈 디렉터리가 삭제되었습니다')
 
 # 디렉터리와 내용 모두 삭제
 if os.path.exists('dir_with_files') and os.path.isdir('dir_with_files'):
     shutil.rmtree('dir_with_files')
-    print('디렉토리와 내용이 모두 삭제되었습니다')
+    print('디렉터리와 내용이 모두 삭제되었습니다')
 
 # 파일 경로 다루기
 filename = 'document.txt'
@@ -272,7 +272,7 @@ path = '/home/user/documents/report.pdf'
 dirname = os.path.dirname(path)    # '/home/user/documents'
 basename = os.path.basename(path)  # 'report.pdf'
 filename, ext = os.path.splitext(basename)  # ('report', '.pdf')
-print(f"디렉토리: {dirname}")
+print(f"디렉터리: {dirname}")
 print(f"파일명: {filename}, 확장자: {ext}")
 ```
 
@@ -421,20 +421,20 @@ import os
 
 # 현재 작업 디렉터리 확인
 current_dir = os.getcwd()
-print(f"현재 디렉토리: {current_dir}")
+print(f"현재 디렉터리: {current_dir}")
 
 # 디렉터리 변경
 # os.chdir('../')  # 상위 디렉터리로 이동
-# print(f"변경된 디렉토리: {os.getcwd()}")
+# print(f"변경된 디렉터리: {os.getcwd()}")
 
 # 디렉터리 내용 나열
 entries = os.listdir('.')  # 현재 디렉터리 내용
-print("현재 디렉토리 내용:")
+print("현재 디렉터리 내용:")
 for entry in entries:
     if os.path.isfile(entry):
         print(f"파일: {entry}")
     elif os.path.isdir(entry):
-        print(f"디렉토리: {entry}")
+        print(f"디렉터리: {entry}")
 
 # 특정 확장자 파일 찾기
 def find_files_by_extension(directory, extension):
@@ -463,7 +463,7 @@ for file in python_files:
 
 # 재귀적으로 특정 패턴 찾기
 all_python_files = glob.glob('**/*.py', recursive=True)
-print("모든 하위 디렉토리의 Python 파일:")
+print("모든 하위 디렉터리의 Python 파일:")
 for file in all_python_files:
     print(file)
 ```

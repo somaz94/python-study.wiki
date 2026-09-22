@@ -418,11 +418,11 @@ import os
 @contextmanager
 def temporary_directory():
     temp_dir = tempfile.mkdtemp()
-    print(f"임시 디렉토리 생성: {temp_dir}")
+    print(f"임시 디렉터리 생성: {temp_dir}")
     try:
         yield temp_dir
     finally:
-        print(f"임시 디렉토리 삭제: {temp_dir}")
+        print(f"임시 디렉터리 삭제: {temp_dir}")
         shutil.rmtree(temp_dir)
 
 # 데이터베이스 트랜잭션 컨텍스트 관리자 (가상)
